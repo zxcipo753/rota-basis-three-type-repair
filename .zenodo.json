@@ -1,28 +1,31 @@
 {
   "title": "Single-defect repair and three row types in Rota basis arrays",
+  "version": "3.0.0",
+  "publication_date": "2026-12-06",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "publication_date": "2026-12-06",
-  "version": "2.0.0",
+  "access_right": "open",
+  "license": "mit",
   "language": "eng",
-  "license": "CC-BY-4.0",
   "creators": [
     {
       "name": "Peng, Qian",
-      "orcid": "0009-0009-2486-2485"
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
     },
     {
       "name": "Wu, Peiwei",
-      "orcid": "0009-0008-3096-1669"
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
     }
   ],
-  "description": "We study single-defect (L1) transposition repair and exact three-row-type rainbow basis decompositions in Rota basis arrays. Under a common full tight flag, every defect-one array repairs in at most floor(n/2)(n-1) within-row transpositions. Without any common flag, for multiplicities Y^{n-2}B^2 (n >= 4) we prove L1 repair whenever the exceptional-pair graph F has at most two edges or satisfies n > 3 Delta(F), with an explicit swap bound and minimal strict-opening obstructions in binary rank 4 and graphic rank 5 (F = K_n for all n >= 5). Using asymmetric block contraction, we prove exact decompositions for all unequal singleton triples (a,b,1) in arbitrary matroids and (a,b,c) for a >= (b+c)(b+c-2). For equal-minority boundaries, we prove universal prefixes for A^2 B^2 in arbitrary rank-5 matroids whenever A and B share a point or parallel pair, exhaustively certify universal ambient prefixes for A^3 B^3 in binary rank 7 (6,843,555 orbits) and A^2 B^2 in rank 5 over F_3, F_4, F_5 (up to 60,315,159 orbits, cross-checked by Macdonald double-coset counts), prove an all-field unimodular (det = +-1) integral graphic rank-7 prefix across all 6,029,312 tree pairs, deduce exact unbounded-rank decompositions for (a,2,2) (a >= 8 over F_2..F_5) and (a,3,3) (a >= 24, binary), and establish an all-rank n = 3 (mod 4) Fourier obstruction to affine cyclic placements.",
+  "description": "Version 3.0.0 proves an all-odd-rank integral polynomial identity showing that for every m >= 2 in dimension 2m+1 over any field of characteristic zero or odd characteristic, any two known bases A, B admit a universal ambient prefix for A^m B^m accepting every final basis, with alternating determinant coefficient +/- 2^m (det X)^m. In dimension five, a single cyclic template closes characteristic two over every extension field and places (det X)^4 inside the integral placement ideal. Further results establish ordinary exact decompositions for (a,2,2) (all a >= 1) and (a,3,3) (all a >= 2) over every field, unit-determinant simultaneous integral prefixes for all rank-five regular and rank-seven cographic basis pairs, single-defect repair bounds, and finite obstruction examples.",
   "keywords": [
-    "Combinatorics",
-    "Matroid theory",
     "Rota's basis conjecture",
-    "Rainbow basis",
-    "Basis exchange",
-    "Reconfiguration"
-  ]
+    "rainbow basis",
+    "matroid exchange",
+    "matroid representation",
+    "reconfiguration"
+  ],
+  "notes": "Version 3.0.0 adds the all-odd-rank universal ambient prefix theorem for A^m B^m in odd and zero characteristic (coefficient +/- 2^m), the characteristic-two single cyclic template and integral ideal membership (det X)^4 in rank five, all-field exact decompositions for (a,2,2) (a >= 1) and (a,3,3) (a >= 2), and simultaneous unit-determinant integral prefixes for rank-five regular and rank-seven cographic pairs."
 }
