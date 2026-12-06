@@ -1,0 +1,22 @@
+{
+  "rank7_field2": {
+    "monomial_order_in_GL": 5040,
+    "similarity_types": 15,
+    "double_cosets": 6843555
+  },
+  "rank5_field3": {
+    "monomial_order_in_GL": 3840,
+    "similarity_types": 24,
+    "double_cosets": 69956
+  },
+  "rank5_field4": {
+    "monomial_order_in_GL": 29160,
+    "similarity_types": 99,
+    "double_cosets": 2768643
+  },
+  "rank5_field5": {
+    "monomial_order_in_GL": 122880,
+    "similarity_types": 168,
+    "double_cosets": 60315159
+  }
+}

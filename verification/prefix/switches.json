@@ -1,0 +1,171 @@
+{
+  "omission_checks": {
+    "graphs_5": 22,
+    "directed_cases_5": 40,
+    "graphs_6": 130,
+    "directed_cases_6": 184,
+    "graphs_7": 822,
+    "directed_cases_7": 1008,
+    "graphs_8": 6202,
+    "directed_cases_8": 6568
+  },
+  "degree_boundary": {
+    "rank": 7,
+    "maximum_degree": 2,
+    "directed_cases": 10332
+  },
+  "clique": {
+    "7": {
+      "k": 3,
+      "edges": 3
+    },
+    "8": {
+      "k": 3,
+      "edges": 3
+    },
+    "10": {
+      "k": 4,
+      "edges": 6
+    },
+    "12": {
+      "k": 4,
+      "edges": 6
+    },
+    "13": {
+      "k": 5,
+      "edges": 10
+    },
+    "16": {
+      "k": 5,
+      "edges": 10
+    }
+  },
+  "replay": {
+    "cases": {
+      "5:[3, 5]": {
+        "starts": 50,
+        "longest": 6
+      },
+      "5:[3, 12]": {
+        "starts": 67,
+        "longest": 6
+      },
+      "6:[3, 5]": {
+        "starts": 39,
+        "longest": 9
+      },
+      "7:[3, 12]": {
+        "starts": 34,
+        "longest": 4
+      },
+      "8:[7]": {
+        "starts": 29,
+        "longest": 4
+      },
+      "9:[7]": {
+        "starts": 25,
+        "longest": 2
+      }
+    },
+    "phases": {
+      "minority_sort": 283,
+      "opening": 27,
+      "protected_arc": 17,
+      "strict_edge_decrease": 13,
+      "duplicate_cleanup": 161
+    },
+    "physical_witness": {
+      "rows": [
+        [
+          15,
+          30,
+          26,
+          28,
+          31
+        ],
+        [
+          28,
+          31,
+          30,
+          15,
+          26
+        ],
+        [
+          8,
+          4,
+          16,
+          2,
+          1
+        ],
+        [
+          16,
+          8,
+          1,
+          4,
+          2
+        ],
+        [
+          4,
+          16,
+          2,
+          1,
+          8
+        ]
+      ],
+      "target": [
+        [
+          30,
+          31,
+          28,
+          15,
+          26
+        ],
+        [
+          15,
+          30,
+          26,
+          28,
+          31
+        ]
+      ],
+      "F": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "swaps": [
+        [
+          4,
+          0,
+          3
+        ],
+        [
+          3,
+          3,
+          2
+        ],
+        [
+          1,
+          2,
+          1
+        ],
+        [
+          0,
+          1,
+          0
+        ]
+      ],
+      "phases": {
+        "opening": 1,
+        "protected_arc": 1,
+        "strict_edge_decrease": 1,
+        "minority_sort": 2
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "free_coextension_Vamos": {
+    "bases": 121,
+    "common_point": 7381
+  },
+  "further_free_extension": {
+    "bases": 247,
+    "common_point": 30507,
+    "disjoint": 121
+  }
+}

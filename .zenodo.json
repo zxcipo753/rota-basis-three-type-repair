@@ -3,7 +3,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "publication_date": "2026-12-06",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "language": "eng",
   "license": "CC-BY-4.0",
   "creators": [
@@ -16,12 +16,13 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "We study single-defect reconfiguration (property L1) and three-row-type exact rainbow basis decompositions in Rota basis arrays of rank-n matroids. Under a common full tight flag, every defect-one array repairs in at most floor(n/2)(n-1) single-row transpositions, with the factor floor(n/2) sharp for width-one graphic arrays. For two row types Y^{n-2} B^2 with at most one corank-two coordinate flat of Y containing a minority element, we prove a linear repair bound floor((n-2)/2) + 7n - 8 in every rank, including binary families with no proper common tight flat. For three row types, asymmetric block contraction proves exact rainbow basis decomposition for arbitrary matroids whenever the multiplicities are (a, b, 1) with a != b, with an all-field late-singleton placement guarantee over any field; as a corollary, for any fixed unequal positive integers b, c and t = b + c, exact decomposition holds for (a, b, c) in arbitrary matroids whenever a >= t(t - 2). We also prove sharp finite-rank repair distances (2 in rank 3, 3 in rank 4 for (2,2), and <= 10 for rank-5 binary two-type inputs) and minimal obstructions to non-revisiting transfer and static-distance rules.",
+  "description": "We study single-defect (L1) transposition repair and exact three-row-type rainbow basis decompositions in Rota basis arrays. Under a common full tight flag, every defect-one array repairs in at most floor(n/2)(n-1) within-row transpositions. Without any common flag, for multiplicities Y^{n-2}B^2 (n >= 4) we prove L1 repair whenever the exceptional-pair graph F has at most two edges or satisfies n > 3 Delta(F), with an explicit swap bound and minimal strict-opening obstructions in binary rank 4 and graphic rank 5 (F = K_n for all n >= 5). Using asymmetric block contraction, we prove exact decompositions for all unequal singleton triples (a,b,1) in arbitrary matroids and (a,b,c) for a >= (b+c)(b+c-2). For equal-minority boundaries, we prove universal prefixes for A^2 B^2 in arbitrary rank-5 matroids whenever A and B share a point or parallel pair, exhaustively certify universal ambient prefixes for A^3 B^3 in binary rank 7 (6,843,555 orbits) and A^2 B^2 in rank 5 over F_3, F_4, F_5 (up to 60,315,159 orbits, cross-checked by Macdonald double-coset counts), prove an all-field unimodular (det = +-1) integral graphic rank-7 prefix across all 6,029,312 tree pairs, deduce exact unbounded-rank decompositions for (a,2,2) (a >= 8 over F_2..F_5) and (a,3,3) (a >= 24, binary), and establish an all-rank n = 3 (mod 4) Fourier obstruction to affine cyclic placements.",
   "keywords": [
     "Combinatorics",
     "Matroid theory",
     "Rota's basis conjecture",
     "Rainbow basis",
+    "Basis exchange",
     "Reconfiguration"
   ]
 }

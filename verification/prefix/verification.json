@@ -1,0 +1,130 @@
+{
+  "all_passed": true,
+  "full": true,
+  "limit_bytes": 1500000000,
+  "maximum_rss_bytes": 140836864,
+  "stages": [
+    {
+      "stage": "burnside",
+      "elapsed_seconds": 0.258,
+      "peak_rss_bytes": 14336000,
+      "stdout_sha256": "f85db4c9e7e13f22a3ab7fe0fd89edb5742e735d44106997b25f477dec8e6888"
+    },
+    {
+      "stage": "algebra",
+      "elapsed_seconds": 0.257,
+      "peak_rss_bytes": 14614528,
+      "stdout_sha256": "52a26eeed1955698ecc1c5bf8d960af0dfb5e048538e1bd13b997bbdbc59494d"
+    },
+    {
+      "stage": "field_checks",
+      "elapsed_seconds": 1.521,
+      "peak_rss_bytes": 16089088,
+      "stdout_sha256": "0308f5210bb7643f367e908f45d0e9e1495423888271e017d82830972ca09b3a"
+    },
+    {
+      "stage": "matroid_prefix",
+      "elapsed_seconds": 1.264,
+      "peak_rss_bytes": 14417920,
+      "stdout_sha256": "69602a4bd3a8fc000a786264f4141eaf6dcc370d63bd44908d57ccbe9d3ab52f"
+    },
+    {
+      "stage": "switches",
+      "elapsed_seconds": 0.51,
+      "peak_rss_bytes": 15187968,
+      "stdout_sha256": "a1f25a9b5ef260f81fbe8fad36220d96be5a38749cc1d3887a9acf386e814ec5"
+    },
+    {
+      "stage": "distance",
+      "elapsed_seconds": 0.257,
+      "peak_rss_bytes": 16023552,
+      "stdout_sha256": "31f875e8abc859664c49a6d5be55a9ca2976be8ea9724f471c4fa842e0d1cdea"
+    },
+    {
+      "stage": "opening4",
+      "elapsed_seconds": 0.257,
+      "peak_rss_bytes": 16564224,
+      "stdout_sha256": "025b47be5f85b8a3fc8f24c4d785eb0a329db1eb008bf12b93e49c0ff5c04591"
+    },
+    {
+      "stage": "saturation",
+      "elapsed_seconds": 0.258,
+      "peak_rss_bytes": 15925248,
+      "stdout_sha256": "33ed3f74fa6f690998095bff8c0506456e25a0dc1203203d5f00692118959bd3"
+    },
+    {
+      "stage": "build_graphic7",
+      "elapsed_seconds": 1.271,
+      "peak_rss_bytes": 132251648,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "graphic7",
+      "elapsed_seconds": 10.135,
+      "peak_rss_bytes": 5734400,
+      "stdout_sha256": "acc6b41e17b4653aa6d4d21ece7001d0984430b77640332b6d34fdf60d82669d"
+    },
+    {
+      "stage": "build_ternary5",
+      "elapsed_seconds": 1.018,
+      "peak_rss_bytes": 125222912,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "ternary5",
+      "elapsed_seconds": 0.511,
+      "peak_rss_bytes": 3424256,
+      "stdout_sha256": "85f40927121fb07f3ddb4a71850a6483538448ef86596f105d58353587118255"
+    },
+    {
+      "stage": "build_quaternary5",
+      "elapsed_seconds": 1.016,
+      "peak_rss_bytes": 125648896,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "quaternary5",
+      "elapsed_seconds": 7.843,
+      "peak_rss_bytes": 20004864,
+      "stdout_sha256": "fa0dedbdbaa0bbe5fc271ee8b8be6574be02b6ca50864b1972b6906298dea097"
+    },
+    {
+      "stage": "build_binary7",
+      "elapsed_seconds": 1.016,
+      "peak_rss_bytes": 125026304,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "binary7",
+      "elapsed_seconds": 24.105,
+      "peak_rss_bytes": 6832128,
+      "stdout_sha256": "4def5e8b26e573ccf91c1ac61a29da12e633350a8c660059e570d3f75f4809d9"
+    },
+    {
+      "stage": "build_prime5",
+      "elapsed_seconds": 1.018,
+      "peak_rss_bytes": 124403712,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "stage": "prime5",
+      "elapsed_seconds": 1032.011,
+      "peak_rss_bytes": 140836864,
+      "stdout_sha256": "21f60a6e1ff86c122610f159c079fe6cac3080cf31c0463f8574cc01e85cafc3"
+    }
+  ],
+  "execution_note": "The GF(5) census was run twice. The recorded GF(5) build and run measurements come from the full replay. The other sixteen stages were replayed after the supplementary checks were added. The C++ formatting change preserved the lexical tokens. The default local entry point runs all eighteen stages consecutively.",
+  "source_sha256": {
+    "algebra.py": "e8cc18542b5d13f4775c4a74b6822e6026a25207c24ea333f1247a121a082b6e",
+    "burnside.py": "e4e4237ca2b91c27d822afd8cb411d6d87ff4e026ef023564876075f72b14b4b",
+    "distance.py": "ee74b33143d7addf745b94a7e9aa607be7fa65eafa765cf1fa4fc710b5a44062",
+    "field_checks.py": "0e0bfaa7cf7f8bb8d210d085daed8ea49aa6bb51e94c1c26ebb0541ab85b4d3e",
+    "graphic7.cpp": "6c681524ec0ec415c1feb9952bbcf4115b98454e888ec1fd569bfafbf1e9aab6",
+    "matroid_prefix.py": "1f000da7ad17f26db36a71595ec19f8cb6420b8a90622056e7f5c3d6cac5e6a6",
+    "opening4.py": "e479f5e5379485ff3d61c7250dd489f5409de62e9fc0fdb26abc706296d45e9b",
+    "projective.cpp": "02964c76d2c13d7ca709ddeeae277b779f96420811961a2d637547d0f386ca58",
+    "saturation.py": "1150750acc1b14c12c88bac0d542a3d6d93a54cbae54aa385a63a23e44c24d7e",
+    "switches.py": "b6e82d729408c632d69cc922b884f9521d46338f824748615b03e62efd179212",
+    "verify_all.py": "07955910dc64359a53174e6b91af0a601441e4fb49514bb4db404d2a4424e912"
+  }
+}

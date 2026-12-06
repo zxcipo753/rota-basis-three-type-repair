@@ -1,12 +1,19 @@
 #!/usr/bin/env python3
-"""Rebuild and validate the mathematical supplement, sequentially and offline."""
+"""Verify the article locally with Python 3.10+, a C++17 compiler and cached Tectonic.
+
+Run python3 verification/verify_all.py for every census. With --short, only the
+rank-five GF(5) witness census and its compilation are skipped. Its reference
+output and independent Burnside count are still checked. Use --record FILE
+to keep the completed verification. All computational stages run serially.
+If a different Tectonic build changes the PDF bytes, Poppler can compare
+the page text and rendered pages. A matching rebuild needs no PDF utilities.
+"""
 import argparse
-import gzip
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
-import platform
 import re
 import resource
 import shutil
@@ -16,45 +23,49 @@ import sys
 import tempfile
 import time
 
-if sys.version_info < (3, 10):
-    for candidate in ("python3.13", "python3.12", "python3.11", "python3.10", "/opt/miniconda3/bin/python3"):
-        newer = shutil.which(candidate)
-        if newer and subprocess.call([newer, "-c", "import sys; sys.exit(sys.version_info < (3, 10))"]) == 0:
-            os.execv(newer, [newer, "-B", __file__, *sys.argv[1:]])
-    sys.exit("Use Python 3.10 or newer.")
 
-HERE = Path(__file__).resolve().parent
-CHECKS = HERE / "checks"
-DATA = CHECKS / "data"
-PAPER = HERE.parent / "paper"
+ROOT = Path(__file__).resolve().parents[1]
+PAPER = ROOT / "paper"
+PREFIX = ROOT / "verification" / "prefix"
 LIMIT = 1_500_000_000
-HASHES = {
-    "rank3_on9.txt": "0eb643c482565c18e5e4f8762416c0e39b1984d9746080153d269c789869fbd5",
-    "rank4_on8.txt": "b3ec15f4f776cc1e32469af15d112e144392d577f22173f5e640e0c8f02488c7",
-    "flag_samples.json": "dcddcaad4d8da230175e2b33a89022d2bb4cb30138d8a9b728b0ef12b3633f92",
-}
+BYLINE = r"""\author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.
+ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}}
+\qquad Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}}}"""
+DISCLOSURE = r"""\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, posed the
+single-defect repair and three-row-type Rota basis array problems,
+directed the proof strategy, and take full responsibility for the
+mathematical content of the paper. AI assistants (Codex and
+Antigravity) contributed substantially to proof exploration,
+verification scripting, and manuscript drafting."""
+DIAGNOSTICS = re.compile(
+    r"^\s*(?:warning(?:s)?:|(?:LaTeX|LaTeX Font|Package \S+|Class \S+) Warning\b)"
+    r"|(?:Over|Under)full \\[hv]box|undefined references|multiply defined|Missing character:",
+    re.I | re.M,
+)
 
 
-def require(condition, message):
-    if not condition:
-        raise ValueError(message)
+def require(ok, message):
+    if not ok:
+        raise RuntimeError(message)
 
 
 def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    h = hashlib.sha256()
+    with path.open("rb") as stream:
+        for block in iter(lambda: stream.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
 
 
-def tree_rss(root):
-    # ps reports KiB on both Darwin and Linux. Include the verifier process itself.
-    rows = subprocess.check_output(["ps", "-axo", "pid=,ppid=,rss="])
-    children = {}
-    sizes = {}
-    for line in rows.splitlines():
-        pid, parent, kib = map(int, line.split())
+def rss_tree():
+    snapshot = subprocess.check_output(["ps", "-axo", "pid=,ppid=,rss="], text=True)
+    children, sizes = {}, {}
+    for line in snapshot.splitlines():
+        pid, parent, kb = map(int, line.split())
         children.setdefault(parent, []).append(pid)
-        sizes[pid] = kib * 1024
-    stack = [root]
-    total = sizes.get(os.getpid(), 0)
+        sizes[pid] = kb * 1024
+    stack, total = [os.getpid()], 0
     while stack:
         pid = stack.pop()
         total += sizes.get(pid, 0)
@@ -62,170 +73,198 @@ def tree_rss(root):
     return total
 
 
-class Suite:
-    def __init__(self, temp):
-        self.temp = temp
-        self.stages = []
-        self.tree_peak = 0
-        self.env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1", PYTHONHASHSEED="0",
-                        SOURCE_DATE_EPOCH="1796515200", FORCE_SOURCE_DATE="1")
-        self.env.pop("PYTHONOPTIMIZE", None)
-
-    def run(self, name, command, *, cwd=None):
-        start = time.monotonic()
-        peak = 0
-        with tempfile.TemporaryFile() as out, tempfile.TemporaryFile() as err:
-            child = subprocess.Popen(list(map(str, command)), cwd=cwd or self.temp, env=self.env,
-                                     stdout=out, stderr=err, start_new_session=True)
-            try:
-                while child.poll() is None:
-                    peak = max(peak, tree_rss(child.pid))
-                    require(peak < LIMIT, f"Memory budget exceeded in {name}: {peak} bytes")
-                    try:
-                        child.wait(timeout=0.2)
-                    except subprocess.TimeoutExpired:
-                        pass
-            finally:
-                if child.poll() is None:
-                    os.killpg(child.pid, signal.SIGKILL)
-                    child.wait()
-            out.seek(0)
-            err.seek(0)
-            contents = out.read().decode(errors="replace")
-            errors = err.read().decode(errors="replace")
-        require(child.returncode == 0, f"{name} exited {child.returncode}\n{errors[-3500:]}\n{contents[-1800:]}")
-        self.tree_peak = max(self.tree_peak, peak)
-        elapsed = round(time.monotonic() - start, 2)
-        self.stages.append(dict(name=name, seconds=elapsed, sampled_tree_rss_bytes=peak))
-        print(f"  {name} ({elapsed:.2f} s)", flush=True)
-        return contents
-
-    def compare(self, name, command, reference, *, cwd=None):
-        result = self.run(name, command, cwd=cwd)
-        expected = (DATA / reference).read_text(encoding="utf-8")
-        if reference.endswith(".json"):
-            require(json.loads(result) == json.loads(expected), f"JSON differs: {reference}")
-        else:
-            require(result.splitlines() == expected.splitlines(), f"Transcript differs: {reference}")
-
-    def python(self, script, *args):
-        return [sys.executable, "-B", CHECKS / (script + ".py"), *args]
+def run(command, cwd, env, log):
+    peak = 0
+    with log.open("wb") as stream:
+        with subprocess.Popen(command, cwd=cwd, env=env, stdout=stream,
+                              stderr=subprocess.STDOUT, start_new_session=True) as job:
+            while job.poll() is None:
+                peak = max(peak, rss_tree())
+                if peak >= LIMIT - 100_000_000:
+                    os.killpg(job.pid, signal.SIGKILL)
+                    raise RuntimeError("Process tree approached the RSS limit")
+                time.sleep(0.35)
+            if job.returncode:
+                raise RuntimeError(log.read_text(errors="replace")[-6000:])
+    return peak
 
 
-def extract_slices(temp):
-    for name, hash_value in HASHES.items():
-        raw = gzip.decompress((DATA / (name + ".gz")).read_bytes())
-        require(hashlib.sha256(raw).hexdigest() == hash_value, f"Input checksum mismatch: {name}")
-        (temp / name).write_bytes(raw)
+def census_reference():
+    ref = json.loads((PREFIX / "verification.json").read_text())
+    name = "prime5"
+    saved = next(s for s in ref["stages"] if s["stage"] == name)
+    log = PREFIX / (name + ".log")
+    require(ref["full"] and ref["all_passed"], "Missing full reference census")
+    require(saved["stdout_sha256"] == digest(log), "GF(5) reference log changed")
+    for source in ("projective.cpp", "burnside.py"):
+        require(digest(PREFIX / source) == ref["source_sha256"][source],
+                f"GF(5) reference does not match {source}")
+    data = log.read_text().split()
+    require(data[:10] == "field 5 rank 5 group 30720 orbits 60315159 mass 1844197265625".split(),
+            "Unexpected GF(5) witness coverage")
+    return saved["stdout_sha256"]
 
 
-def check_holes(suite, n, instances, seed):
-    output = suite.run(f"Fixed-hole samples, rank {n}", [suite.temp / "holes_check", n, instances, seed])
-    values = dict(re.findall(r"(\w+)=(\d+)", output))
-    baseline = dict(re.findall(r"(\w+)=(\d+)", (DATA / f"holes{n}.txt").read_text()))
-    # std::shuffle can sample different instances with different C++ standard libraries.
-    for key in ("n", "instances", "arrangements", "unreachable"):
-        require(values.get(key) == baseline[key], f"Fixed-hole result differs for {key}")
-    require(int(values["solutions"]) > 0 and int(values["defect_one"]) > 0, "Empty fixed-hole test")
-    suite.stages[-1]["matches_all_reference_counts"] = (values == baseline)
+def table_rows(tex, label):
+    table = tex.split(r"\label{" + label + "}", 1)[1]
+    body = table.split(r"\midrule", 1)[1].split(r"\bottomrule", 1)[0]
+    rows = []
+    for line in body.strip().splitlines():
+        row = line.replace("{,}", "").replace(r"\(", "").replace(r"\)", "")
+        rows.append(tuple(int(x.strip()) for x in row.removesuffix(r"\\").split("&")))
+    return rows
 
 
-def build_manuscript(suite):
-    manifest = json.loads((DATA / "manuscript.json").read_text())
-    for name in ("main.tex", "main.pdf"):
-        require(digest(PAPER / name) == manifest[name], f"Manuscript checksum differs: {name}")
-    build = suite.temp / "paper"
+def printed_counts(tex):
+    burnside = json.loads((PREFIX / "burnside.json").read_text())
+    rows = []
+    for name in ("binary7", "ternary5", "quaternary5", "prime5"):
+        fields = (PREFIX / (name + ".log")).read_text().split()
+        q, n, group, orbits, mass = map(int, fields[1:10:2])
+        types = burnside[f"rank{n}_field{q}"]
+        require(types["double_cosets"] == orbits and
+                types["monomial_order_in_GL"] == group * (q - 1),
+                f"Orbit or group order mismatch in {name}")
+        expected = math.prod(q**n - q**i for i in range(n)) // ((q-1)**n * math.factorial(n))
+        require(mass == expected, f"Projective mass mismatch in {name}")
+        rows.append((q, n, group, orbits, mass))
+    require(table_rows(tex, "tab:orbits") == rows, "Incorrect projective counts in manuscript")
+
+    opening = json.loads((PREFIX / "opening4.json").read_text())["census"]
+    stalls = [(k, opening[f"orbits_F{k}"], opening[f"stalls_F{k}"],
+               opening.get(f"failed_openings_F{k}", 0)) for k in (1, 2, 3)]
+    require(table_rows(tex, "tab:opening") == stalls, "Incorrect opening counts in manuscript")
+    trees = [list(map(int, line.split())) for line in (PREFIX / "graphic7.log").read_text().splitlines()]
+    require([row[:2] for row in trees] == [[i, 8**6] for i in range(23)],
+            "Incomplete graphic tree census")
+    plain = tex.replace("{,}", "").replace(",", "")
+    require(str(sum(row[1] for row in trees)) in plain, "Missing graphic census size in manuscript")
+    return dict(projective_fields=len(rows), graphic_tree_pairs=sum(row[1] for row in trees),
+                strict_opening_rows=len(stalls))
+
+
+def check_source():
+    tex = (PAPER / "main.tex").read_text(encoding="ascii")
+    require(tex.count(DISCLOSURE) == 1 and
+            re.search(re.escape(DISCLOSURE) + r"\s*\\begin\{thebibliography\}", tex),
+            "The required disclosure must immediately precede the bibliography")
+    require(tex.count(r"\author{") == 1 and
+            re.search(re.escape(BYLINE) + r"\s*\\date\{Version 2\.0\.0\b", tex),
+            "Incorrect byline, contact, ORCIDs, or author block")
+    require("mailto:qianpeng@student.unimelb.edu.au" in tex and "Version 2.0.0" in tex,
+            "Missing version or corresponding email")
+    require(not re.search(r"\\affil|Independent researcher|(?<![\w/:])/(?:[\w.~ -]+/){2,}|"
+                          r"\bround\s+[1-5]\b|\bv1(?:\.\d+)*\b|verify_all\.py|"
+                          r"(?<![\w.])\.\d+", tex, re.I), "Unexpected prose or leading decimal")
+    refs = re.findall(r"\\(?:ref|eqref)\{([^}]+)\}", tex)
+    labels = re.findall(r"\\label\{([^}]+)\}", tex)
+    cites = {c for s in re.findall(r"\\cite(?:\[[^\]]*\])?\{([^}]+)\}", tex) for c in s.split(",")}
+    bib = re.findall(r"\\bibitem\{([^}]+)\}", tex)
+    require(len(labels) == len(set(labels)) and set(refs) <= set(labels), "Cross-reference mismatch")
+    require(len(bib) == len(set(bib)) and cites == set(bib), "Citation mismatch")
+    return len(labels), len(bib), printed_counts(tex)
+
+
+def compare_pdf_pages(left, right, work, env):
+    peak, fingerprints = 0, []
+    require(shutil.which("pdftotext") and shutil.which("pdftoppm"),
+            "PDF bytes differ. Install Poppler or use the same Tectonic bundle to check the pages.")
+    for name, pdf in (("delivered", left), ("rebuilt", right)):
+        dest = work / name
+        dest.mkdir()
+        commands = (["pdftotext", "-layout", str(pdf), "text.txt"],
+                    ["pdftoppm", "-gray", "-r", "144", "-png", str(pdf), "page"])
+        for command in commands:
+            peak = max(peak, run(command, dest, env, dest / (command[0] + ".log")))
+        images = sorted(dest.glob("page-*.png"))
+        require(images, "The PDF renderer produced no pages")
+        fingerprints.append([digest(dest / "text.txt")] + [digest(page) for page in images])
+    require(fingerprints[0] == fingerprints[1], "Typeset text or rendered pages differ")
+    return peak
+
+
+def paper_check(work, env):
+    refs, citations, tables = check_source()
+    build = work / "article"
     build.mkdir()
     shutil.copyfile(PAPER / "main.tex", build / "main.tex")
-    if shutil.which("tectonic"):
-        suite.run("Typeset manuscript with cached Tectonic", ["tectonic", "--keep-logs", "main.tex"], cwd=build)
-    elif shutil.which("pdflatex"):
-        for i in (1, 2):
-            suite.run(f"Typeset manuscript with pdfLaTeX, pass {i}",
-                      ["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "main.tex"], cwd=build)
-    else:
-        raise ValueError("Full verification needs cached Tectonic or pdfLaTeX. Use --math-only to check only the mathematics.")
-    log = (build / "main.log").read_text(errors="replace")
-    require(not re.search(r"undefined references|Citation .+ undefined|Reference .+ undefined|Overfull \\[hv]box", log, re.I),
-            "Unresolved references or overfull boxes in the rebuilt manuscript")
+    log = work / "tectonic.txt"
+    peak = run(["tectonic", "-X", "compile", "--only-cached", "--keep-logs", "main.tex"],
+               build, env, log)
+    diagnostics = log.read_text() + "\n" + (build / "main.log").read_text(errors="replace")
+    match = DIAGNOSTICS.search(diagnostics)
+    require(match is None, "TeX diagnostic: " + (match.group() if match else ""))
     pdf = build / "main.pdf"
-    require(pdf.read_bytes().startswith(b"%PDF-"), "Invalid rebuilt PDF")
-    match = digest(pdf) == manifest["main.pdf"]
-    details = {"delivered_hashes_verified": True, "rebuilt_pdf_byte_identical": match}
-    try:
-        import fitz
-    except ImportError:
-        fitz = None
-    if fitz is not None:
-        with fitz.open(pdf) as rebuilt, fitz.open(PAPER / "main.pdf") as shipped:
-            require(len(rebuilt) == len(shipped), "Page count differs from the delivered PDF")
-            normalize = lambda doc: re.sub(r"\s+", "", "".join(p.get_text() for p in doc))
-            equivalent = normalize(rebuilt) == normalize(shipped)
-            require(equivalent, "Rebuilt and delivered PDF text differs")
-            details.update(pages=len(rebuilt), same_extracted_text=True)
-    return details
+    with pdf.open("rb") as stream:
+        require(stream.read(5) == b"%PDF-", "Tectonic did not produce a PDF")
+    shipped = PAPER / "main.pdf"
+    rebuilt_hash, shipped_hash = digest(pdf), digest(shipped)
+    identical = rebuilt_hash == shipped_hash
+    if not identical:
+        peak = max(peak, compare_pdf_pages(shipped, pdf, work, env))
+    pages = re.search(r"Output written on .+? \((\d+) pages?", diagnostics)
+    require(pages is not None, "The page count is absent from the TeX log")
+    return dict(source_sha256=digest(PAPER / "main.tex"), pdf_sha256=shipped_hash,
+                rebuilt_pdf_sha256=rebuilt_hash, byte_identical=identical,
+                equivalent_rendering=True, ascii=True, tex_warnings=0, box_diagnostics=0,
+                pages=int(pages[1]), cross_reference_labels=refs, bibliography_entries=citations,
+                printed_counts=tables), peak
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--math-only", action="store_true", help="skip the manuscript build")
-    parser.add_argument("--legacy-source", type=Path, help="also regenerate the flag corpus from an external archived source")
-    parser.add_argument("--refresh-catalogue", action="store_true", help="also stream the original published catalogue and compare both slices")
-    parser.add_argument("--output", type=Path, help="write the completed run report to this JSON file")
-    args = parser.parse_args()
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--short", action="store_true", help="omit the GF(5) witness enumeration")
+    ap.add_argument("--record", type=Path, help="save detailed results as JSON")
+    args = ap.parse_args()
+    if sys.version_info < (3, 10):
+        for name in ("python3.14", "python3.13", "python3.12", "python3.11", "python3.10"):
+            candidate = shutil.which(name)
+            if candidate:
+                os.execv(candidate, [candidate, "-B", __file__, *sys.argv[1:]])
+        raise SystemExit("Python 3.10 or newer is required")
+    require(not sys.flags.optimize, "Python assertions must be enabled")
+    old = [ROOT / "verification" / "repairs"]
+    require((old[0] / "checks" / "catalogue_l1.cpp").is_file(),
+            "Could not identify the catalogue and repair suite")
+    env = dict(os.environ, PYTHONHASHSEED="0", PYTHONDONTWRITEBYTECODE="1",
+               SOURCE_DATE_EPOCH="1796515200", FORCE_SOURCE_DATE="1")
+    env.pop("PYTHONOPTIMIZE", None)
     start = time.monotonic()
-    with tempfile.TemporaryDirectory(prefix="rota-verify-") as folder:
-        suite = Suite(Path(folder))
-        extract_slices(suite.temp)
-        if args.refresh_catalogue:
-            fresh = suite.temp / "download"
-            suite.compare("Published catalogue provenance", suite.python("catalogue_fetch", fresh), "catalogue_source.json")
-            for name in ("rank3_on9.txt", "rank4_on8.txt"):
-                require(digest(fresh / name) == HASHES[name], f"Public catalogue slice differs: {name}")
-        if args.legacy_source:
-            reconstructed = suite.temp / "replayed.json.gz"
-            suite.run("Regenerate archived flag inputs and compare archived results",
-                      suite.python("regenerate_flag_corpus", args.legacy_source.resolve(), reconstructed))
-            require(gzip.decompress(reconstructed.read_bytes()) == (suite.temp / "flag_samples.json").read_bytes(),
-                    "Regenerated flag corpus differs")
-        compiler = os.environ.get("CXX", "c++")
-        for stem in ("catalogue_l1", "binary_small", "binary5", "blind_prefix", "marked_low", "holes_check"):
-            suite.run("Compile " + stem, [compiler, "-O3", "-std=c++17", CHECKS / (stem + ".cpp"), "-o", suite.temp / stem])
-        for n, support in ((3, 9), (4, 8)):
-            suite.compare(f"All matroid restrictions, rank {n}", [suite.temp / "catalogue_l1", n, suite.temp / f"rank{n}_on{support}.txt"], f"catalogue{n}.txt")
-            suite.compare(f"Binary hyperplane restrictions, rank {n}", [suite.temp / "binary_small", n], f"binary{n}.txt")
-        for stem, name in (("binary5", "All binary rank-five L1 cases"), ("blind_prefix", "Search for rank-five four-row prefixes"),
-                           ("marked_low", "Minimal marked-transfer obstruction")):
-            suite.compare(name, [suite.temp / stem], stem + ".txt")
-        suite.compare("Independent finite-rank witnesses and hyperplane replays",
-                      suite.python("independent_verify", suite.temp), "independent_verify.json", cwd=DATA)
-        for script, title, ref in (
-            ("flag_corpus", "Real-matroid full-flag paths", "flag_check"), ("triangle_cycle", "Sharp graphic width-one examples", "triangle_check"),
-            ("exceptional_row", "One-exceptional-row examples", "exceptional_check"), ("positive_checks", "Block assembly and frozen completion", "positive_checks"),
-            ("prefix_verify", "Independent prefix orbit cover, weak flats and multiplicities", "prefix_checks"),
-            ("asymmetric", "Unequal multiplicity induction and actual binary prefixes", "asymmetric"),
-            ("field_prefix", "Unequal prefixes over odd finite fields", "field_prefix"),
-            ("degenerate", "One exceptional pair and the protected path", "degenerate"), ("dynamic", "Static and dynamic paths on the explicit graphs", "dynamic"),
-            ("revisit", "Complete marked-transfer tree and graphic lifts", "revisit")):
-            suite.compare(title, suite.python(script), ref + ".json", cwd=DATA)
-        check_holes(suite, 6, 600, 610206)
-        check_holes(suite, 7, 150, 710206)
-        manuscript = None if args.math_only else build_manuscript(suite)
-        rss = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
-        child_peak = rss if sys.platform == "darwin" else rss * 1024
-        require(child_peak < LIMIT, "Kernel-reported child RSS exceeded the memory budget")
-        result = dict(status="pass", platform=platform.system(), python=platform.python_version(),
-                      seconds=round(time.monotonic() - start, 2), checks=len(suite.stages),
-                      sampled_tree_peak_bytes=suite.tree_peak, child_peak_rss_bytes=child_peak,
-                      limit_bytes=LIMIT, catalogue_download_checked=args.refresh_catalogue,
-                      archived_source_regenerated=bool(args.legacy_source), manuscript=manuscript, stages=suite.stages)
-    if args.output:
-        args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    print(f"PASS  {result['checks']} stages, {result['seconds']:.2f} s, observed tree peak {suite.tree_peak / 1e6:.1f} MB")
+    with tempfile.TemporaryDirectory(prefix="rota-verification-") as directory:
+        work = Path(directory)
+        stages = []
+        for name, script, opts in (
+            ("Repairs and block constructions", old[0] / "verify_all.py",
+             ["--math-only", "--output", str(work / "repair.json")]),
+            ("Prefix and exchange certificates", PREFIX / "verify_all.py",
+             (["--short"] if args.short else []) + ["--record", str(work / "prefix.json")]),
+        ):
+            print(f"Running {name} ...", flush=True)
+            peak = run([sys.executable, "-B", str(script), *opts], ROOT, env, work / "suite.txt")
+            result = json.loads(Path(opts[-1]).read_text())
+            ok = result.get("all_passed") or result.get("status") == "pass"
+            require(ok, f"{name} failed")
+            if script.parent == PREFIX:
+                require(result["full"] == (not args.short), "Unexpected finite-field scope")
+            stages.append(dict(suite=name, peak_tree_bytes=peak, results=result))
+            print(f"PASS {name} ({len(result['stages'])} stages)", flush=True)
+        reference = census_reference()
+        paper, peak = paper_check(work, env)
+        usage = resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss
+        child_peak = usage if sys.platform == "darwin" else usage * 1024
+        peaks = [peak, child_peak] + [s["peak_tree_bytes"] for s in stages]
+        require(max(peaks) < LIMIT, "Memory budget exceeded")
+        record = dict(version="2.0.0", passed=True, mode="short" if args.short else "full",
+                      elapsed_seconds=round(time.monotonic()-start, 2),
+                      peak_rss_bytes=max(peaks), limit_bytes=LIMIT, suites=stages,
+                      gf5_reference_sha256=reference, manuscript=paper)
+        if args.record:
+            tmp = args.record.with_suffix(args.record.suffix + ".tmp")
+            tmp.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
+            tmp.replace(args.record)
+        match = "identical PDF bytes" if paper["byte_identical"] else "identical page text and rendering"
+        print(f"PASS manuscript and bibliography; {match}; maximum observed RSS {max(peaks):,} bytes")
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (ValueError, OSError) as exc:
-        sys.exit(f"FAIL  {exc}")
+    main()

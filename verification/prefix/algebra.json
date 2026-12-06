@@ -1,0 +1,23 @@
+{
+  "cube_root_mod_7": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "positive_rank_one": {
+    "3": 18,
+    "5": 1110,
+    "7": 230222,
+    "9": 133660800,
+    "11": 55111746096
+  },
+  "rank9_admissible_stars_with_fixed_P": 525,
+  "even_block_lifts": [
+    5,
+    9,
+    13
+  ]
+}
