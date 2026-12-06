@@ -1,7 +1,7 @@
 {
   "title": "Single-defect repair and three row types in Rota basis arrays",
-  "version": "4.0.0",
-  "publication_date": "2026-12-06",
+  "version": "4.1.0",
+  "publication_date": "2026-12-07",
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
@@ -19,7 +19,7 @@
       "affiliations": []
     }
   ],
-  "description": "Version 4.0.0 completes the universal ambient prefix theorem for three copies of each of two bases in dimension seven over every field by proving a polynomial identity equating a sum of legal normal determinants to (det X)^3 in F_2[X_ij] via a distinguished seventh column and exterior power on the first six columns; combined with the integral alternating identity 8(det X)^3, this shows (det X)^{12} lies in the rank-7 integral placement ideal. The paper also explains the characteristic-two cycle-reversal obstruction for full-slot alternation in odd dimension, establishes exact all-field rainbow decompositions whenever two of three positive row multiplicities are at most four (including every (a,4,4)), introduces a characteristic-p Frobenius block dilation giving (2^e a, 4*2^e, 4*2^e) in characteristic two for all a >= 1 and e >= 0 (and (s p^e, s p^e, s p^e) for s=2,3,4), gives sufficient all-field ranges for (a,s,s) with s=5..9 (a >= 22, 50, 58, 64, 110), and gives a ground-set prefix criterion for disjoint bases in rank-five sparse paving matroids.",
+  "description": "In dimension seven over every field, three copies of each of two bases admit a prefix accepting every final basis of the ambient space. An integral identity places the ninth power of the determinant in the placement ideal. In rank five every pair of bases of a sparse paving matroid admits a universal ground-set prefix. Three positive multiplicities have exact decompositions over every field whenever two are at most four or when a >= b+c, b >= c and c <= 4. Frobenius dilation gives (ka,4k,4k) and ((5+7t)k,3k,4k) for k a power of the field characteristic, a >= 1 and t >= 0. Arrays of defect one with a common full tight flag admit a repair through arrays of defect at most one.",
   "keywords": [
     "Rota's basis conjecture",
     "rainbow basis",
@@ -27,5 +27,5 @@
     "matroid representation",
     "reconfiguration"
   ],
-  "notes": "Version 4.0.0 closes dimension seven A^3 B^3 universal ambient prefixes over every field of characteristic two (giving (det X)^{12} in the rank-7 integral placement ideal), proves all-field exact rainbow decompositions whenever two of three row multiplicities are at most four (including all (a,4,4)), adds characteristic-p Frobenius block dilation giving (2^e a, 4*2^e, 4*2^e) in characteristic two, adds all-field sufficient ranges for (a,s,s) at s=5..9, and adds a rank-five sparse paving matroid prefix criterion."
+  "notes": "The integral rank-seven exponent drops from twelve to nine, and four is the smallest nonzero absolute coefficient for three complete alternating groups. The rank-five sparse paving prefix theorem now covers every pair of bases. The dominance range with smallest multiplicity at most four has no exceptions. For equal minority multiplicities 5 through 9 the respective sufficient bounds on a are 12, 24, 44, 48 and 74. The equal and unequal Frobenius families hold in every prime characteristic."
 }

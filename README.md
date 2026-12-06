@@ -1,29 +1,30 @@
 # Single-defect repair and three row types in Rota basis arrays
 
-**Authors:** Qian Peng (corresponding author, `qianpeng@student.unimelb.edu.au`, ORCID [0009-0009-2486-2485](https://orcid.org/0009-0009-2486-2485)) and Peiwei Wu (ORCID [0009-0008-3096-1669](https://orcid.org/0009-0008-3096-1669))
+Qian Peng (corresponding author, [email](mailto:qianpeng@student.unimelb.edu.au), [ORCID](https://orcid.org/0009-0009-2486-2485)) and Peiwei Wu ([ORCID](https://orcid.org/0009-0008-3096-1669)).
 
-**Current release:** `v4.0.0` (34 pages, dated 6 December 2026)  
-**PDF:** `paper/main.pdf` (SHA-256 `e02ddc91974e4110b1014684e570b9e23d4a7b619e0ad54077a212546a2d2891`)  
-**Portable verifier:** `verify.pyz` (SHA-256 `2ec620c31fbf21f3fe5efe825011137f19d5c9de461fb8f97d599b5b76cbb097`)
+**Local manuscript candidate v4.1.0**, 7 December 2026, 36 pages. [Manuscript](paper/main.pdf) · [TeX source](paper/main.tex) · [Published v4.0.0](https://doi.org/10.5281/zenodo.24895349)
 
-## Main results
+## Results
 
-- **All-field universal ambient prefix in dimension 7 (Theorem 5.6):** Given any two bases $A, B$ in dimension 7 over **every field** (including all finite and infinite fields of characteristic 2), three copies of each can be arranged in six rows so that *any* subsequent seventh basis of the ambient space completes the columns to seven bases. In characteristic 2, distinguishing the seventh column as a tensor factor and taking an exterior power in the first six yields a polynomial identity equating a sum of legal normal determinants to $(\det X)^3$ in $\mathbb{F}_2[X_{ij}]$. Combined with the integral alternating identity $8(\det X)^3 \in I_7$ (Theorem 5.2, which covers all odd dimensions $2m+1 \ge 5$ in characteristic $\ne 2$), this implies **`(\det X)^{12} \in I_7`** in the integral placement ideal. (Proposition 5.5 explains the need for a distinguished column by proving that full-slot alternation vanishes identically in characteristic 2 in odd dimension.)
-- **All-field exact rainbow decompositions for three row types (Theorem 6.3, Corollaries 6.4 & 6.6):** Whenever two of three positive row multiplicities are at most `4` — including **`(a, 4, 4)` for every `a >= 1`** — an exact rainbow decomposition exists over **every field** (where all three bases may influence the placement, distinct from an ambient prefix). For `(a, s, s)` with `s = 5, 6, 7, 8, 9`, all-field decompositions are certified for all `a >= 22, 50, 58, 64, 110` respectively (plus individual `a = 2, 3` cases and `(4,5,5)`). For unequal multiplicities with $a \ge b+c$, $b \ge c$: covered unconditionally for $c \in \{2,3\}$, and for $c = 4$ for all $b \ge 11$ (leaving 8 finite pairs at smaller $b$).
-- **Frobenius block dilation (Proposition 6.5):** In characteristic $p$, copying incidence sets $k = p^e$ times lifts any nonzero auxiliary coefficient for `(a,b,c)` to `(ka,kb,kc)` (up to sign, raised to the $k^2$-th power). In characteristic 2 this gives exact decompositions of **`(2^e a, 4·2^e, 4·2^e)`** for all $a \ge 1, e \ge 0$, and `(s p^e, s p^e, s p^e)` in characteristic $p$ for $s \in \{2,3,4\}$.
-- **Rank-5 sparse paving matroids & single-defect repair (Proposition 5.10, §1–4):** Ground-set prefix for disjoint bases when at most 59 of 100 mixed 4-subsets have enlarged closure (in particular $\le 19$ circuit-hyperplanes); single-defect repair in at most $\lfloor n/2 \rfloor (n-1)$ within-row transpositions for arbitrary matroids sharing a full tight flag, and general repair for $\le 2$ exceptional edges or $n > 3\Delta(F)$.
-- **Open scope:** Universal characteristic-2 ambient prefixes for odd dimensions $\ge 9$, the minimal integral exponent of $\det X$ in $I_7$, the general single-defect repair threshold $n > 2\Delta(F)$, and unrestricted Rota's basis conjecture remain open.
+- **A final basis supplied last.** In dimension seven over every field, three copies of each of two given bases admit a prefix accepting every final basis of the ambient space. In characteristic two the proof distinguishes the seventh column and reads a placement identity from an exterior-power coordinate. Over the integers a normalized alternating sum equals $4(\det X)^3$. It follows that $(\det X)^9\in I_7$. The least exponent lies between 3 and 9. Four divides every coefficient from three complete alternating groups (Proposition 5.3 and Theorem 5.6).
+- **Rank-five sparse paving matroids.** Any two bases admit a ground-set prefix accepting every final basis of the matroid. For disjoint bases the proof excludes 35 possible Hall obstructions by a 76-node relabelling tree and treats outside points by a same-colour edge swap (Theorem 5.8 and Proposition 5.10).
+- **Three row multiplicities.** Over every field there is an exact decomposition whenever two of the three positive multiplicities are at most four, and whenever $a\ge b+c$, $b\ge c$ and $c\le4$. All three bases may influence these placements. For $(a,s,s)$ with $s=5,6,7,8,9$, the respective sufficient bounds on $a$ are 12, 24, 44, 48 and 74 (Theorem 6.3 and Corollaries 6.4 and 6.6).
+- **Frobenius dilation.** In any prime characteristic $p$, let $k=p^e$, $e\ge0$. Both $(ka,4k,4k)$ for $a\ge1$ and $((5+7t)k,3k,4k)$ for $t\ge0$ have exact decompositions. The singleton residue in odd characteristic has a five-group integral coefficient of $-16$ (Proposition 6.5).
+- **Single-defect repair.** When all row bases share a full tight flag, at most $\lfloor n/2\rfloor(n-1)$ within-row transpositions repair a defect-one array while preserving defect at most one. The paper also gives repair conditions for two minority rows and computes finite repair distances.
 
-## Standalone verification
+The general characteristic-two ambient-prefix question remains open from rank nine onward. The integral exponent and the sufficient multiplicity bounds above need not be optimal.
 
-`verify.pyz` is a self-contained archive containing the manuscript source, finite certificates (`prefix.json`, `coefficients.json`), dual Python and C++17 implementations of the new algebraic checks, and the inherited fast verification suites. Run serially (requires Python 3.10+, a C++17 compiler, and cached Tectonic for the final reproducible-PDF stage):
+## Verification
 
-```bash
+Run the [portable verifier](verify.pyz) with Python 3.10 or later, a C++17 compiler and a cached Tectonic installation.
+
+```sh
 python3 -B verify.pyz --short
 ```
 
-All **12/12** top-level stages pass serially (peak RSS ~330.4 MiB / 346.5 MB). *(Note: `verification/` retains the earlier standalone baseline scripts for transparency; use root `verify.pyz` for the complete `v4.0.0` verification.)*
+The serial suite recomputes the 25 signed integer evaluations by two exact expansions and checks their reductions modulo two. It replays the rank-seven and rank-nine signed alternants, all 76 Hall-tree nodes, and the semigroup conductors. The exterior-algebra, finite-field and earlier repair checks are included. The manuscript stage rebuilds the PDF and compares its bytes. The [auxiliary matrices](verification/placements/witnesses.json) and [replay sources](verification/placements/) are available separately.
 
-## Author contributions and use of AI
-
-Qian Peng and Peiwei Wu conceived the research program, posed the single-defect repair and three-row-type Rota basis array problems, directed the proof strategy, and take responsibility for the content of the paper. AI assistants (Codex and Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
+| File | SHA-256 |
+| --- | --- |
+| Manuscript PDF | `63333ca21c8e56c0d2aa1be1d8d75975a2c0dc6955e5b2b79640315f2b5415d5` |
+| Portable verifier | `c3194740c9f2f3fc889293261e647fc741b7ba33897e10f8b370e2d760e4a6e9` |
