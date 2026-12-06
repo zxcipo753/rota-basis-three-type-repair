@@ -1,6 +1,6 @@
 {
   "title": "Single-defect repair and three row types in Rota basis arrays",
-  "version": "3.0.0",
+  "version": "4.0.0",
   "publication_date": "2026-12-06",
   "upload_type": "publication",
   "publication_type": "preprint",
@@ -19,7 +19,7 @@
       "affiliations": []
     }
   ],
-  "description": "Version 3.0.0 proves an all-odd-rank integral polynomial identity showing that for every m >= 2 in dimension 2m+1 over any field of characteristic zero or odd characteristic, any two known bases A, B admit a universal ambient prefix for A^m B^m accepting every final basis, with alternating determinant coefficient +/- 2^m (det X)^m. In dimension five, a single cyclic template closes characteristic two over every extension field and places (det X)^4 inside the integral placement ideal. Further results establish ordinary exact decompositions for (a,2,2) (all a >= 1) and (a,3,3) (all a >= 2) over every field, unit-determinant simultaneous integral prefixes for all rank-five regular and rank-seven cographic basis pairs, single-defect repair bounds, and finite obstruction examples.",
+  "description": "Version 4.0.0 completes the universal ambient prefix theorem for three copies of each of two bases in dimension seven over every field by proving a polynomial identity equating a sum of legal normal determinants to (det X)^3 in F_2[X_ij] via a distinguished seventh column and exterior power on the first six columns; combined with the integral alternating identity 8(det X)^3, this shows (det X)^{12} lies in the rank-7 integral placement ideal. The paper also explains the characteristic-two cycle-reversal obstruction for full-slot alternation in odd dimension, establishes exact all-field rainbow decompositions whenever two of three positive row multiplicities are at most four (including every (a,4,4)), introduces a characteristic-p Frobenius block dilation giving (2^e a, 4*2^e, 4*2^e) in characteristic two for all a >= 1 and e >= 0 (and (s p^e, s p^e, s p^e) for s=2,3,4), gives sufficient all-field ranges for (a,s,s) with s=5..9 (a >= 22, 50, 58, 64, 110), and gives a ground-set prefix criterion for disjoint bases in rank-five sparse paving matroids.",
   "keywords": [
     "Rota's basis conjecture",
     "rainbow basis",
@@ -27,5 +27,5 @@
     "matroid representation",
     "reconfiguration"
   ],
-  "notes": "Version 3.0.0 adds the all-odd-rank universal ambient prefix theorem for A^m B^m in odd and zero characteristic (coefficient +/- 2^m), the characteristic-two single cyclic template and integral ideal membership (det X)^4 in rank five, all-field exact decompositions for (a,2,2) (a >= 1) and (a,3,3) (a >= 2), and simultaneous unit-determinant integral prefixes for rank-five regular and rank-seven cographic pairs."
+  "notes": "Version 4.0.0 closes dimension seven A^3 B^3 universal ambient prefixes over every field of characteristic two (giving (det X)^{12} in the rank-7 integral placement ideal), proves all-field exact rainbow decompositions whenever two of three row multiplicities are at most four (including all (a,4,4)), adds characteristic-p Frobenius block dilation giving (2^e a, 4*2^e, 4*2^e) in characteristic two, adds all-field sufficient ranges for (a,s,s) at s=5..9, and adds a rank-five sparse paving matroid prefix criterion."
 }

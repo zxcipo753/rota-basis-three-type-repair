@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,array}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Single-defect repair and three row types in Rota basis arrays},pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Version 3.0.0. Matroid theory and rainbow decompositions},pdfkeywords={matroid theory, rainbow bases, basis exchange, reconfiguration, Rota basis conjecture}}
+\hypersetup{pdftitle={Single-defect repair and three row types in Rota basis arrays},pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Version 4.0.0. Matroid theory and rainbow decompositions},pdfkeywords={matroid theory, rainbow bases, basis exchange, reconfiguration, Rota basis conjecture}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -22,11 +22,11 @@
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.
 ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}}
 \qquad Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}}}
-\date{Version 3.0.0\quad 6 December 2026}
+\date{6 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Let two bases of a vector space of dimension \(2m+1\) be given, each with multiplicity \(m\). For every \(m\ge2\) in characteristic different from two, their rows can be arranged before an arbitrary final basis is supplied. The proof gives an integral identity with coefficient \(2^m\) up to sign. In dimension five a cyclic template gives the same conclusion in characteristic two. For ordinary decompositions, over every field we obtain all multiplicities \((a,2,2)\) with \(a\ge1\) and \((a,3,3)\) with \(a\ge2\). In arbitrary matroids block contraction handles \((a,b,1)\) for \(a\ne b\). We also study repair from an array with one column of corank one and all other columns bases. A common full tight flag guarantees repair in at most \(\lfloor n/2\rfloor(n-1)\) within-row transpositions while the total defect stays at most one. For two minority rows a sparse graph of exceptional pairs gives a second sufficient condition.
+In dimension seven over every field, three copies of each of two given bases can be arranged so that any final basis completes the columns. In characteristic two we prove a polynomial identity by distinguishing one column in an exterior power. The integral ideal of placement determinants contains the twelfth power of the determinant. A second construction gives ordinary rainbow decompositions over every field whenever two of three row multiplicities are at most four, including every \((a,4,4)\). In characteristic two this gives \((2^e a,4\cdot2^e,4\cdot2^e)\) for all \(a\ge1\) and \(e\ge0\). In characteristic different from two the ambient prefix construction works in every odd dimension \(2m+1\), \(m\ge2\). For an arbitrary matroid with a common full tight flag on its row bases, an array of total rank defect one can be repaired in at most \(\lfloor n/2\rfloor(n-1)\) within-row transpositions while retaining total defect at most one.
 \end{abstract}
 \noindent\textit{2020 Mathematics Subject Classification.} Primary 05B35. Secondary 05C70, 05B15.\\
 \textit{Keywords.} Rota's basis conjecture, rainbow basis, matroid exchange, matroid representation, reconfiguration.
@@ -53,7 +53,7 @@ The link between existence and repair is the freedom to change a single row basi
 
 With two minority rows and no common flag, the obstruction to freezing the other rows is already visible in a rank-two contraction. Let \(F\) be the graph on the majority basis \(Y\) in which \(hg\) is an edge if \(\cl(Y\setminus\{h,g\})\) contains a minority element. At a stall, replacing a majority element changes two omitted pairs. Section~\ref{sec:two} chooses this exchange so that fewer columns omit an edge of \(F\). The construction works when \(F\) has at most two edges or when \(n>3\Delta(F)\). Section~\ref{sec:obstructions} identifies the first binary and graphic examples in which strict decrease at a prescribed target is impossible.
 
-For three row types, Schubr's block contraction \cite{schubr} splits a repeated basis among smaller minors. Varying block sizes gives every unequal singleton triple \((a,b,1)\) in arbitrary matroids, but the balanced rank \(2m+1\) cannot contain two blocks of size \(m+1\). Sections~\ref{sec:prefixes} and~\ref{sec:mixed} address this boundary. Bollen and Draisma's online obstruction \cite{online} already applies in rank three over fields containing a primitive cube root of unity. Here the two known frames may be inspected together. We partition slots before assigning physical rows, so that alternation in the labels of a single frame produces a determinant power with a nonzero coefficient in every odd characteristic and in characteristic zero. In rank five an independent relabeling identity covers every field of characteristic two. For ordinary decompositions, prescribing only the number of entries of each type in each column leads to explicit coefficients and removes the unbounded-rank thresholds for two and three repeated minority rows in Theorem~\ref{thm:mixed}. Section~\ref{sec:windows} explains the limitations of two more restricted placements.
+For three row types, Schubr's block contraction \cite{schubr} splits a repeated basis among smaller minors. Varying block sizes gives every unequal singleton triple \((a,b,1)\) in arbitrary matroids, but the balanced rank \(2m+1\) cannot contain two blocks of size \(m+1\). Sections~\ref{sec:prefixes} and~\ref{sec:mixed} address this boundary. Bollen and Draisma's online obstruction \cite{online} already applies in rank three over fields containing a primitive cube root of unity. Here the two known frames may be inspected together. We partition slots before assigning physical rows, so that alternation in the labels of a single frame produces a determinant power with a nonzero coefficient in every odd characteristic and in characteristic zero. In rank five a cyclic relabeling identity covers characteristic two. In rank seven a single alternating frame of slots already cancels. We keep one column distinguished and take the exterior power of the other six. On the resulting space an explicitly checked vector transforms by a power of the determinant and has a preimage under simultaneous exterior multiplication. Reading one coordinate gives the polynomial identity of Theorem~\ref{thm:seven}. It holds over the prime field as a polynomial and hence applies to pairs first defined over any extension. For ordinary decomposition all three bases may influence the arrangement. Section~\ref{sec:mixed} uses this freedom to cover all triples with two multiplicities at most four, as well as further classes with two growing multiplicities.
 
 \section{Repair along a common full flag}\label{sec:flag}
 Let \(F_0=\cl(\varnothing)\subset F_1\subset\cdots\subset F_n=E(M)\) have \(\rk F_k=k\).
@@ -413,6 +413,90 @@ D_2&1&-10&20&25&-40&-40&44
 \]
 by the same two-term expansion. For \(T\) the totals are \(120,-1200,2400,1800,-3600,-2400,2880\). Choose the first determinant permutation freely and count the second by the cycle type of their quotient and its sign. Thus \(60(D_2-D_1)\) and \(T\) have the same orbit totals. Summing over all relabelings multiplies each total by its orbit stabilizer at every monomial of that orbit. Since \(T\) is invariant and \((5!)^2/60=240\), this proves~\eqref{eq:240}.
 
+\subsection{A distinguished column in dimension seven}
+\label{sec:marked}
+In characteristic two one must keep track of how labels from different columns interact. There is already cancellation if just one frame of slots is alternated.
+
+\begin{proposition}\label{prop:strip}
+In dimension \(2m+1\), assign \(m\) coordinate entries to each column, with each axis used \(m\) times. Select any \(2m+1\) of the remaining second-basis slots. The normalized alternation of the normal determinant in the labels of one independent frame occupying those slots vanishes identically in characteristic two. All other slots may contain arbitrary vectors.
+\end{proposition}
+\begin{proof}
+By alternating multilinearity and cancellation of the within-column factorials over the integers, it suffices to evaluate the selected frame at the identity. Expand every other slot separately in the coordinate basis. In a contributing term the axes already assigned in each column are distinct. Each coordinate has precisely two free columns: it has to appear once among the selected labels and once as a missing coordinate in the determinant of normals. If this count fails the term contributes zero.
+
+Make a graph on the columns with one labelled edge for each coordinate, joining its two free columns. Orient the edge toward the column in which that coordinate is missing. A contribution is exactly an orientation of indegree one at each vertex. Indeed the other free coordinates fill the selected slots, in the unique increasing order. Every component admitting such an orientation has as many edges as vertices, hence a unique cycle. Reversing that cycle in the component of the first column pairs the contributions. A pair of parallel edges gives a cycle of length two. The paired terms cancel in characteristic two.
+\end{proof}
+
+We keep the seventh column separate and take an exterior power in the other six. Its basis still remembers a set of six distinct column triples. This is sufficient to retain a determinant character that accepts every possible final basis.
+
+\begin{theorem}\label{thm:seven}
+In dimension seven over every field, any two bases \(A,B\) admit a universal ambient prefix for \(A^3B^3\). In characteristic two a sum of placement determinants equals \((\det X)^3\) as a polynomial. In \(\mathbb Z[X_{ij}]\) the ideal generated by the rank-seven placement determinants contains \((\det X)^{12}\).
+\end{theorem}
+
+Put \(V=\mathbb F_2^7\), and define
+\[
+ E_r=\bigwedge^6\!\left(\bigwedge^r V\right)\otimes\bigwedge^r V .
+\]
+Write \(\rho_r(X)\) for the induced action. Given seven factors \(u_j\in\bigwedge^3 V\), append the seven vectors of a volume element \(\omega=e_0\wedge\cdots\wedge e_6\) in all orders, one per factor, and project the first six outputs to their exterior power. Thus the output is the sum over \(\pi\in S_7\) of
+\[
+ \left(\bigwedge_{j=0}^{5}(u_j\wedge e_{\pi(j)})\right)
+       \otimes(u_6\wedge e_{\pi(6)}).
+\]
+If two of the first six inputs agree, interchanging their appended vectors pairs the summands. The expression therefore descends to \(\beta:E_3\to E_4\). Alternation in the appended frame gives the covariance
+\begin{equation}\label{eq:covariance}
+             \rho_4(X)\beta=(\det X)\,\beta\rho_3(X).
+\end{equation}
+This is an identity of polynomial maps, and all signs in its construction are positive in characteristic two.
+
+We use the following finite exterior-algebra calculation. The orbit representatives and the full rank test are specified so that the calculation can be reproduced without a table of individual layouts.
+
+\begin{lemma}\label{lem:marked}
+There are binary vectors \(v\in E_3\) of weight \((3,\ldots,3)\) and \(w=\beta v\ne0\) such that \(\rho_4(X)w=(\det X)^4w\) over every characteristic-two extension.
+\end{lemma}
+\begin{proof}[Finite proof]
+Encode a triple \(S\) by \(\sum_{i\in S}2^i\). A word \((x_0,\ldots,x_5;x_6)\) has six strictly increasing triples and a distinguished seventh triple, which may repeat one of the first six. Each label occurs three times. For \(E_3\) the masks are the actual input sets. For \(E_4\) they are the complements of the output four-sets. Take \(w\) to be the sum of the distinct words in the twelve coordinate-permutation orbits of Table~\ref{tab:marked}. They have disjoint supports totalling \(46{,}200\) words.
+
+\begin{table}[htbp]\centering\small
+\caption{Twelve orbit representatives of the determinant-character vector. Each final mask singles out the seventh column.}\label{tab:marked}
+\begin{tabular}{@{}rrrrrr|r@{\qquad}rrrrrr|r@{}}
+\toprule
+\multicolumn{6}{c}{Six masks}& Last &\multicolumn{6}{c}{Six masks}& Last\\\midrule
+7&11&13&50&84&104&112 &7&11&44&88&98&112&21\\
+7&11&13&84&104&112&50 &7&21&44&88&98&112&11\\
+7&11&19&44&84&112&104 &7&28&49&84&98&104&11\\
+7&11&19&84&104&112&44 &11&21&42&88&100&112&7\\
+7&11&21&88&98&100&56 &11&21&44&88&98&112&7\\
+7&11&42&88&100&112&21 &11&28&49&84&98&104&7\\
+\bottomrule\end{tabular}
+\end{table}
+
+Permutations fix \(w\), and a diagonal matrix acts on it by its determinant to the fourth power. Test the transvection \(e_0\mapsto e_0+t e_1\) with \(t\) an indeterminate. For each word replace any nonempty subset of masks containing 1 and omitting 0 by the masks with these two bits interchanged. Sort the first six, discarding a repetition. For each number of replacements toggle the resulting words modulo two. The first, second and third degree lists have respectively \(85{,}680\), \(46{,}920\) and \(7{,}200\) contributions before cancellation and empty supports afterwards. At most three masks contain 1. Conjugation gives all elementary transvections. Together with diagonal matrices and permutations they generate the invertible matrices over every extension.
+
+Here is the image calculation. Form the set \(\mathcal W\) of all words above. One may first fix the last mask to be \(7\), choose six distinct triples in increasing order with remaining label counts \((2,2,2,3,3,3,3)\), and transport to each possible last mask. Let \(H\) be the order-21 group \(i\mapsto di+h\) on \(\mathbb Z/7\), with \(d\in\{1,2,4\}\). Use the least word in each \(H\)-orbit. On orbit-sum coordinates form the following binary matrix \(L\). For each representative \(x\), start its column at zero. For each permutation \((k_0,\ldots,k_6)\) with \(k_j\notin x_j\), form
+\[
+                      y_j=[7]\setminus(x_j\cup\{k_j\}),
+             \qquad [7]=\{0,\ldots,6\}.
+\]
+Discard a repeat among the first six \(y_j\), otherwise sort them and toggle the row of the \(H\)-orbit of \(y\). This gives the action of \(\beta\) on orbit sums: summing all translates of a word counts each orbit term an odd number of times. To append \(w\), set its orbit coordinate to one precisely on the orbits in the table.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Words & \(S_7\)-orbits & \(H\)-orbits & \(\rk L\) & \(\rk[L\mid w]\)\\\midrule
+82,845 & 32 & 3,961 & 1,766 & 1,766\\\bottomrule
+\end{tabular}
+\end{center}
+For either rank, process columns in increasing representative order, followed by the appended vector if present. Repeatedly cancel its highest occupied row against the stored pivot in that row. Store a nonzero remainder as a new pivot. The equal ranks give the required preimage. A second check expands a supplied preimage of 578 orbit sums into \(12{,}096\) distinct labelled terms and applies \(\beta\) before any orbit compression. Its support is precisely the stated support of \(w\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:seven}]
+Apply~\eqref{eq:covariance} to the preimage in Lemma~\ref{lem:marked} over the rational function field of a generic matrix \(X\). Cancelling one determinant gives
+\[
+                       \beta\rho_3(X)v=(\det X)^3 w .
+\]
+Both sides have polynomial entries, so the equality holds in \(\mathbb F_2[X_{ij}]\). Read any coordinate in the support of \(w\). For one input word, an ordered target of seven four-sets fixes the seven complementary triples of axes. Appending distinct missing axes in all orders gives exactly the determinant of the seven normal rows, by expanding its minors. Extracting the exterior coordinate sums this expression over the \(6!\) orders of the first six output sets. Every input label and every complementary axis occurs three times. Regular bipartite factorization places the three physical rows of each type. Hence the selected coordinate is a sum of legal placement determinants equal to \((\det X)^3\). At an invertible matrix some placement has independent normals. Lemma~\ref{lem:hall} gives the ambient prefix, and Theorem~\ref{thm:polar} covers the other characteristics.
+
+Write \(T=(\det X)^3\) in the quotient of the integer polynomial ring by the placement ideal. The integral alternating identity gives \(8T=0\). Lifting the binary identity just proved gives \(T=2R\) there for some integral class \(R\). Consequently \(T^4=8R^3T=0\), as asserted. More generally the same lifting argument gives \((\det X)^{m(m+1)}\) in dimension \(2m+1\) whenever the placement span contains \((\det X)^m\) modulo two, using Theorem~\ref{thm:polar} for \(m\ge2\).
+\end{proof}
+
 \subsection{Contraction at a common point}
 An intersection between the known bases can be used twice. After contracting a shared point, one column will receive an element of the last basis by symmetric exchange. That exchange puts all the remaining last-basis elements into a single contraction, where they can be distributed to smaller minors.
 
@@ -442,6 +526,15 @@ There is a conditional version in every odd rank. Suppose \(A,B\) share a point 
 Use \(U\) as the special column. At \(u\in U_i\) use \(V_{3-i}\cup(U_i\setminus\{u\})\), appending the type of \(x\) that gives \(m\) labels of each type. Each internal label occurs \(m\) times. Counting all positions of each type gives \(m\) copies of each label of \(x\). Exchange as above and partition \(C-c_0\) into bases of the two minors \((M/x)/V_{3-i}\). Their partial columns are the coordinate hyperplanes of \(U_i\). Intersecting \(k\) of these flats gives the closure of the \(m-k\) remaining basis elements, so~\eqref{eq:hall} supplies both completions. For example, when \(m\) is even and the residual frames split over two rank-\(m\) direct summands, choose complementary mixed bases with \(m/2\) labels of each type in each summand. Taking their unions and their parts in the two summands gives~\eqref{eq:colour}.
 
 As a nonrepresentable example, freely coextend the V\'amos matroid once. All \(7{,}381\) unordered pairs of bases, allowing repetition, share a point. After one further free extension there are \(30{,}507\) intersecting pairs and \(121\) disjoint pairs. The intersecting pairs satisfy Theorem~\ref{thm:shared}. In this ten-element example all disjoint pairs also have universal prefixes, checked by the 31 inequalities~\eqref{eq:hall} on the whole ground set.
+
+\begin{proposition}\label{prop:disjoint}
+Let \(A,B\) be disjoint bases of a rank-five sparse paving matroid. Among the 100 four-sets with two elements of each basis, suppose at most 59 have closure larger than themselves. Then \(A^2B^2\) admits a prefix accepting every final basis of the matroid. In particular the conclusion holds if the matroid has at most 19 circuit-hyperplanes.
+\end{proposition}
+\begin{proof}
+Split the edges of \(K_5\) into two Hamilton cycles. Label the edges of one by \(A\) and of the other by \(B\), choosing the two bijections uniformly and independently. Use the four incident edges at each vertex for its column. These choices give the prescribed rows by bipartite factorization. At a fixed vertex the resulting four-set is uniform among the 100 candidates. The expected number of columns with a larger closure is at most \(5\cdot59/100<3\). Fix a labelling with at most two such columns.
+
+Every star is independent. In a sparse paving matroid its closure is the star itself or a circuit-hyperplane containing exactly one additional element. Two stars have union of size seven and therefore distinct closures. Their intersection has rank at most three. For \(k=3,4,5\) columns, a failure of the Hall inequality would require \(6-k\) common elements. Each occurs originally in at most two stars. This would require at least \((k-2)(6-k)\) added incidences, respectively three, four and three. Only two are available. Lemma~\ref{lem:hall} now completes the proof. A five-element circuit-hyperplane contains at most three of the 100 four-sets. Nineteen such hyperplanes account for at most 57.
+\end{proof}
 
 \subsection{Finite fields and integral representations}
 For odd rank label the known bases modulo \(n\). In a cyclic placement column \(j\) takes \(e_{j-1},\ldots,e_{j-m}\) from the coordinate basis and \(B_{\pi(j+1)},\ldots,B_{\pi(j+m)}\) from the other basis. The cyclic orders and the permutation \(\pi\) may depend on the input pair.
@@ -534,11 +627,11 @@ Over a field of characteristic different from two, every singleton triple \((a,b
 Unequal multiplicities follow from Theorem~\ref{thm:asymmetric}. For equal multiplicities use Theorem~\ref{thm:polar} and Chan's ordinary rank-three theorem \cite{chan}. For the second assertion take blocks of sizes \(2s\) and \(2s+1\) in Lemma~\ref{lem:block}. The first has two types and the second has type \((1,s,s)\). Apply the conductor calculation of Corollary~\ref{cor:large}. Regular matroids and their minors are representable over \(\mathbb Q\).
 \end{proof}
 
-\section{Two or three copies of each minority basis}\label{sec:mixed}
+\section{Repeated minority bases and ordinary decompositions}\label{sec:mixed}
 The block construction reduces an unbounded multiplicity to a few small ranks. In these ranks the two minority bases may both be inspected. A coefficient that retains the prescribed number of entries of each type in each column supplies a certificate independent of the input matrices.
 
 \begin{theorem}\label{thm:mixed}
-Over every field the multiplicities \((a,2,2)\) admit an exact decomposition for every \(a\ge1\), and \((a,3,3)\) admit one for every \(a\ge2\). The latter conclusion also holds for \(a=1\) over fields of characteristic different from two and for binary matroids. In particular, all these ordinary decompositions hold for graphic, cographic and regular matroids.
+Over every field the multiplicities \((a,2,2)\) admit an exact decomposition for every \(a\ge1\), and so do \((a,3,3)\) for every \(a\ge1\). In particular, all these ordinary decompositions hold for graphic, cographic and regular matroids.
 \end{theorem}
 
 \begin{lemma}[A coefficient criterion]\label{lem:mixed}
@@ -584,7 +677,111 @@ The following rules reproduce each value. From seed \(k\), start at \(h=k+1\). B
 \]
 preserving the relative order in \(J_i\) inside the two subsequences. Discard terms with any exponent above \(b\). Read the coefficient of \(\prod_j x_j^b\) after the last factor. This is a finite calculation on matrices of order at most six.
 
-It remains to pass to arbitrary \(a\). For \((a,s,s)\), increasing \(a\) by \(2s\) uses one block of size \(2s\) and one block of the old rank in Lemma~\ref{lem:block}. The former has two types. For \(s=2\), the starting values \(a=0,1,2,3\) follow from two-type existence, Theorem~\ref{thm:allfive} and the first two rows of the table. For \(s=3\), start at \(a=2,3,4,5,6,7\). The table gives the first four. Two blocks of six give \(a=6\). For \(a=7\), use blocks of six and seven in characteristic different from two, applying Theorem~\ref{thm:polar} in the second block. The last table entry covers characteristic two. Finally the ambient rank-seven theorem and Theorem~\ref{thm:fields} give \(a=1\) in the indicated cases. Regular matroids have rational representations, including the graphic and cographic classes.
+It remains to pass to arbitrary \(a\). For \((a,s,s)\), increasing \(a\) by \(2s\) uses one block of size \(2s\) and one block of the old rank in Lemma~\ref{lem:block}. The former has two types. For \(s=2\), the starting values \(a=0,1,2,3\) follow from two-type existence, Theorem~\ref{thm:allfive} and the first two rows of the table. For \(s=3\), start at \(a=2,3,4,5,6,7\). The table gives the first four. Two blocks of six give \(a=6\). For \(a=7\), use blocks of six and seven in characteristic different from two, applying Theorem~\ref{thm:polar} in the second block. The last table entry covers characteristic two. Finally Theorem~\ref{thm:seven} gives \(a=1\) in every characteristic. Regular matroids have rational representations, including the graphic and cographic classes.
+\end{proof}
+
+\subsection{Four copies and unequal minority types}
+
+\begin{theorem}\label{thm:four}
+Over every field, three bases with positive multiplicities \((a,b,c)\) have an exact rainbow decomposition whenever at least two of the multiplicities are at most four. In particular \((a,4,4)\) works for every \(a\ge1\).
+\end{theorem}
+
+\begin{proof}
+For the nine-dimensional triple \((1,4,4)\) the odd-characteristic and characteristic-zero conclusions follow from Theorem~\ref{thm:polar}. In characteristic two use the first row of Table~\ref{tab:wide}. It gives a nonzero value over \(\mathbb F_{16}\) with the singleton as the coordinate basis in Lemma~\ref{lem:mixed}. This certificate allows the placement to depend on the singleton. In dimension seven, Theorem~\ref{thm:seven} permits the singleton to be supplied last.
+
+For fixed \(b,c\), a solution at \(a\) propagates to \(a+b+c\) by adding a block of size \(b+c\) in Lemma~\ref{lem:block}. It suffices to cover one set of residues. For \((b,c)=(4,4)\) take \(a=0,\ldots,7\). Two types give zero as a starting multiplicity, the preceding paragraph gives one, and the six remaining values occur in the table up to permutation of types. For \((2,3)\), \((2,4)\) and \((3,4)\), the remaining triples after using the equal pairs and the unequal-singleton theorem are
+\[
+                  (4,2,3),\quad(5,2,4),\quad(5,3,4),\quad(6,3,4).
+\]
+Their certificates are also in the table. When one of \(b,c\) is one, the unequal case is Theorem~\ref{thm:asymmetric}. The equal known types have multiplicity at most four and are covered by Chan's theorem or by the balanced cases just proved.
+\end{proof}
+
+\begin{table}[!ht]\centering\small
+\caption{Prescribed coefficients for mixed types. Integer entries specify two auxiliary matrices and the exact greatest common divisor of their evaluations.}\label{tab:wide}
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Coordinate order & Seed pair I & Seed pair II & GCD & In \(\mathbb F_{16}\)\\\midrule
+$(1,4,4)$ &  &  &  & $(1,30;15)$\\
+$(4,2,3)$ & $(10,0)$ & $(84,18)$ & $2$ & $(14,30;3)$\\
+$(4,2,4)$ & $(8,12)$ & $(137,25)$ & $64$ & $(26,30;9)$\\
+$(4,3,4)$ & $(14,12)$ & $(75,25)$ & $4$ & $(0,30;14)$\\
+$(5,2,4)$ & $(5,0)$ & $(137,25)$ & $2$ & $(26,30;14)$\\
+$(4,4,4)$ & $(8,12)$ & $(60,25)$ & $4$ & $(37,48;2)$\\
+$(5,2,5)$ & $(18,24)$ & $(37,24)$ & $64$ & $(36,38;10)$\\
+$(5,3,4)$ & $(59,25)$ & $(75,25)$ & $1$ & \\
+$(5,3,5)$ & $(1,24)$ & $(12,24)$ & $32$ & $(26,48;5)$\\
+$(5,4,4)$ & $(8,12)$ & $(17,25)$ & $4$ & $(37,48;11)$\\
+$(6,3,4)$ & $(37,25)$ & $(59,25)$ & $2$ & $(0,30;6)$\\
+$(5,4,5)$ & $(2,302)$ & $(3,300)$ & $2$ & $(4,200;4)$\\
+$(6,2,6)$ & $(3,300)$ & $(3,306)$ & $4$ & $(23,38;7)$\\
+$(6,4,4)$ & $(8,25)$ & $(17,25)$ & $1$ & \\
+$(6,3,6)$ & $(8,300)$ & $(41,15)$ & $1$ & \\
+$(6,4,5)$ & $(32,302)$ & $(54,304)$ & $1$ & \\
+$(7,3,5)$ & $(47,32)$ & $(117,32)$ & $4$ & $(44,55;9)$\\
+$(7,4,4)$ & $(8,25)$ & $(50,25)$ & $4$ & $(4,48;11)$\\
+$(7,2,7)$ & $(48,300)$ & $(49,300)$ & $4$ & $(0,200;8)$\\
+$(7,3,7)$ & $(0,304)$ & $(24,300)$ & $1$ & \\
+$(8,2,8)$ & $(3,300)$ & $(50,300)$ & $1$ & \\
+$(8,3,8)$ & $(0,400)$ & $(77,300)$ & $1$ & \\
+$(9,2,9)$ & $(4,300)$ & $(48,300)$ & $1$ & \\
+$(9,3,9)$ & $(3,300)$ & $(4,300)$ & $1$ & \\
+\bottomrule\end{tabular}\end{table}
+
+In Table~\ref{tab:wide}, an integer seed pair \((k,s)\) specifies the auxiliary matrix. The last column gives \((k,s;v)\) with nonzero field value \(v\). Use the same cyclic windows and recurrence for \(h\) as in Table~\ref{tab:mixed}. For \(s<100\) set the current entry to zero when \(\lfloor h/256\rfloor\bmod100<s\) and otherwise use the previous entry rule.
+
+\begin{samepage}For \(200\le s<400\) use the following interval construction. In a block of width \(w=b\) or \(c\) let \(g=0,\ldots,w-1\) be the column within that block. List the units modulo \(n\) in increasing order with zero-based cyclic indexing. In the first block take the unit indexed by \(\lfloor k/7\rfloor+2\) and the shift \(k\bmod5\). In the second use \(\lfloor k/3\rfloor+3\) and \(\lfloor k/11\rfloor\). For row \(i\), put \(r=(ui+\mathrm{shift})\bmod n\) for the chosen unit \(u\). Keep the entry if \([rw,(r+1)w)\) meets \([gn,(g+1)n)\), or if \(\lfloor h/256\rfloor\bmod100<s\bmod100\). All other entries are zero. For \(300\le s<400\) a kept entry is one. For \(200\le s<300\) in the field column it is the four-bit value \(1+(\lfloor h/17\rfloor\bmod15)\). For the entry \((0,400)\) in rank 19 the auxiliary matrix is binary over the integers. Its successive row masks, with bit \(g\) giving column \(g\), are
+\[
+\begin{gathered}
+1027,33,258,22,132,1537,97,12,52,260,\\
+513,193,1026,34,772,25,386,10,68.
+\end{gathered}
+\]
+Its exact coefficient is \(18{,}261\), coprime to \(-22{,}396{,}672\) from \((77,300)\). The two integer values in each certified row have the displayed gcd. Thus an odd prime is covered whenever an integer pair is given, and a field entry covers characteristic two. A row carrying only a field entry asserts precisely that characteristic.\end{samepage}
+
+\begin{corollary}\label{cor:dominant}
+Let \(a\ge b\ge c\) be positive and let \(a\ge b+c\). Over every field an exact decomposition exists if \(c=2\) or \(c=3\). For \(c=4\) it exists for every \(b\ge11\). For \(b<11\) the same conclusion holds outside the following eight pairs \((b,a)\), displayed in increasing order of \(b\).
+\[
+ (7,20),\ (7,21),\ (8,21),\ (8,22),\ (8,23),\ (9,24),\ (9,25),\ (10,27).
+\]
+\end{corollary}
+\begin{proof}
+Put \(d=b+c\). Write \(a+d=kd+t\), where \(k\ge2\) and \(0\le t<d\). Divide \(t\) as evenly as possible between two of the \(k\) blocks, giving sizes \(d+r\) with \(r\le\lceil(d-1)/2\rceil\). Blocks with \(r=0\) have two types. The others have type \((b,r,c)\). If \(r\le4\) use Theorem~\ref{thm:four}. When \(b\ge3c-1\) the bound gives \(b\ge r+c\), so induction on the middle multiplicity applies. For \(c=2\) this already covers \(b\ge5\). For \(c=3\) and \(5\le b\le7\) the only additional type required is \((7,5,3)\), certified in Table~\ref{tab:wide}.
+
+For \(c=4\) the finite exceptions propagate only a bounded distance. Here are details of the arithmetic. For \(5\le b\le27\) in increasing order, take the allowed remainders \(0\le r<b\) for which \(r\le4\) or the previously computed pair \((r,b)\) is covered. Also allow \(r\) when \(\{b,r\}\) with multiplicity is \(\{5,5\}\) or \(\{5,6\}\), by Table~\ref{tab:wide}. Generate sums of the sizes \(b+4+r\), starting at zero. At level \(b\), a value \(a\ge b+4\) is covered when \(a+b+4\) is such a sum. It is enough to test \(a\le (b+3)(b+4)\): all larger ranks follow already from sizes \(b+4,b+5\) by the two-generator bound. The sizes obtained by this recurrence for \(b=5,\ldots,10\) leave the eight pairs displayed above, and for \(11\le b\le27\) leave none. For \(b\ge28\), every smaller \(r\ge5\) in the two-block remainder construction satisfies \(b\ge r+4\) and avoids the listed exceptions. This proves the induction.
+\end{proof}
+
+\subsection{Dilation in positive characteristic}
+
+\begin{proposition}\label{prop:dilate}
+Let \(p\) be prime and \(k=p^e\). If the coefficient in Lemma~\ref{lem:mixed} is nonzero in characteristic \(p\) for \((a,b,c)\), then that lemma also certifies \((ka,kb,kc)\) over every field of characteristic \(p\). In particular, in characteristic two the multiplicities
+\[
+                            (2^e a,\ 4\cdot 2^e,\ 4\cdot 2^e)
+\]
+have an exact decomposition for every \(a\ge1\) and \(e\ge0\).
+\end{proposition}
+\begin{proof}
+For an auxiliary matrix with a nonzero coefficient, make \(k\) copies of its rows and groups. Give every copy of row index \(i\) the ordered neighbourhood consisting of all \(k\) copies of \(J_i\), ordered by copy and then by position. Every column index occurs \(kd\) times, where \(d=b+c\). In the new auxiliary matrix allow entries only between matching copies, using the original values on each. Up to a fixed sign the local determinant factors into \(k\) independent determinants. Write \(f(x)\) for the original product of all local determinants. The new product is
+\[
+                           \pm\prod_{h=1}^k f(x^{(h)})^k .
+\]
+In characteristic \(p\), the coefficient of \(\prod_j x_j^{kb}\) in \(f(x)^k\) is the \(k\)th power of the original coefficient. Hence the new coefficient is its \(k^2\)th power up to sign. The specialization concerns the auxiliary matrix, so the conclusion applies to every triple of input bases.
+
+For the stated family use the characteristic-two coefficients for \((a,4,4)\) with \(1\le a\le7\), permuting types when required. The zero residue is a two-type block. Dilate these finite certificates and then add blocks of size \(8k\). The same argument applied to the directly certified balanced triples \((s,s,s)\), \(s=2,3,4\), gives \((sp^e,sp^e,sp^e)\) in characteristic \(p\).
+\end{proof}
+
+\begin{corollary}\label{cor:more}
+Over every field, the ranks with multiplicities \((a,s,s)\) have exact decompositions in the ranges displayed below.
+\[
+\begin{array}{c|rrrrr}
+ s&5&6&7&8&9\\ \hline
+ a\text{ at least}&22&50&58&64&110.
+\end{array}
+\]
+For \(s=8\) in characteristic two, every even \(a\ge2\) and every odd \(a\ge19\) are covered, as is \(a=3\).
+\end{corollary}
+\begin{proof}
+For each \(s=5,\ldots,9\), Table~\ref{tab:wide} gives the block sizes \(2s+2,2s+3\) over every field. Two types give size \(2s\). For \(s=5\) the table supplies size 14 as well. The semigroups generated by \(10,12,13,14\), by \(12,14,15\), by \(14,16,17\), and by \(18,20,21\) have conductors \(32,62,72,128\), respectively. These integers follow by starting the set of sums at zero and adjoining a generator at each step. A run of consecutive sums of length equal to the smallest generator certifies all subsequent integers. Subtract \(2s\) from the rank to obtain the stated bounds.
+
+For \(s=8\) in characteristic different from two, Theorem~\ref{thm:polar} also gives size 17. The consecutive generators \(16,17,18,19\) have conductor 80. In characteristic two, Proposition~\ref{prop:dilate} gives all even first multiplicities. Every odd rank at least 35 is the sum of 19 and an even rank at least 16. Use the certified triple \((3,8,8)\) in the first block, and two types or the dilation result in the second.
 \end{proof}
 
 \section{Limitations of two structured prefixes}\label{sec:windows}
@@ -780,7 +977,7 @@ Sorting stalls at column 4. One opening exchanges columns \(4,0\) in row 2. The 
 \end{proof}
 
 \section{Scope and verification}\label{sec:verification}
-Theorems~\ref{thm:polar} and~\ref{thm:allfive} allow an arbitrary last basis of the ambient space after only the two known frames have been inspected. In rank five this holds over every field. In higher odd ranks our alternating construction gives the assertion in characteristic different from two. The rank-seven binary result for frames defined over \(\mathbb F_2\) persists after scalar extension. It does not cover arbitrary frames first defined over a larger field of characteristic two. Theorem~\ref{thm:mixed} concerns ordinary existence, so both minority bases may affect the placement. For an arbitrary rank-five matroid, the disjoint, nonrepresentable case of the universal prefix remains open. Chow's three-basis reduction \cite{chow} asks for prescribed independent sets in three columns. Harvey, Kir\'aly and Lau \cite{hkl} provide an obstruction to that prescribed extension. Three repeated row types impose different conditions.
+Theorems~\ref{thm:allfive} and~\ref{thm:seven} give universal ambient prefixes in dimensions five and seven over every field. Theorem~\ref{thm:polar} gives the same result in every dimension \(2m+1\), \(m\ge2\), in characteristic different from two. In dimension nine the ordinary all-field result for \((1,4,4)\) has a different quantifier: the singleton may influence the placement. The general ambient question in characteristic two remains open here from dimension nine onward. Proposition~\ref{prop:disjoint} gives a sufficient condition for disjoint rank-five sparse paving pairs. The full disjoint nonrepresentable case is open. Chow's three-basis reduction \cite{chow} asks for prescribed independent sets in three columns. Harvey, Kir\'aly and Lau \cite{hkl} provide an obstruction to that prescribed extension. Three repeated row types impose different conditions.
 
 For graphic, cographic and other regular matroids, a rational representation gives a prefix accepting every last basis from the fixed ground set for all \(m\ge2\). This includes graphic rank nine. The same arrangement works on that ground set in any realization, because its column bases are matroid bases. An ambient prefix in a specified field and a single integral prefix over all fields are stronger guarantees. The integral conclusions were proved in Theorems~\ref{thm:regularfive}, \ref{thm:graphic} and~\ref{thm:cographic}.
 
@@ -788,14 +985,16 @@ For repair, saturation gives a counting obstruction to the criterion of Theorem~
 
 In rank five direct Leibniz expansion compares all 6,210 labelled monomials, including zero coefficients. Additional identities over the prime fields of orders two, three and five use respectively 30, five and six layouts. Their right sides are \(25T,400T,576T\) in the corresponding rings. These identities hold after any scalar extension. Together with~\eqref{eq:240} they give an independent proof of Theorem~\ref{thm:allfive}'s field assertion. Exterior multiplication on integer matrices also evaluates the normalized alternating sum in ranks five, seven and nine. Table~\ref{tab:mixed} was checked independently by reversing the factor order and using full determinants with masked rows. At most 3,026 coefficients were retained at a single step in that check.
 
+The rank-seven proof uses exact binary elimination and a second, labelled-coordinate expansion. Direct matrix evaluations provide additional checks in the fields of orders 4, 8, 16 and 32. The character calculation uses an indeterminate transvection parameter. For Table~\ref{tab:wide}, signed minor expansions over the integers and the field of order 16 are checked against a separate modular calculation. The block propagation and the sparse paving bound are analytic.
+
 Reverse breadth-first search gives the finite repair distances. Completeness in unrestricted ranks three and four uses the Mayhew--Royle catalogue. Table~\ref{tab:orbits} has an orbit-mass check and a double-coset count. The flag, block and alternating constructions have direct proofs.
 
 \section*{Author contributions and use of AI}
 Qian Peng and Peiwei Wu conceived the research program, posed the
 single-defect repair and three-row-type Rota basis array problems,
-directed the proof strategy, and take full responsibility for the
-mathematical content of the paper. AI assistants (Codex and
-Antigravity) contributed substantially to proof exploration,
+directed the proof strategy, and take responsibility for the
+content of the paper. AI assistants (Codex and
+Antigravity) contributed to proof exploration,
 verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
