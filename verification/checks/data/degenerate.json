@@ -1,0 +1,118 @@
+{
+  "ranks": {
+    "4": {
+      "starts": 119,
+      "longest": 4,
+      "phases": {
+        "target_swap": 171,
+        "open_double_edge": 4,
+        "initial_cleanup": 33,
+        "cycle_reorientation": 11
+      }
+    },
+    "5": {
+      "starts": 107,
+      "longest": 6,
+      "phases": {
+        "target_swap": 149,
+        "open_double_edge": 3,
+        "avoid_reverse_arc": 2,
+        "initial_cleanup": 38,
+        "cycle_reorientation": 3
+      }
+    },
+    "6": {
+      "starts": 72,
+      "longest": 5,
+      "phases": {
+        "target_swap": 86,
+        "open_double_edge": 3,
+        "avoid_reverse_arc": 4,
+        "cycle_reorientation": 3,
+        "initial_cleanup": 44
+      }
+    },
+    "7": {
+      "starts": 70,
+      "longest": 5,
+      "phases": {
+        "target_swap": 67,
+        "open_double_edge": 3,
+        "avoid_reverse_arc": 3,
+        "initial_cleanup": 73
+      }
+    }
+  },
+  "protected_path_example": {
+    "n": 5,
+    "rows": [
+      [
+        15,
+        29,
+        23,
+        31,
+        28
+      ],
+      [
+        28,
+        31,
+        29,
+        23,
+        15
+      ],
+      [
+        16,
+        8,
+        1,
+        4,
+        2
+      ],
+      [
+        4,
+        16,
+        2,
+        1,
+        8
+      ],
+      [
+        8,
+        4,
+        16,
+        2,
+        1
+      ]
+    ],
+    "initial_target": [
+      [
+        29,
+        31,
+        28,
+        23,
+        15
+      ],
+      [
+        15,
+        29,
+        23,
+        31,
+        28
+      ]
+    ],
+    "swaps": [
+      [
+        2,
+        0,
+        2
+      ],
+      [
+        4,
+        2,
+        4
+      ]
+    ],
+    "phases": {
+      "open_double_edge": 1,
+      "avoid_reverse_arc": 1
+    }
+  }
+}

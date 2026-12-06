@@ -1,0 +1,89 @@
+{
+  "n": 5,
+  "seed": 513191,
+  "step": 38420,
+  "tested": 8434,
+  "witness": {
+    "rows": [
+      [
+        0,
+        2,
+        5,
+        1,
+        null
+      ],
+      [
+        null,
+        3,
+        0,
+        5,
+        2
+      ],
+      [
+        7,
+        null,
+        1,
+        2,
+        0
+      ],
+      [
+        2,
+        1,
+        null,
+        4,
+        6
+      ],
+      [
+        1,
+        5,
+        3,
+        null,
+        0
+      ]
+    ],
+    "proper_core_tight": [],
+    "full_support": true,
+    "fixed": {
+      "outcome": "closed",
+      "component": 1,
+      "boundary": [
+        [
+          11,
+          6,
+          3
+        ],
+        [
+          11,
+          8,
+          1
+        ],
+        [
+          11,
+          11,
+          3
+        ]
+      ]
+    },
+    "unrestricted": {
+      "outcome": "solved",
+      "path": [
+        [
+          3,
+          4,
+          1
+        ],
+        [
+          4,
+          4,
+          1
+        ]
+      ],
+      "distance": 2
+    },
+    "first_moves": [
+      0,
+      0,
+      7
+    ]
+  }
+}

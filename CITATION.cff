@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Single-defect repair and three row types in Rota basis arrays"
+message: "If you use this preprint or accompanying verification suite, please cite it using these metadata."
+type: article
+version: "1.0.0"
+date-released: "2026-12-06"
+repository-code: "https://github.com/zxcipo753/rota-basis-three-type-repair"
+authors:
+  - family-names: "Peng"
+    given-names: "Qian"
+    email: "qianpeng@student.unimelb.edu.au"
+    orcid: "https://orcid.org/0009-0009-2486-2485"
+  - family-names: "Wu"
+    given-names: "Peiwei"
+    orcid: "https://orcid.org/0009-0008-3096-1669"
+keywords:
+  - "Rota's basis conjecture"
+  - "rainbow basis"
+  - "matroid exchange"
+  - "flags of flats"
+  - "reconfiguration"
+license: "CC-BY-4.0"

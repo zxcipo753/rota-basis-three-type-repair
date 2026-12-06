@@ -1,0 +1,209 @@
+[
+  {
+    "case": "K4",
+    "base": [
+      1,
+      3,
+      6
+    ],
+    "extra": [
+      2,
+      4,
+      5
+    ],
+    "quotient_arrangements": 36,
+    "defect_one": 14,
+    "swaps_to_zero": {
+      "1": 12,
+      "2": 2
+    },
+    "phases": {
+      "exceptional": 4,
+      "ordinary": 8,
+      "exceptional+ordinary": 2
+    },
+    "example": {
+      "start": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "steps": [
+        [
+          "ordinary",
+          0,
+          1,
+          2
+        ],
+        [
+          "exceptional",
+          2,
+          2,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "case": "K5",
+    "base": [
+      1,
+      3,
+      6,
+      12
+    ],
+    "extra": [
+      2,
+      4,
+      8,
+      5
+    ],
+    "quotient_arrangements": 13824,
+    "defect_one": 780,
+    "swaps_to_zero": {
+      "1": 492,
+      "2": 264,
+      "3": 24
+    },
+    "phases": {
+      "ordinary": 228,
+      "exceptional": 312,
+      "exceptional+ordinary": 240
+    },
+    "example": {
+      "start": [
+        [
+          0,
+          1,
+          2,
+          3
+        ],
+        [
+          2,
+          1,
+          3,
+          0
+        ],
+        [
+          3,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "steps": [
+        [
+          "ordinary",
+          0,
+          1,
+          3
+        ],
+        [
+          "exceptional",
+          3,
+          3,
+          2
+        ],
+        [
+          "exceptional",
+          3,
+          2,
+          0
+        ]
+      ]
+    }
+  },
+  {
+    "case": "binary_rank_4",
+    "base": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "extra": [
+      3,
+      6,
+      12,
+      11
+    ],
+    "quotient_arrangements": 13824,
+    "defect_one": 456,
+    "swaps_to_zero": {
+      "1": 282,
+      "2": 138,
+      "3": 36
+    },
+    "phases": {
+      "ordinary": 138,
+      "exceptional+ordinary": 126,
+      "exceptional": 192
+    },
+    "example": {
+      "start": [
+        [
+          0,
+          3,
+          1,
+          2
+        ],
+        [
+          2,
+          0,
+          3,
+          1
+        ],
+        [
+          3,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "steps": [
+        [
+          "ordinary",
+          2,
+          3,
+          2
+        ],
+        [
+          "exceptional",
+          3,
+          2,
+          0
+        ],
+        [
+          "exceptional",
+          3,
+          0,
+          3
+        ]
+      ]
+    }
+  }
+]

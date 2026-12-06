@@ -1,0 +1,27 @@
+{
+  "title": "Single-defect repair and three row types in Rota basis arrays",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-06",
+  "version": "1.0.0",
+  "language": "eng",
+  "license": "CC-BY-4.0",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "We study single-defect reconfiguration (property L1) and three-row-type exact rainbow basis decompositions in Rota basis arrays of rank-n matroids. Under a common full tight flag, every defect-one array repairs in at most floor(n/2)(n-1) single-row transpositions, with the factor floor(n/2) sharp for width-one graphic arrays. For two row types Y^{n-2} B^2 with at most one corank-two coordinate flat of Y containing a minority element, we prove a linear repair bound floor((n-2)/2) + 7n - 8 in every rank, including binary families with no proper common tight flat. For three row types, asymmetric block contraction proves exact rainbow basis decomposition for arbitrary matroids whenever the multiplicities are (a, b, 1) with a != b, with an all-field late-singleton placement guarantee over any field; as a corollary, for any fixed unequal positive integers b, c and t = b + c, exact decomposition holds for (a, b, c) in arbitrary matroids whenever a >= t(t - 2). We also prove sharp finite-rank repair distances (2 in rank 3, 3 in rank 4 for (2,2), and <= 10 for rank-5 binary two-type inputs) and minimal obstructions to non-revisiting transfer and static-distance rules.",
+  "keywords": [
+    "Combinatorics",
+    "Matroid theory",
+    "Rota's basis conjecture",
+    "Rainbow basis",
+    "Reconfiguration"
+  ]
+}

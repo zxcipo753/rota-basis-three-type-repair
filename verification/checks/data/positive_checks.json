@@ -1,0 +1,25 @@
+{
+  "block_rank5": 8,
+  "block_rank6": 8,
+  "block_rank8": 8,
+  "block_rank9": 8,
+  "block_rank7": 8,
+  "vamos_block_rank4": 50,
+  "binary_rank4_fixed_blue": {
+    "D1": 45,
+    "longest_target_repair": 3
+  },
+  "binary_rank6_fixed_blue": {
+    "D1": 45,
+    "longest_target_repair": 6
+  },
+  "binary_rank8_fixed_blue": {
+    "D1": 45,
+    "longest_target_repair": 4
+  },
+  "paving_disjoint": {
+    "forbidden": 60,
+    "D1": 1148,
+    "longest_target_repair": 8
+  }
+}

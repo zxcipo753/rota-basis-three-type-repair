@@ -1,0 +1,61 @@
+CASE one_group_graphic_blue_simple_red_simple 4 2176 normal 2 load 4
+row 1 2 4 8
+row 4 8 1 2
+row 8 1 3 4
+row 1 4 8 3
+CASE one_group_graphic_red_simple 4 5610 normal 2 load 4
+row 1 2 4 8
+row 8 1 2 4
+row 4 8 3 1
+row 3 4 8 1
+CASE both_groups_graphic_blue_simple_red_simple 4 2177 normal 2 load 4
+row 1 2 4 8
+row 4 8 2 1
+row 8 1 3 4
+row 1 4 8 3
+CASE one_group_red_simple 4 4505 normal 4 load 4
+row 1 2 4 8
+row 4 8 2 1
+row 8 1 5 3
+row 3 1 8 5
+CASE fixed 4 5586 normal 9 load 8
+row 1 2 4 8
+row 8 1 2 4
+row 5 9 2 3
+row 3 5 9 2
+CASE one_group_blue_simple_red_simple 4 2143 normal 8 load 4
+row 1 2 4 8
+row 2 1 8 4
+row 6 9 2 1
+row 1 6 9 2
+CASE both_groups_blue_simple_red_simple 4 2146 normal 8 load 4
+row 1 2 4 8
+row 2 8 1 4
+row 6 9 2 1
+row 1 6 9 2
+CASE rise 4 1985 normal 8 load 4
+row 1 2 4 8
+row 4 8 2 1
+row 4 9 3 6
+row 3 6 9 4
+CASE one_group_disjoint_red_simple 4 109 normal 8 load 4
+row 1 2 4 8
+row 4 1 8 2
+row 3 9 5 7
+row 3 5 7 9
+CASE one_group_disjoint_no_flat_red_simple 4 79 normal 8 load 6
+row 1 2 4 8
+row 2 1 8 4
+row 5 9 10 7
+row 5 7 9 10
+CASE fixed_graphic 4 1549 normal 8 load 4
+row 1 2 4 8
+row 4 1 8 2
+row 7 15 1 3
+row 1 7 3 15
+CASE rise_graphic 4 1549 normal 8 load 4
+row 1 2 4 8
+row 4 1 8 2
+row 7 15 1 3
+row 1 7 3 15
+SUMMARY n 4 D_choices 840 normalized_tuples 840 representatives 51 states_per 13824 zero 5880 one 34672 fixed_traps 64 need_rise 8 need_fall 0 L1_unreached 0 frozen_blue_traps 7960 both_frozen_separately_trap 24

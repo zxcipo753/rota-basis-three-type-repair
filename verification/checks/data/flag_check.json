@@ -1,0 +1,14 @@
+{
+  "starts": 920,
+  "swaps": 2187,
+  "old_blocked": 252,
+  "selected": 192,
+  "selected_swaps": 359,
+  "old_path_circuits": {
+    "2": 288,
+    "4": 100,
+    "3": 212,
+    "5": 34,
+    "6": 4
+  }
+}

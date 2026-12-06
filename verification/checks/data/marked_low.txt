@@ -1,0 +1,4 @@
+n 3 orbits 7 D1 58 strict_fail 0 relaxed_fail 0
+strict / 1 2 4 8 / 2 8 1 4 / 6 12 1 3 / 12 3 6 1
+relaxed / 1 2 4 8 / 4 8 2 1 / 1 6 12 3 / 6 3 1 12
+n 4 orbits 51 D1 34672 strict_fail 384 relaxed_fail 64

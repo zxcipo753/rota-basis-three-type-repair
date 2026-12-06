@@ -1,0 +1,4 @@
+NEW_MAX 1 catalogue_slice_line 26 state 5 masks 13 146 352
+NEW_MAX 2 catalogue_slice_line 109 state 21 masks 13 50 448
+FIRST fixed catalogue_slice_line 896 state 0 masks 56 69 386
+rank 3 catalogue_entries 1275 basis_partitions 128685 states_per_partition 36 D0 2716342 D1 1505776 fixed_H_unreached 4 L1_unreached 0 maximum_shortest_L1 2

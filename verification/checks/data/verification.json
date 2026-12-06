@@ -1,0 +1,1000 @@
+{
+  "all": {
+    "swaps_to_zero": {
+      "1": 321,
+      "2": 256,
+      "4": 87,
+      "3": 162,
+      "5": 59,
+      "6": 25,
+      "7": 6,
+      "9": 1,
+      "8": 3
+    },
+    "rounds_to_zero": {
+      "1": 412,
+      "2": 299,
+      "3": 150,
+      "4": 48,
+      "5": 10,
+      "6": 1
+    },
+    "swaps_to_first_narrowing": {
+      "1": 739,
+      "2": 166,
+      "3": 15
+    }
+  },
+  "old_blocked_252": {
+    "swaps_to_zero": {
+      "1": 122,
+      "2": 70,
+      "3": 37,
+      "4": 10,
+      "5": 9,
+      "7": 2,
+      "6": 1,
+      "8": 1
+    },
+    "rounds_to_zero": {
+      "1": 163,
+      "2": 63,
+      "3": 18,
+      "4": 7,
+      "5": 1
+    },
+    "swaps_to_first_narrowing": {
+      "1": 200,
+      "2": 45,
+      "3": 7
+    }
+  },
+  "fffail_192": {
+    "swaps_to_zero": {
+      "1": 102,
+      "2": 46,
+      "3": 28,
+      "5": 5,
+      "4": 7,
+      "7": 2,
+      "6": 1,
+      "8": 1
+    },
+    "rounds_to_zero": {
+      "1": 125,
+      "2": 49,
+      "3": 12,
+      "4": 6
+    },
+    "swaps_to_first_narrowing": {
+      "1": 160,
+      "2": 28,
+      "3": 4
+    }
+  },
+  "legacy_monotone_progress": {
+    "FIX": 80,
+    "T": 52,
+    "R": 46,
+    "TFIX": 5,
+    "TT": 3,
+    "TR": 3,
+    "TTFIX": 1,
+    "OT": 2
+  },
+  "sample_groups": [
+    {
+      "family": "graphflag",
+      "n": 5,
+      "seed": 1,
+      "states": 60,
+      "old_blocked": 9,
+      "in_fffail": true
+    },
+    {
+      "family": "graphflag",
+      "n": 5,
+      "seed": 2,
+      "states": 60,
+      "old_blocked": 25,
+      "in_fffail": true
+    },
+    {
+      "family": "graphflag",
+      "n": 5,
+      "seed": 3,
+      "states": 60,
+      "old_blocked": 8,
+      "in_fffail": false
+    },
+    {
+      "family": "binflag",
+      "n": 5,
+      "seed": 1,
+      "states": 60,
+      "old_blocked": 11,
+      "in_fffail": true
+    },
+    {
+      "family": "binflag",
+      "n": 5,
+      "seed": 2,
+      "states": 60,
+      "old_blocked": 11,
+      "in_fffail": true
+    },
+    {
+      "family": "binflag",
+      "n": 5,
+      "seed": 3,
+      "states": 60,
+      "old_blocked": 12,
+      "in_fffail": false
+    },
+    {
+      "family": "graphflag",
+      "n": 6,
+      "seed": 1,
+      "states": 60,
+      "old_blocked": 21,
+      "in_fffail": true
+    },
+    {
+      "family": "graphflag",
+      "n": 6,
+      "seed": 2,
+      "states": 60,
+      "old_blocked": 12,
+      "in_fffail": true
+    },
+    {
+      "family": "graphflag",
+      "n": 6,
+      "seed": 3,
+      "states": 60,
+      "old_blocked": 18,
+      "in_fffail": false
+    },
+    {
+      "family": "binflag",
+      "n": 6,
+      "seed": 1,
+      "states": 60,
+      "old_blocked": 11,
+      "in_fffail": true
+    },
+    {
+      "family": "binflag",
+      "n": 6,
+      "seed": 2,
+      "states": 60,
+      "old_blocked": 18,
+      "in_fffail": true
+    },
+    {
+      "family": "binflag",
+      "n": 6,
+      "seed": 3,
+      "states": 60,
+      "old_blocked": 22,
+      "in_fffail": false
+    },
+    {
+      "family": "graphflag",
+      "n": 7,
+      "seed": 1,
+      "states": 50,
+      "old_blocked": 23,
+      "in_fffail": true
+    },
+    {
+      "family": "graphflag",
+      "n": 7,
+      "seed": 2,
+      "states": 50,
+      "old_blocked": 18,
+      "in_fffail": true
+    },
+    {
+      "family": "binflag",
+      "n": 7,
+      "seed": 1,
+      "states": 50,
+      "old_blocked": 14,
+      "in_fffail": true
+    },
+    {
+      "family": "binflag",
+      "n": 7,
+      "seed": 2,
+      "states": 50,
+      "old_blocked": 19,
+      "in_fffail": true
+    }
+  ],
+  "swaps_verified": 2187,
+  "fffail_swaps_verified": 359,
+  "explicit_fffail_examples": 36,
+  "old_path_min_new_circuit_size": {
+    "2": 288,
+    "4": 100,
+    "3": 212,
+    "5": 34,
+    "6": 4
+  },
+  "old_failure_types_by_state": {
+    "both_across_paths": 126,
+    "only_longer": 39,
+    "only_parallel": 27
+  },
+  "longest_fffail_trace": {
+    "family": "binflag",
+    "n": 7,
+    "seed": 2,
+    "sample_number": 22,
+    "row_vectors": [
+      [
+        1,
+        3,
+        6,
+        13,
+        25,
+        59,
+        124
+      ],
+      [
+        1,
+        2,
+        6,
+        9,
+        16,
+        53,
+        124
+      ],
+      [
+        1,
+        2,
+        4,
+        13,
+        23,
+        59,
+        69
+      ],
+      [
+        1,
+        2,
+        5,
+        10,
+        18,
+        37,
+        68
+      ],
+      [
+        1,
+        2,
+        6,
+        15,
+        23,
+        38,
+        88
+      ],
+      [
+        1,
+        2,
+        7,
+        9,
+        24,
+        36,
+        117
+      ],
+      [
+        1,
+        2,
+        5,
+        8,
+        24,
+        57,
+        75
+      ]
+    ],
+    "columns_zero_based_levels": [
+      [
+        1,
+        6,
+        1,
+        5,
+        4,
+        2,
+        3
+      ],
+      [
+        4,
+        0,
+        5,
+        2,
+        3,
+        3,
+        6
+      ],
+      [
+        5,
+        3,
+        6,
+        4,
+        1,
+        0,
+        2
+      ],
+      [
+        2,
+        5,
+        4,
+        0,
+        6,
+        4,
+        1
+      ],
+      [
+        3,
+        4,
+        2,
+        1,
+        0,
+        6,
+        0
+      ],
+      [
+        6,
+        2,
+        0,
+        3,
+        5,
+        1,
+        4
+      ],
+      [
+        0,
+        1,
+        3,
+        6,
+        2,
+        5,
+        5
+      ]
+    ],
+    "steps_zero_based": [
+      {
+        "round_no": 1,
+        "row": 6,
+        "source": 4,
+        "target": 6,
+        "low": 0,
+        "high": 5,
+        "excess_before": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "excess_after": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "round_no": 2,
+        "row": 6,
+        "source": 6,
+        "target": 5,
+        "low": 0,
+        "high": 4,
+        "excess_before": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "excess_after": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "round_no": 2,
+        "row": 2,
+        "source": 5,
+        "target": 3,
+        "low": 0,
+        "high": 4,
+        "excess_before": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "excess_after": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "round_no": 3,
+        "row": 3,
+        "source": 3,
+        "target": 5,
+        "low": 0,
+        "high": 3,
+        "excess_before": [
+          0,
+          1,
+          2
+        ],
+        "excess_after": [
+          0,
+          1,
+          2
+        ]
+      },
+      {
+        "round_no": 3,
+        "row": 6,
+        "source": 5,
+        "target": 0,
+        "low": 0,
+        "high": 3,
+        "excess_before": [
+          0,
+          1,
+          2
+        ],
+        "excess_after": [
+          1,
+          2
+        ]
+      },
+      {
+        "round_no": 4,
+        "row": 2,
+        "source": 0,
+        "target": 6,
+        "low": 1,
+        "high": 3,
+        "excess_before": [
+          1,
+          2
+        ],
+        "excess_after": [
+          1,
+          2
+        ]
+      },
+      {
+        "round_no": 4,
+        "row": 1,
+        "source": 6,
+        "target": 2,
+        "low": 1,
+        "high": 3,
+        "excess_before": [
+          1,
+          2
+        ],
+        "excess_after": [
+          1,
+          2
+        ]
+      },
+      {
+        "round_no": 4,
+        "row": 4,
+        "source": 2,
+        "target": 1,
+        "low": 1,
+        "high": 3,
+        "excess_before": [
+          1,
+          2
+        ],
+        "excess_after": []
+      }
+    ]
+  },
+  "largest_single_step_K_increase": [
+    1,
+    {
+      "family": "binflag",
+      "n": 6,
+      "seed": 1,
+      "sample_number": 58,
+      "row_vectors": [
+        [
+          1,
+          3,
+          7,
+          15,
+          23,
+          32
+        ],
+        [
+          1,
+          3,
+          7,
+          12,
+          29,
+          47
+        ],
+        [
+          1,
+          2,
+          7,
+          14,
+          20,
+          57
+        ],
+        [
+          1,
+          2,
+          4,
+          14,
+          31,
+          47
+        ],
+        [
+          1,
+          2,
+          5,
+          11,
+          27,
+          52
+        ],
+        [
+          1,
+          2,
+          6,
+          9,
+          27,
+          46
+        ]
+      ],
+      "columns_zero_based_levels": [
+        [
+          2,
+          5,
+          4,
+          1,
+          4,
+          0
+        ],
+        [
+          5,
+          2,
+          3,
+          4,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          5,
+          2,
+          3,
+          5
+        ],
+        [
+          3,
+          3,
+          0,
+          5,
+          2,
+          4
+        ],
+        [
+          4,
+          0,
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          1,
+          4,
+          1,
+          3,
+          5,
+          2
+        ]
+      ],
+      "steps_zero_based": [
+        {
+          "round_no": 1,
+          "row": 1,
+          "source": 4,
+          "target": 0,
+          "low": 0,
+          "high": 5,
+          "excess_before": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "excess_after": [
+            0,
+            1,
+            2,
+            4
+          ]
+        },
+        {
+          "round_no": 1,
+          "row": 5,
+          "source": 0,
+          "target": 2,
+          "low": 0,
+          "high": 5,
+          "excess_before": [
+            0,
+            1,
+            2,
+            4
+          ],
+          "excess_after": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "round_no": 2,
+          "row": 5,
+          "source": 2,
+          "target": 3,
+          "low": 0,
+          "high": 4,
+          "excess_before": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "excess_after": [
+            0,
+            3
+          ]
+        },
+        {
+          "round_no": 2,
+          "row": 2,
+          "source": 3,
+          "target": 0,
+          "low": 0,
+          "high": 4,
+          "excess_before": [
+            0,
+            3
+          ],
+          "excess_after": [
+            0,
+            1,
+            2
+          ]
+        },
+        {
+          "round_no": 3,
+          "row": 1,
+          "source": 0,
+          "target": 3,
+          "low": 0,
+          "high": 3,
+          "excess_before": [
+            0,
+            1,
+            2
+          ],
+          "excess_after": [
+            0
+          ]
+        },
+        {
+          "round_no": 4,
+          "row": 1,
+          "source": 3,
+          "target": 2,
+          "low": 0,
+          "high": 1,
+          "excess_before": [
+            0
+          ],
+          "excess_after": [
+            0
+          ]
+        },
+        {
+          "round_no": 4,
+          "row": 0,
+          "source": 2,
+          "target": 5,
+          "low": 0,
+          "high": 1,
+          "excess_before": [
+            0
+          ],
+          "excess_after": []
+        }
+      ]
+    }
+  ],
+  "old_long_circuit_and_new_repair": {
+    "old": {
+      "level_zero_based": 5,
+      "forward_arcs": [
+        [
+          0,
+          0,
+          6
+        ],
+        [
+          3,
+          6,
+          5
+        ]
+      ],
+      "failed_swap": [
+        3,
+        6,
+        5
+      ],
+      "column": 6,
+      "circuit_rows": [
+        3,
+        0,
+        1,
+        2,
+        4,
+        5
+      ],
+      "length": 6
+    },
+    "new": {
+      "family": "graphflag",
+      "n": 7,
+      "seed": 1,
+      "sample_number": 18,
+      "row_vectors": [
+        [
+          1,
+          3,
+          5,
+          10,
+          17,
+          36,
+          72
+        ],
+        [
+          1,
+          3,
+          5,
+          8,
+          18,
+          34,
+          65
+        ],
+        [
+          1,
+          2,
+          4,
+          9,
+          17,
+          34,
+          64
+        ],
+        [
+          1,
+          2,
+          4,
+          12,
+          17,
+          33,
+          68
+        ],
+        [
+          1,
+          2,
+          4,
+          10,
+          20,
+          36,
+          96
+        ],
+        [
+          1,
+          2,
+          6,
+          10,
+          20,
+          34,
+          96
+        ],
+        [
+          1,
+          2,
+          5,
+          10,
+          17,
+          33,
+          65
+        ]
+      ],
+      "columns_zero_based_levels": [
+        [
+          5,
+          1,
+          0,
+          0,
+          2,
+          4,
+          3
+        ],
+        [
+          3,
+          5,
+          4,
+          2,
+          1,
+          6,
+          0
+        ],
+        [
+          1,
+          6,
+          2,
+          4,
+          3,
+          5,
+          2
+        ],
+        [
+          4,
+          3,
+          6,
+          1,
+          5,
+          0,
+          5
+        ],
+        [
+          2,
+          0,
+          5,
+          3,
+          4,
+          1,
+          6
+        ],
+        [
+          0,
+          4,
+          3,
+          6,
+          6,
+          2,
+          1
+        ],
+        [
+          6,
+          2,
+          1,
+          5,
+          0,
+          3,
+          4
+        ]
+      ],
+      "steps_zero_based": [
+        {
+          "round_no": 1,
+          "row": 3,
+          "source": 0,
+          "target": 5,
+          "low": 0,
+          "high": 6,
+          "excess_before": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ],
+          "excess_after": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "round_no": 2,
+          "row": 3,
+          "source": 5,
+          "target": 6,
+          "low": 0,
+          "high": 5,
+          "excess_before": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "excess_after": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        {
+          "round_no": 2,
+          "row": 4,
+          "source": 6,
+          "target": 3,
+          "low": 0,
+          "high": 5,
+          "excess_before": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "excess_after": [
+            0,
+            1
+          ]
+        },
+        {
+          "round_no": 3,
+          "row": 4,
+          "source": 3,
+          "target": 0,
+          "low": 0,
+          "high": 2,
+          "excess_before": [
+            0,
+            1
+          ],
+          "excess_after": [
+            0,
+            1
+          ]
+        },
+        {
+          "round_no": 3,
+          "row": 2,
+          "source": 0,
+          "target": 2,
+          "low": 0,
+          "high": 2,
+          "excess_before": [
+            0,
+            1
+          ],
+          "excess_after": []
+        }
+      ]
+    }
+  }
+}

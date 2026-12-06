@@ -1,0 +1,221 @@
+{
+  "static_path": {
+    "pair": [
+      2,
+      4
+    ],
+    "marked_path": [
+      [
+        4,
+        5,
+        4
+      ],
+      [
+        3,
+        4,
+        3
+      ],
+      [
+        2,
+        3,
+        2
+      ],
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "profile": [
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        3,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "legal_first": 7,
+    "descending_first": [
+      [
+        4,
+        3,
+        5
+      ]
+    ],
+    "possible_first_pairs": [
+      [
+        2,
+        2
+      ],
+      [
+        2,
+        4
+      ]
+    ]
+  },
+  "graphic5_profile": {
+    "pair": [
+      2,
+      1
+    ],
+    "marked_path": [
+      [
+        4,
+        0,
+        2
+      ],
+      [
+        3,
+        2,
+        1
+      ]
+    ],
+    "profile": [
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "legal_first": 4,
+    "descending_first": [],
+    "possible_first_pairs": [
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        1
+      ]
+    ]
+  },
+  "graphic5_minrise": {
+    "pair": [
+      2,
+      1
+    ],
+    "marked_path": [
+      [
+        2,
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        2,
+        3
+      ]
+    ],
+    "profile": [
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "legal_first": 3,
+    "descending_first": [],
+    "possible_first_pairs": [
+      [
+        2,
+        1
+      ]
+    ]
+  },
+  "graphic6_rise": {
+    "pair": [
+      2,
+      1
+    ],
+    "marked_path": [
+      [
+        5,
+        3,
+        0
+      ],
+      [
+        2,
+        0,
+        4
+      ],
+      [
+        0,
+        4,
+        1
+      ]
+    ],
+    "profile": [
+      [
+        2,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        4,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "legal_first": 2,
+    "descending_first": [],
+    "possible_first_pairs": [
+      [
+        2,
+        1
+      ]
+    ]
+  }
+}

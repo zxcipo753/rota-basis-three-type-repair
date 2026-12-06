@@ -1,0 +1,46 @@
+{
+  "prefix": {
+    "rank3_bases": 28,
+    "rank5_orbits": 885,
+    "rank5_distinct_bases": 83328
+  },
+  "euclidean": 24367,
+  "odd_trees": [
+    [
+      5,
+      9
+    ],
+    [
+      7,
+      21
+    ],
+    [
+      9,
+      36
+    ],
+    [
+      11,
+      55
+    ],
+    [
+      13,
+      78
+    ]
+  ],
+  "marked": {
+    "rank3_two_type_states": 258,
+    "rank4_strict": null,
+    "rank4_final_return": [
+      [
+        0,
+        3,
+        1
+      ],
+      [
+        1,
+        1,
+        3
+      ]
+    ]
+  }
+}

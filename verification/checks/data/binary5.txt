@@ -1,0 +1,7 @@
+FROZEN_NO_FLAT
+row 11 5 3 22 31
+row 22 11 31 3 5
+row 4 2 16 1 8
+row 8 16 4 2 1
+row 16 4 1 8 2
+rank 5 raw_bases 83328 coordinate_orbits 885 missing_multigraphs 22 tests 19470 normalized_D0 1483616 normalized_D1 11393232 red_only_unreached 7146 no_common_flat_orbits 202 no_flat_red_only_unreached 64 expanded_after_row_symmetry 19390 escape1 16266 escape2 3124 escape3 0 unresolved 0 max_red_steps 9 full_rank_replays 19390 replayed_moves 52419 longest_exception_replay 8

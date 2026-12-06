@@ -1,0 +1,1 @@
+n=6 instances=600 arrangements=27993600 solutions=312096 defect_one=1903104 unreachable=0

@@ -1,0 +1,70 @@
+{
+  "unequal_pairs": 31125,
+  "consecutive_block_cases": 15600,
+  "binary_prefixes": 36,
+  "checked": [
+    {
+      "a": 2,
+      "b": 1,
+      "rank": 4,
+      "shifted_gcd": 1,
+      "prefixes": 4
+    },
+    {
+      "a": 5,
+      "b": 1,
+      "rank": 7,
+      "shifted_gcd": 2,
+      "prefixes": 4
+    },
+    {
+      "a": 3,
+      "b": 2,
+      "rank": 6,
+      "shifted_gcd": 1,
+      "prefixes": 4
+    },
+    {
+      "a": 5,
+      "b": 2,
+      "rank": 8,
+      "shifted_gcd": 3,
+      "prefixes": 4
+    },
+    {
+      "a": 7,
+      "b": 3,
+      "rank": 11,
+      "shifted_gcd": 4,
+      "prefixes": 4
+    },
+    {
+      "a": 8,
+      "b": 5,
+      "rank": 14,
+      "shifted_gcd": 3,
+      "prefixes": 4
+    },
+    {
+      "a": 9,
+      "b": 4,
+      "rank": 14,
+      "shifted_gcd": 5,
+      "prefixes": 4
+    },
+    {
+      "a": 7,
+      "b": 6,
+      "rank": 14,
+      "shifted_gcd": 1,
+      "prefixes": 4
+    },
+    {
+      "a": 4,
+      "b": 9,
+      "rank": 14,
+      "shifted_gcd": 5,
+      "prefixes": 4
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+SUMMARY n 3 D_choices 28 normalized_tuples 784 representatives 406 states_per 36 zero 1754 one 5067 fixed_traps 0 need_rise 0 need_fall 0 L1_unreached 0 frozen_blue_traps 0 both_frozen_separately_trap 0
