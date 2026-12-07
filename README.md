@@ -2,7 +2,7 @@
 
 Qian Peng (corresponding author, [email](mailto:qianpeng@student.unimelb.edu.au), [ORCID](https://orcid.org/0009-0009-2486-2485)) and Peiwei Wu ([ORCID](https://orcid.org/0009-0008-3096-1669)).
 
-**Local manuscript candidate v4.1.0**, 7 December 2026, 37 pages. [Manuscript](paper/main.pdf) · [TeX source](paper/main.tex) · [Published v4.0.0](https://doi.org/10.5281/zenodo.24895349)
+**Version 4.1.0**, 7 December 2026, 37 pages. [Manuscript](paper/main.pdf) · [TeX source](paper/main.tex) · [Published v4.0.0](https://doi.org/10.5281/zenodo.24895349)
 
 ## Results
 
@@ -26,5 +26,5 @@ All 17 stages passed in a serial replay with a peak process-tree RSS of 332,038,
 
 | File | SHA-256 |
 | --- | --- |
-| Manuscript PDF | `87d778cd4bc89bab7ddd58cb1ae5443af3bc6899705de38ffd5467c9ef8e0914` |
-| Portable verifier | `569489a9885cbb4f0ed791692163e724e981bb939599bc61ed3b61ab1e41e4ce` |
+| Manuscript PDF | `7dd60e582ced1476c5a7a9f3f42c3262356357e35e2ed9bb6569fe19b58267c5` |
+| Portable verifier | `5fed47f85173d10e0c5b2c0fbe1c1ccbeab1934ca47a9c32d9961f54fd88028a` |
