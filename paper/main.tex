@@ -26,212 +26,1045 @@ ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}}
 \begin{document}
 \maketitle
 \begin{abstract}
-Given two bases in dimension seven over any field, we arrange three copies of each before a seventh basis is supplied. Every choice of the last basis then completes the columns to bases. In characteristic two the proof distinguishes one column and takes an exterior power in the other six. Over the integers the placement ideal contains the ninth power of the determinant. In rank five, two bases of any sparse paving matroid admit a prefix accepting every last basis of the matroid. For ordinary decompositions with three row multiplicities \(a,b,c\), we prove existence over every field if two multiplicities are at most four, or if \(a\ge b+c\), \(b\ge c\) and \(c\le4\). A Frobenius construction gives two infinite families in every prime characteristic. For arrays of total rank defect one whose row bases share a full tight flag, we give a repair using at most \(\lfloor n/2\rfloor(n-1)\) within-row transpositions and preserving total defect at most one.
-
+We study Rota's basis conjecture when the rows of a rank-\(n\) array
+are copies of three bases. In every finite matroid of even rank, two
+types can be arranged before any designated third basis is supplied,
+and every choice of that basis completes the array. In odd rank a
+matroid partition construction gives an exact flow criterion. It covers
+every composite equilateral triple and proves ordinary decomposition
+for a set of multiplicity triples of asymptotic density one. Over every
+field, in dimension \(2m+1\ge5\), we arrange \(m\) copies of each of two
+frames before an arbitrary ambient basis arrives. The proof combines
+a signed integral minor identity with a characteristic-two construction
+using odd-dimensional Specht modules. The integral placement ideal
+contains the \(m\)-th power of the determinant for even \(m\) and its
+\(2m\)-th power for odd \(m\ge3\). We also give prefixes for independently
+supplied final bases in specified characteristics and bounded repairs
+of defect-one arrays with a common tight flag.
 \end{abstract}
 \noindent\textit{2020 Mathematics Subject Classification.} Primary 05B35. Secondary 05C70, 05B15.\\
-\textit{Keywords.} Rota's basis conjecture, rainbow basis, matroid exchange, matroid representation, reconfiguration.
+\textit{Keywords.} Rota's basis conjecture, rainbow basis, matroid partition, universal prefix, determinant identity.
 
-\section{A path from a prescribed starting array}
-Let \(M\) be a finite matroid of rank \(n\) and \(R_1,\ldots,R_n\) bases of \(M\).
-An array \(A\) orders the elements of \(R_i\) in row \(i\). Write \(C_j\) for its \(j\)-th column and put
+\section{Three bases and the order of placement}
+Let \(A,B,C\) be bases of a finite matroid of rank \(n=a+b+c\).
+Write \(A^aB^bC^c\) for an array whose rows are \(a,b,c\) copies of the
+respective bases. Can the entries be permuted within rows so that every
+column becomes a basis? Rota's conjecture asks this for arbitrary row
+bases \cite{hr,wild}. Even with just three types, a column assembled
+from two colours can leave the third with too many labels competing for
+the same few columns. The issue becomes more acute if \(A\) and \(B\)
+must be arranged before \(C\) is known. A \emph{prefix} fixes the physical
+permutations of all known rows. It is universal if every admissible
+choice of the last basis can then be placed. Distinct colours at a shared
+element carry distinct parallel labels throughout.
+
+A six-column example illustrates the difference. For two copies each of
+\(A,B,C\), split \(A,B\) into two mixed bases, each containing three
+labels of each colour. Give a mixed basis three columns and omit one of
+its three labels of each colour per column, cyclically. The partial
+columns are independent. The ranks they leave collectively suffice to
+place two copies of \emph{any} third basis. Section~\ref{sec:groups}
+proves this by a second matroid partition. If the two incoming rows can
+instead be different bases, the corresponding question already leads
+to the signed coefficient \(-6\) in Section~\ref{sec:distinct}.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Principal results. In a repeated last type all arriving rows
+are copies of one freely chosen basis.}\label{tab:overview}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.21\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}@{}}
+\toprule
+Setting & What is fixed in advance? & Range or conclusion\\ \midrule
+Finite matroid & Prefix for a repeated last type &
+Every even rank, any designated type. Grouped integral weights give
+odd-rank prefixes, including composite equilaterals
+(Theorems~\ref{thm:evenall} and~\ref{thm:equi}).\\[3pt]
+Finite matroid & Ordinary decomposition &
+For \(b\le y\le z\), every \(z\ge C(b)\); all triples for a
+density-one set of minima (Theorems~\ref{thm:linear} and~\ref{thm:density}).\\[3pt]
+Every field & Two frames fixed; last ambient basis free &
+\(A^mB^m\) in every dimension \(2m+1\ge5\), including
+characteristic two (Theorem~\ref{thm:ambient}).\\[3pt]
+Every field & Ordinary decomposition &
+All dominant triples; any two multiplicities at most six
+(Corollary~\ref{cor:allheavy} and Theorem~\ref{thm:six}).\\[3pt]
+Specified characteristics & Independently supplied final bases &
+\(c\) bases in rank \((2r+1)c\), subject to a local rank-\(c\)
+completion and \(\binom{2c}{c}\ne0\) in the field
+(Theorem~\ref{thm:distinct}).\\[3pt]
+Integer polynomial ring & Ideal of singleton placements &
+\(D^m\in I_{2m+1}\) for even \(m\ge2\);
+\(2D^m,D^{2m}\in I_{2m+1}\) for odd \(m\ge3\), \(D=\det X\).\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Schubr's contraction into smaller blocks \cite{schubr} is particularly
+effective when one multiplicity dominates. In a strict triangle no two
+such blocks fit (Lemma~\ref{lem:block}). Our groups can overlap on a
+basis label, and a flow specifies how often each group uses it. This
+makes nearly equal multiplicities accessible. The density result counts
+triples for which \emph{every} input has an exact solution. The
+asymptotic packing theorems for unrestricted inputs
+\cite{pok,ms} count transversal bases or independent sets within an
+individual array. Chow's reduction \cite{chow} prescribes independent
+sets in three columns, another extension problem.
+
+In the vector setting the normal determinant of a partial array tests
+all last bases at once. Bollen and Draisma \cite{online} study sequential
+revelation of individual rows. Here the two known frames may be inspected
+together. Onn's determinantal identity \cite{onn} and its odd-dimensional
+variants \cite{ak} motivate alternating sums of placements. Sorting one
+common column gives a much smaller integer coefficient. In characteristic
+two a tabloid coordinate allows us to recover the determinant even when
+that coefficient vanishes. The first sections develop these constructions
+and their ranges. The later sections give the block and mixed-coefficient
+ingredients, concrete low-rank placements, and paths to rainbow
+decompositions from arrays of defect one.
+
+\section{Two matroid partitions and a flow}\label{sec:groups}
+In rank \(2k\), suppose each known multiplicity \(a,b\) is at most \(k\).
+Split the first basis into two halves \(A_1,A_2\). They extend to
+complementary mixed bases \(A_i\cup B_i\). Indeed, for \(W\subseteq B\)
+choose a basis \(P\subseteq A\) of \(M/W\). Then
 \[
-                    D(A)=\sum_{j=1}^n (n-\rk_M C_j).
+ \sum_{i=1}^2\rk_{M/A_i}(W)
+ =2|W|-n+\sum_i\rk_{M/W}(A_i)\ge2|W|-n+|P|=|W|.
 \]
-Occurrences in different rows have distinct labels. Rank forgets the labels, or equivalently is computed in a parallel extension. A row can contain at most one member of a parallel class. A zero of \(D\) is a decomposition into disjoint rainbow bases of the labelled input. A \emph{repair} of a defect-one array is a sequence of transpositions, each interchanging two entries in one row, that reaches a zero and stays in \(D\leq1\). We say that an input has property \(\mathrm{L1}\) if all of its defect-one arrays admit a repair. Different zeros can be isolated even for a free matroid with identical input bases.
+Edmonds--Fulkerson partition \cite{ef} splits \(B\) between the two
+contractions, whose ranks sum to \(n\). This proves the two-part
+exchange used here directly. Give each mixed basis \(k\) columns. Deal
+each of its \(A\)-labels \(a\) times and each \(B\)-label \(b\) times.
+The following construction explains why one can finish after the third
+basis arrives, and what replaces the two equal halves in odd rank.
 
-Rota's question asks whether every input has a zero \cite{hr,wild}. Exact existence is known for strongly base-orderable matroids \cite{wild} and for disjoint bases in paving matroids \cite{gh}. For general matroids Pokrovskiy \cite{pok}, in a preprint of August 2020 published in 2025, found \(n-o(n)\) disjoint rainbow independent sets, each of size \(n-o(n)\). Montgomery and Sauermann \cite{ms} proved in August 2025 that \((1-o(1))n\) disjoint full transversal bases can be packed and that \((1+o(1))n\) full transversal bases suffice for a cover. Earlier packing and covering bounds appear in \cite{ab,gw,bkps}. Single-defect repair for all inputs of a fixed matroid would imply exact existence for that matroid.
-
-\begin{proposition}\label{prop:deform}
-If all ordered \(n\)-tuples of bases of \(M\) have \(\mathrm{L1}\), then each such tuple has a rainbow basis decomposition.
-\end{proposition}
-\begin{proof}
-Start with \(n\) copies of \(R_1\), arranged in cyclic shifts. To turn its \(i\)-th copy into \(R_i\), make successive basis exchanges that increase the size of its intersection with \(R_i\). Before each exchange take the current zero. Replacing the occurrence of \(x\) by the new element \(y\) changes only the column containing that occurrence. Its other \(n-1\) entries are independent. Apply \(\mathrm{L1}\) to the new input if this produces defect one. At most \(\sum_i |R_1\setminus R_i|\) input exchanges suffice.
-\end{proof}
-The quantifier covers intermediate tuples. For example, when two row types each occur at least twice and their basis-graph distance is at least two, the tuple is isolated in the input graph restricted to two types. Existence for every tuple on its own supplies no paths in a fixed array graph.
-
-The link between existence and repair is the freedom to change a single row basis between successive repairs. Within a fixed input even a known decomposition can be inaccessible if several rows must stay put. Standard flag colourings give independent transversals of all levels \cite{bs}. G.~B\'erczi's circuit-based search \cite{gb} also uses row exchanges and column rank defects, with additional operations on holes. Section~\ref{sec:flag} gives a path of actual transpositions when every row is tight on a common full flag. Its length is at most \(\lfloor n/2\rfloor W\), where \(W\le n-1\) is the width of the interval between the first and last thresholds of positive excess. A graphic family attains the bound at \(W=1\).
-
-With two minority rows and no common flag, the obstruction to freezing the other rows is already visible in a rank-two contraction. Let \(F\) be the graph on the majority basis \(Y\) in which \(hg\) is an edge if \(\cl(Y\setminus\{h,g\})\) contains a minority element. At a stall, replacing a majority element changes two omitted pairs. Section~\ref{sec:two} chooses this exchange so that fewer columns omit an edge of \(F\). The construction works when \(F\) has at most two edges or when \(n>3\Delta(F)\). Section~\ref{sec:obstructions} identifies the first binary and graphic examples in which strict decrease at a prescribed target is impossible.
-
-For three row types, Schubr's block contraction \cite[Theorem~2]{schubr} splits a repeated basis among smaller minors. Varying block sizes gives every unequal singleton triple \((a,b,1)\) in arbitrary matroids, but the balanced rank \(2m+1\) cannot contain two blocks of size \(m+1\). Sections~\ref{sec:prefixes} and~\ref{sec:mixed} address this boundary. Bollen and Draisma's online obstruction \cite{online} already applies in rank three over fields containing a primitive cube root of unity. Here the two known frames may be inspected together. We partition slots before assigning physical rows, so that alternation in the labels of a single frame produces a determinant power with a nonzero coefficient in every odd characteristic and in characteristic zero. In rank five a cyclic relabeling identity covers characteristic two. In rank seven a single alternating frame of slots already cancels. We keep one column distinguished and take the exterior power of the other six. On the resulting space an explicitly checked vector transforms by a power of the determinant and has a preimage under simultaneous exterior multiplication. Reading one coordinate gives the polynomial identity of Theorem~\ref{thm:seven}. It holds over the prime field as a polynomial and hence applies to pairs first defined over any extension. For ordinary decomposition all three bases may influence the arrangement. Section~\ref{sec:mixed} uses this freedom to cover all triples with two multiplicities at most four, as well as further classes with two growing multiplicities.
-
-\section{Repair along a common full flag}\label{sec:flag}
-Let \(F_0=\cl(\varnothing)\subset F_1\subset\cdots\subset F_n=E(M)\) have \(\rk F_k=k\).
-It is \emph{tight on the rows} if \(|R_i\cap F_k|=k\) for all \(i,k\). Each row then has one element in every level \(F_k\setminus F_{k-1}\). One representative of each level gives a basis, by adding them in order of increasing level. For a column define
+\begin{theorem}[Grouped prefix]\label{thm:flow}
+Let the known multiplicities be \(a,b\) and the last multiplicity \(c\),
+with \(n=a+b+c\). Write \(b=v\lambda\), choose \(u\ge1\) with
+\(u\lambda\le a\), and put \(r=u+v\). Take \(r\) widths \(m_j\ge\lambda\)
+summing to \(n\). In group \(j\) place \(s_j=n-vm_j\) distinct
+axis labels from \(A\), each axis in \(u\) groups. Write \(E_x\) for the
+support of axis \(x\). Put
 \[
- d_j(k)=|C_j\cap F_k|-k,\qquad d_j(0)=d_j(n)=0 .
+ t=a-u\lambda,\qquad h_j=m_j-\lambda,\qquad d_j=(a+b)m_j-\lambda n.
 \]
-Suppose \(D=1\) with bad column \(\beta\). Every good column has \(d_j(k)\leq0\), and \(d_\beta(k)\leq1\), since the nullity of a subset of \(C_\beta\) is at most one. At each threshold \(\sum_jd_j(k)=0\). It follows that
-\[
- d_\beta=\one_K,\qquad d_j=-\one_{K_j}\quad(j\ne\beta),\qquad
- K=\bigsqcup_{j\ne\beta}K_j .
-\]
-Here \(K\ne\varnothing\), for otherwise every column has one entry at every level. For \(k\in K\), let \(o(k)\) be its unique deficient good column. Set \(s=\min K,\ b=\max K,\ t=b+1\), and put \(W=b-s+1\). At a zero put \(W=0\).
-
-\begin{lemma}\label{lem:extremes}
-Replacing either level-\(s\) entry of the bad column by any level-\(t\) element makes that column a basis.
-\end{lemma}
-\begin{proof}
-The multiplicity of level \(j\) is \(1+d_\beta(j)-d_\beta(j-1)\). The levels below \(s\) each occur once, and level \(s\) twice. Either of these two entries, with the lower ones, forms a basis of \(F_s\). The unique circuit of the whole column is therefore contained in these \(s+1\) entries and uses both level-\(s\) entries. Removing either one leaves an independent set. Of its entries, \(b\) lie in \(F_b\) and span it. Level \(t\) is absent and every higher level occurs once. Add the new entry, then the higher levels in order, to obtain rank \(n\).
-\end{proof}
-
-\begin{theorem}\label{thm:flag}
-Under a common full tight flag, every defect-one array has a repair of length at most \(\lfloor n/2\rfloor W\). In particular the length is at most \(\lfloor n/2\rfloor(n-1)\).
+There are integer incidence weights in \([\lambda,m_j]\) with axis sums
+\(a\) and group sums \(am_j\) precisely when \(d_j\ge0\) and
+\begin{equation}\label{eq:cut}
+ \sum_{j\in J}d_j\le
+ \sum_{x\in A}\min\biggl(t,\sum_{j\in J\cap E_x} h_j\biggr)
+ \qquad(J\subseteq[r]).
+\end{equation}
+Whenever these conditions hold, every pair \(A,B\) of bases of a finite
+matroid admits a prefix for any \(c\) copies of a last basis.
 \end{theorem}
 \begin{proof}
-Draw one directed arc for each row, from its level-\(s\) column to its level-\(t\) column. Since every profile vanishes at \(s-1,t\), the outdegree and indegree at \(j\) are \(1+d_j(s)\) and \(1-d_j(b)\), respectively. The source \(\beta\) has degrees \((2,0)\). Away from \(\beta,o(s),o(b)\) the degrees are \((1,1)\). Follow both source arcs up to the first vertex in \(\{o(s),o(b)\}\). Neither walk can return to the source, merge with the other walk beforehand, or enter a cycle, since each intermediate vertex has a unique incoming arc. The two walks end and share no arcs. The shorter has length at most \(\lfloor n/2\rfloor\), as there are \(n\) arcs.
+Remove the lower bound \(\lambda\) on each incidence. Each axis must send
+\(t\) units, each group must receive \(d_j=am_j-\lambda s_j\), and the
+total is \(nt\) on both sides. Supply the axes from a source, give their
+incidences capacity \(h_j\), and join groups to the sink with capacities
+\(d_j\). For fixed sink-side groups \(J\), putting each axis on its cheaper
+side gives cut capacity equal to the right side of~\eqref{eq:cut} plus
+\(\sum_{j\notin J}d_j\). Max-flow/min-cut and integral capacities give
+the equivalence, also when some residual capacities vanish.
 
-Execute this path from its source towards its terminal vertex. Its distinct arcs belong to distinct rows. Each transposition fixes its source by Lemma~\ref{lem:extremes}. Its previously untouched donor column loses at most one rank. With \(I=[s,b]\cap\mathbb Z\), the swap subtracts \(\one_I\) from the source profile and adds it to the donor profile. The donor's positive thresholds are exactly \(I\setminus K_j\), where \(K_j\subseteq I\) refers to the beginning of this path. At an internal vertex this set still contains \(s,b\), so the same lemma applies at the next transposition. At the terminal vertex it loses at least one endpoint. An empty positive set means that all the profiles vanish and all columns are bases. Otherwise \(W\) has strictly decreased. Iterate.
+Let \(A_j=\{x:j\in E_x\}\). For \(W\subseteq B\), \(w=|W|\), count a
+basis of \(M/W\) inside \(A\), each of its labels counted \(u\) times.
+Since \(\sum s_j=un\), we have
+\[
+ \sum_j\rk_{M/A_j}(W)=rw-un+\sum_j\rk_{M/W}(A_j)
+       \ge rw-un+u(n-w)=vw .
+\]
+Give each \(B\)-label \(v\) parallel tokens. A subset projecting to \(W\)
+has at most \(vw\) tokens and has the same rank as \(W\) in every
+contraction. Matroid partition assigns all tokens to independent sets.
+The contraction ranks sum to \(vn\), so the resulting \(D_j=A_j\cup B_j\)
+are bases, with \(|B_j|=vm_j\); the copies of each label lie in distinct groups.
+
+In group \(j\) deal the prescribed copies of each axis in a consecutive
+run cyclically across its \(m_j\) columns. Deal a separate run of
+\(\lambda\) for each label of \(B_j\). No run exceeds the width.
+Each partial column \(S_i\) is thus a subset of a basis with exactly
+\(a+b\) elements. For \(W\) in a proposed last basis \(C\), take
+\(P\subseteq A\) a basis of \(M/W\). In each \(D_j\) extend \(P\cap A_j\)
+to a basis of \(M/W\). Its intersections with the partial columns give
+independent sets in the quotient. Each chosen element occurs at least
+\(\lambda\) times within its group. Each \(x\in P\) contributes an extra
+\(a-u\lambda\) over its groups. Consequently
+\[
+ \sum_i\rk_{M/W}(S_i)\ge (r\lambda+a-u\lambda)(n-w)=(a+b)(n-w).
+\]
+Contracting the \(S_i\) gives total rank on \(W\) at least
+\(n(w-a-b)+(a+b)(n-w)=cw\). Partition \(c\) tokens per \(C\)-label as
+before. For each colour the incidence graph on columns and labels is
+regular bipartite and factors into perfect matchings, the required
+physical rows. The known colours can be factored before choosing \(C\).
 \end{proof}
 
-The same choice gives a quantity decreasing at each step. At fixed \(W\), take as second coordinate the current minimum arc distance to \(\{o(s),o(b)\}\). After the first swap of a shortest path, either \(W\) decreases or the unused suffix still exists, with the same endpoint owners. A single traversal of a full flag can require a number of swaps proportional to \(n\).
+There is a simple finite test even when the supports are free. For each
+\(u\)-subset \(E\subseteq[r]\) introduce a nonnegative integer \(N_E\).
+Require \(\sum N_E=n\), \(\sum_{E\ni j}N_E=s_j\), and replace the right
+side of~\eqref{eq:cut} by \(\sum_E N_E\min(t,\sum_{j\in J\cap E}h_j)\).
+These conditions are exact: construct \(N_E\) rows of each kind. For
+an initial support with given \(0\le s_j\le n\), take consecutive runs
+of lengths \(s_j\) around the \(n\) labels. For \((9,9,9)\), widths
+\(5,5,5,6,6\) and \((u,v,\lambda)=(2,3,3)\), this support has demand 63
+on groups \(2,4,5\) and capacity 54. Other supports with the same widths
+satisfy all cuts.
 
-\begin{proposition}\label{prop:sharp}
-For every \(n\geq6\) there is a graphic array of width one whose shortest repair has length \(\lfloor n/2\rfloor\).
+\begin{theorem}[Even rank]\label{thm:evenall}
+In every even rank, three basis types in a finite matroid have a rainbow
+decomposition. Any designated type may be supplied last, with all its copies.
+\end{theorem}
+\begin{proof}
+For \(a,b\le n/2=k\), interchange the two known colours to have \(a\ge b\).
+The two equal groups above give Theorem~\ref{thm:flow} with \(u=v=1\),
+\(\lambda=b\) and weight \(a\) on every axis. If \(a>k\), put \(d=b+c\).
+Use blocks \(d,a\) for even \(d\), and \(d+1,a-1\) for odd \(d\).
+Both widths are even, at least \(d\) and strictly smaller than \(n\)
+(\(a>d\) and \(a,d\) have the same parity).
+In a block of width \(s\) the known counts are \(s-d,b\).
+For \(s=d\) the cyclic placement of the one known type has the frozen
+completion of Lemma~\ref{lem:freeze}. Otherwise apply induction on even
+rank. Block assembly with the same last type (Lemma~\ref{lem:block})
+lifts the local prefixes.
+\end{proof}
+More generally, if \(u\mid a,\ v\mid b,\ u+v\mid n\) and
+\(a/u,b/v\le n/(u+v)\), equal widths work. Orient the colours to
+have \(a/u\ge b/v\). Consecutive runs give the supports, with constant
+axis weight \(a/u\) and \(\lambda=b/v\).
+
+\begin{proposition}[Three groups]\label{prop:threeflow}
+Suppose \(k_1+k_2+k_3=n\), \(k_i\ge b\), and for every permutation
+\((i,j,l)\) of \((1,2,3)\),
+\[
+  2b\max(k_i,k_j)\le a(k_i+k_j-k_l)\le2k_i k_j.
+\]
+Then \(A^aB^b\) accepts any \(C^c\). In a strict triangle
+\(b\le c\le a<b+c\), the inequalities can be met whenever \(a\ge2b+2\).
 \end{proposition}
 \begin{proof}
-Take the triangle with edges \(a=01,\ u=02,\ v=12\), and the bridges \(0j\), \(3\leq j\leq n\). Start the flag with \(a\), then the triangle, then the bridges one at a time. Number rows and columns modulo \(n\), and write \(m=\lfloor n/2\rfloor\). In row \(i\), place bridge \(0j\) in column \(i+j-1\). The remaining positions are \(i,i+1\). Put \(u_0=v\) and \(u_i=u\) otherwise. Fill these two positions by \((u_i,a)\) for \(0\le i<m\), and by \((a,u_i)\) elsewhere. Column \(m\) has two copies of \(a\). Column zero contains \(u,v\), and all other columns are bases. Here \(K=\{1\}\).
-
-Each bridge occurs once in every good column, hence also once in the remaining column by conservation. Its position cannot change across a legal swap. Encode the order \((u_i,a)\) by a one and the other order by a zero. If the resulting bits are \(e_i\), column \(j\) contains \(1+e_{j-1}-e_j\) copies of \(a\). At a zero, the \(n\) copies of \(a\) must occupy different columns, so all bits coincide. The word \(1^m0^{n-m}\) is at Hamming distance at least \(m\) from either constant word. Flipping bits \(m-1,m-2,\ldots,0\) in that order attains the bound. Until the final step column zero still uses \(u,v\) and only the column after the block of ones is bad.
+Partition \(A\) into parts of sizes \(k_i\). An axis in part \(i\) appears
+in groups \(j\ne i\) with provisional weight
+\(a(k_i+k_j-k_l)/(2k_i)\). Its two weights sum to \(a\), and the mass in
+group \(j\) is \(ak_j\). The stated bounds put each weight in \([b,k_j]\).
+Their existence gives a real flow, hence an integral flow, in
+Theorem~\ref{thm:flow} with \(u=2,v=1,\lambda=b\).
+For the range assertion balance the three widths and let \(q=\lfloor n/3\rfloor\).
+Since \(n\ge2a+1\) and \(a\ge4\), \(2q\ge a\). For widths \(q,q,q+1\)
+the tight lower test is \((a-2b)q\ge a\), and for \(q,q+1,q+1\) it is
+\((a-2b)q\ge2b\). Both follow from \(a-2b\ge2\).
+For equal widths the lower test is \(a\ge2b\). For the upper tests use
+\(a\le2q\), in particular \(a(q+2)\le2(q+1)^2\).
 \end{proof}
 
-\section{Two row types and the effect of freezing rows}\label{sec:two}
-Write \(B^kY^l\) for \(k\) copies of \(B\) and \(l=n-k\) copies of \(Y\). Types may overlap. A useful distinction is whether the positions occupied by a row type are prescribed, or can move during a repair. First consider existence with one type prescribed.
-
-\begin{lemma}[Frozen completion]\label{lem:freeze}
-Suppose the \(Y\)-rows are already placed, with an independent \(l\)-set \(S_j\) in each column. They can be completed with \(k\) rows of type \(B\).
-\end{lemma}
-\begin{proof}
-Use \(N_j=(M/S_j)|B\), taking separate parallel labels for the \(B\) elements if necessary. For \(A\subseteq B\) choose a basis \(J\subseteq Y\) of \(M/A\). Every \(y\in Y\) occurs in exactly \(l\) of the \(S_j\). Hence
-\[
- \sum_j\rk_{N_j}(A)
- =n(|A|-l)+\sum_j\rk_{M/A}(S_j)
- \ \ge\ n(|A|-l)+l(n-|A|)=k|A|.
-\]
-On the common ground set of \(k\) parallel copies of each \(B\) element, any subset projecting to \(A\) has size at most \(k|A|\). The matroid partition theorem \cite{ef} distributes all these copies among the \(N_j\) as independent sets. Each receives \(k\) because their ranks sum to the number of copies. The incidence graph of \(B\) labels and receiving columns is \(k\)-regular bipartite. Decompose its edges into \(k\) perfect matchings to obtain the prescribed rows.
-\end{proof}
-Cyclically shift the \(Y\)-rows to satisfy the hypothesis. This proves existence for two types in all matroids, as also observed in the public note \cite{twotype}. Single-set equitability of Akrami, Liu, Raj and V\'egh \cite{equitable} gives another proof by balancing the occurrences of one type among \(n\) bases and factoring both incidence graphs. The frozen positions give additional information for constructing a repair.
-
-\begin{lemma}[Removal of a repeated label]\label{lem:dupe}
-If \(k\) identical rows have a repeated label \(p\) in the bad column, at most \(\lfloor k/2\rfloor\) swaps in those rows reach a zero or make this group repetition-free in every column.
-\end{lemma}
-\begin{proof}
-The two \(p\)'s form the unique circuit. Choose a label \(h\) of the common row basis outside the closure of the bad column. In the \(k\) rows draw arcs from the position of \(p\) to that of \(h\). The source has degrees \((2,0)\). All other columns contain at most one of each label in this group. Follow both arcs to columns lacking \(p\). The paths are internally disjoint since all internal vertices have both degrees one. On either path swap forward. The source is repaired, each internal donor temporarily holds two \(p\)'s, and the next swap restores its original multiset. The last donor acquires its first group occurrence of \(p\). Only the current donor can have a defect. The shorter path uses at most half of the \(k\) arcs.
-\end{proof}
-
-Fix a zero \(T\), and suppose the rows outside an active set already agree with \(T\). Let \(d(A,T)\) be the sum over the active rows of \(n\) minus the number of cycles of the permutation taking each current symbol to its target position. Whenever deleting an active entry from the bad column leaves rank \(n-1\), and its own target entry is outside the bad hyperplane, install that target entry by a swap in the same row. This repairs the source, puts at most one defect at the donor, and splits a permutation cycle. In particular \(d\) decreases by one and correctly placed entries are never displaced. With \(h\) active rows the initial distance is at most \(h(n-1)\).
-
-\begin{corollary}\label{cor:basic}
-For one exceptional row, \(B^{n-1}Y\) has a repair of length at most \(\lfloor(n-1)/2\rfloor+n-1\). In a rank-\(n\) paving matroid on the occurrences themselves, any \(n\) disjoint row bases have a repair of length at most \(n(n-1)\).
+\begin{corollary}[Dominance and four types]\label{cor:allheavy}
+Every triple \(z\ge x+y\) works over every field. In arbitrary finite
+matroids it works if \(x\ne y\), \(x=y=1\), or \(x=y\ge4\).
+Four types \((kt,b,c,d)\), \(t=b+c+d,\ k\ge1\), work in every finite
+matroid for even \(t\).
 \end{corollary}
 \begin{proof}
-For the first claim clean the repeated group by Lemma~\ref{lem:dupe}, then freeze it. Lemma~\ref{lem:freeze} gives a target. Each column's \(n-1\) fixed entries are independent, so the one active entry in a bad column can always receive its target. For the second claim take a target from Geelen and Humphries \cite{gh}. Every \(n-1\) occurrences in a column are independent. At least one entry of its target basis lies outside its present hyperplane, so the preceding distance applies. The argument also works with a different paving matroid in each column under the hypotheses of their Theorem~1.1. For rank two with a single matroid, the two parallel entries of a bad column can be separated in one swap.
+Write \(d'=x+y\). For odd total rank use blocks \(d',z\) if \(d'\) is
+odd, and \(d'+1,z-1\) otherwise. In the first case the blocks have two
+types and even rank, respectively. In the second the first block has
+type \((1,x,y)\) and the other has even rank. The unequal singleton
+case is Theorem~\ref{thm:asymmetric}. Equal multiplicities \(x=y\ge4\)
+satisfy Proposition~\ref{prop:threeflow} with one repeated type last.
+For \(x=y=1\) use Chan \cite{chan}; for \(x=y=2,3\) over a field use
+the singleton prefix in Theorem~\ref{thm:ambient}. For four types,
+split the \(kt\)-fold basis into \(k+1\) packets of width \(t\).
+The local ordinary multiplicity is zero. Each packet has the three
+remaining types in a rank-\(t\) contraction, so Theorem~\ref{thm:evenall}
+and block assembly apply. The same reasoning works for odd \(t\) whenever
+the three-type conclusion holds in all the necessary minors.
 \end{proof}
-An arbitrary parallel extension of a paving matroid of rank at least three can have a two-element circuit. Thus the paving statement specifies the matroid on occurrences.
 
-\subsection{Orienting the two remaining rows}
-Now take \(Y^{n-2}B^2\), with \(n\ge4\). Once the \(Y\)-group is repetition-free in each column, let \(P_j=Y\setminus S_j\). The omitted pairs \(P_j\) form a loopless 2-regular multigraph on \(Y\), since each symbol occurs in \(n-2\) columns. In the residual rank-two matroid \(N_j\), a defect-one pair has rank one. If both of its entries are nonloops they are parallel, and either can be removed while retaining rank one. If a loop is present, only its row is available. Call column \(j\) \emph{exceptional} for this arrangement of the \(Y\)-rows if \(N_j\) has any loop on \(B\).
+\section{Which multiplicity triples are covered?}\label{sec:ranges}
+For the rest of this section \(b\le y\le z\) are the sorted counts.
+A successful choice of orientation in Theorem~\ref{thm:flow} proves
+ordinary existence. It also specifies which colour may arrive last.
 
-By Lemma~\ref{lem:freeze} choose a completion and initially forget the order of its two \(B\) entries in each column. Its incidence graph on \(B\) labels and columns is simple, bipartite and 2-regular. Alternating the two row assignments around each of its even cycles gives a labelled target \(T\). Reversing one cycle interchanges the target labels of the two rows at precisely the columns of that cycle. Both remain permutations and each unordered target column stays a basis.
-
-\begin{theorem}\label{thm:cycles}
-Suppose the \(Y\)-rows are repetition-free columnwise and admit an unordered completion such that each of its incidence cycles contains at most one exceptional column. With these \(Y\)-rows fixed, every defect-one array has a repair of length at most \(4(n-1)\). If there are no exceptional columns the bound is \(2(n-1)\).
+\begin{theorem}[Equilateral triples]\label{thm:equi}
+For \(m\ge2\), the grouped prefix of Theorem~\ref{thm:flow} exists
+for \((m,m,m)\) exactly when \(m\) is even or composite.
 \end{theorem}
 \begin{proof}
-Install target entries as long as the preceding distance rule permits. If it fails at \(j\), one active row contains a loop and the other a nonloop. At least one of the two target elements is outside the span of the current pair in \(N_j\). Since the rule failed, it is assigned to the nonloop row. Reverse the orientation of the target cycle containing \(j\), and install that element in the loop row. This choice is a change of target only. The installation is one actual transposition.
+Even \(m\) follows from the two equal groups. For odd composite \(m\)
+take its least prime factor \(p\) and put \(q=m/p\), so \(p,q\ge3\).
+We use \(v=p,\lambda=q\). First construct \(3q\) prototype labels,
+each an edge on five vertices. Start with \(L=\lfloor3q/10\rfloor\)
+copies of every edge of \(K_5\). For the remaining \(e=3q-10L\) edges,
+pair consecutive entries in the first \(2e\) letters of the periodic
+word \(01234\,01234\cdots\). Degrees \(d_i\) differ by at most one.
+Write \(m_i=3q-d_i\); the widths sum to \(9q\). Each prototype must
+distribute \(3q\) between its endpoints in \([q,m_i]\), with
+total \(qm_i\) at vertex \(i\).
 
-As long as that cycle keeps its orientation, the newly correct position at \(j\) is fixed. If \(j\) becomes bad again, its other target extends the correct nonloop and can replace the other entry. All other columns in its cycle are nonexceptional. A cycle therefore needs at most one reversal, irrespective of reversals on other cycles. One may use the lexicographic potential consisting of the number of as yet unreversed cycles containing an exceptional column and \(d(A,T)\), charging a reversal together with its installing swap.
+Start with \(3q/2\) at both ends. Vertex \(i\) needs
+\(\Delta_i=(5q/2)(m_i-9q/5)\), of total zero. For \(q\ge20\),
+transfer \((\Delta_i-\Delta_j)/5\) from \(j\) to \(i\), spread equally
+over their parallel edges. The correction per endpoint is at most
+\(q/(2L)\le q/4\), because widths differ by at most one. The upper
+margin is at least \(\lfloor9q/5\rfloor-3q/2\ge q/4\), using
+\(q/20\ge1\); the lower margin is \(q/2\). Integral flow gives integral
+weights. For \(4\le q\le19\) the finite check uses precisely the graph
+above: after giving \(q\) to each endpoint, send \(q\) from each edge
+to its endpoints with capacities \(m_i-q\) and demands \(q(m_i-d_i)\).
+The attained flow is \(3q^2\) at each of the sixteen values.
+For \(q=3\) delete edge \(34\) from \(K_5\).
+On each edge incident with 3 or 4 assign six there and three at the
+other end. On the triangle \(012\) assign four and five in cyclic
+orientation. The masses are \(15,15,15,18,18\), as required.
 
-For the length bound, reversing a cycle on \(s\) columns changes the target in each row by one \(s\)-cycle. By the triangle inequality the distance can increase by at most \(2(s-1)\). The reversed cycles are disjoint, and their total surcharge is at most \(2(n-1)\). Each physical swap decreases the distance to the current target by one. Add its initial value, at most \(2(n-1)\). If all residual matroids are loopless no reversal is needed.
+Make \(p\) copies of each prototype. The five groups now have
+\(p(3q-m_i)=n-pm_i\) axes and mass \(pqm_i\). Add \((p-3)/2\) batches
+of three groups of width \(2q\). In each batch partition the \(3pq\)
+axes into three sets of size \(pq\) and give each weight \(2q\).
+The total width is \(3pq\). Every axis has weight \(pq\) and degree
+\(u=2+(p-3)/2\); the number of groups is \(u+p\).
+
+In general the nonnegative residual demand and the need for at least
+\(a\) distinct axes in every column give
+\begin{equation}\label{eq:width}
+ \left\lceil\lambda n/(a+b)\right\rceil\le m_j
+ \le\left\lfloor(n-a)/v\right\rfloor .
+\end{equation}
+For odd prime \(m\), \(\lambda=1\) forces all widths to equal two.
+For \(\lambda=m\), \(u=v=1\) and every axis has weight \(m\) in its
+sole group. The mass then forces \(s_j=m_j\), giving two equal widths.
+Both alternatives conflict with odd rank.
 \end{proof}
 
-\subsection{Exchanges between majority columns}
-For \(z\in B\), let \(S(z)\) be the minimal subset of \(Y\) spanning \(z\). Its complement induces a clique in the simple graph
+\begin{theorem}[Linear bound]\label{thm:linear}
+In every finite matroid \((b,y,z)\) admits a rainbow decomposition for
+\(z\ge C(b)\), where \(C(1)=4,\ C(2)=C(3)=8\) and \(C(b)=2b\) for
+\(b\ge4\).
+\end{theorem}
+\begin{proof}
+For a singleton use Theorem~\ref{thm:asymmetric} if \(y\ne z\),
+and Proposition~\ref{prop:threeflow} if \(y=z\ge4\). Even rank,
+dominance and the strict triangles with \(z\ge2b+2\) follow from
+Theorem~\ref{thm:evenall}, Corollary~\ref{cor:allheavy} and
+Proposition~\ref{prop:threeflow}, apart from the equal small minorities
+in the dominance case. Here are integral certificates for their odd
+starting ranks. In each row take \(a=z,\lambda=b,v=1\), put consecutive
+runs of length \(n-m_j\) around the \(n\) labels, and apply~\eqref{eq:cut}.
 \[
- F={\cal P}(B,Y)=
- \bigl\{\{h,g\}\subseteq Y:h\ne g,\ B\cap\cl(Y\setminus\{h,g\})\ne\varnothing\bigr\}.
+\begin{array}{c|r|l|r|l}
+(b,y,z)& n & (m_j) &t & (d_j)\\ \hline
+(2,2,5)&9 &(3,3,3)&1&(3,3,3)\\
+(3,3,9)&15&(5,5,5)&3&(15,15,15)\\
+(3,3,11)&17&(4,4,4,5)&2&(5,5,5,19)\\
+(3,3,13)&19&(4,5,5,5)&4&(7,23,23,23)
+\end{array}
 \]
-In fact \(F\) is the union of these cliques. Once the majority rows are repetition-free, denote their omission multigraph by \(G\). Let \(q\) count the edges of \(G\) that belong to \(F\), with multiplicity in \(G\). Thus \(q\) counts exceptional columns, and \(q\le\min(n,2|E(F)|)\). We write \(N_G(v)\) for the set of distinct neighbours of \(v\).
+In the first two rows give the first half of each run weights three
+and five respectively and the second half two and four. Each axis meets
+both halves once. For the other two rows the archive checks all sixteen
+cuts apiece and exhibits flows of values 34 and 76. Adding an even
+block of any size at least \(2b\) to rank 9 or 15 gives every odd rank
+from 13 or 21 respectively, by Lemma~\ref{lem:block}. This proves the
+dominance assertion starting at \(z=8\) in each case.
 
-Freeze the majority rows and choose a labelled target by Lemma~\ref{lem:freeze}. The distance rule preceding Corollary~\ref{cor:basic} either repairs the array or stalls after at most \(2(n-1)\) swaps. At a stall in column \(d\), contracting its majority entries leaves a loop \(z\) and a nonloop. Indeed, with two parallel nonloops either one can be replaced and the target pair spans the contraction. The unique circuit in the full column is \(z\) together with the entries of \(S(z)\), keeping parallel occurrences distinct. Write \(hg\) for its omitted edge and choose \(h\) outside the bad hyperplane. Such an endpoint exists because \(Y\) spans \(M\).
+It remains to handle odd strict triangles with \(z=2b+D\), \(D=0,1\).
+Write \(y=b+D+k\); strictness and the ordering give odd \(1\le k\le b\).
+Use \((a,b,c)=(y,b,z)\), \(\lambda=1,\ v=b\). For \(b\ge6\) take
+\(h=3\) widths of size three when \(k=1\), and \(h=1\) otherwise.
+The other widths are two, so \(r=(n-h)/2,\ u=r-b,\ t=(k+h)/2\).
+Each large group needs \(s=y+D\) axes. Choose them disjointly:
+when \(h=3\), \(3s\le n\) amounts to \(b\ge4D+2\).
+Assign three to each of these axes and decrease \(3D\) of the weights
+per group to two. This gives group mass \(3y\).
 
-\begin{lemma}\label{lem:switch}
-At this stall, it suffices to find
-\begin{equation}\label{eq:safe}
- w\in S(z)\setminus
- \left(N_F(g)\ \cup\ \bigcup_{v\in N_F(h)} N_G(v)\right).
-\end{equation}
-In at most \(n-2\) swaps the array is repaired or the majority rows are again repetition-free with a strictly smaller \(q\).
+In the small groups axis \(x\) still needs degree \(d_x=u\) or \(u-1\).
+Its remaining excess \(e_x\) above weight one is \(t\) less the excess
+already assigned. Thus \(0\le e_x\le d_x\le r-h\), since \(t\ge2\),
+\(u-1-t=b+D-h-1\ge0\) and \(b\ge h\). Each small group needs \(k\)
+incidences of weight two and \(n-2b-k\) of weight one, as its mass is
+\(2y\). The totals agree by subtracting the large-group margins.
+Give each axis \(e_x\) marked stubs and \(d_x-e_x\) unmarked stubs.
+Pool the two kinds separately and split each pool into right vertices
+of degree \(r-h\), retaining the axes as left endpoints.
+A proper \((r-h)\)-edge-colouring of this bipartite multigraph exists
+by regularization and successive perfect matchings. Each colour meets
+every right vertex and each axis at most once, giving one small group.
+For \(2\le b\le5\) there are respectively \(2,4,4,6\) odd strict
+boundary triples. The finite replay constructs an integral incidence
+allocation for each, checking its supports, bounds and both margins.
+\end{proof}
+
+\subsection{Overlapping supports and density}
+The cut test clarifies why large factors of the minimum help. In nearly
+equal widths, a constant weight on each incidence gets the group masses
+nearly right. Two groups sharing many axes can exchange a small amount
+at each common axis without changing any axis total.
+
+\begin{lemma}\label{lem:overlap}
+Let \(2\le u\le v,\ u/v\ge2/3,\ n\ge224\). Balance the \(r=u+v\)
+widths and suppose \(n/4\le s_i=n-vm_i\le3n/4\).
+There is a support in which every pair of groups shares at least \(n/224\)
+axes. If \(a\le n/2\), a margin of 112 on both sides of the initial
+weight \(a/u\) inside each interval \([\lambda,m_i]\) suffices.
 \end{lemma}
 \begin{proof}
-In the row containing \(w\) at \(d\), exchange it for \(h\) from column \(j\). Column \(d\) becomes a basis. Stop if \(j\) remains a basis. If \(j\) previously lacked \(w\), put \(e=j\). Otherwise \(j\) now has two copies of \(w\) and no \(h\). Its old column was a basis, so its new closure omits \(h\).
+Form \(H=\lceil r/\lfloor u/2\rfloor\rceil\) packets. For \(u=2,3\)
+one has \(H\le5,7\), respectively. For \(u\ge4\),
+\(\lfloor u/2\rfloor\ge2u/5\) and \(r\le5u/2\), so \(H\le7\le8\).
+For each packet pair reserve \(L=\lfloor n/(4\binom H2)\rfloor\)
+fresh axes and include both packets on each axis, filling its degree to
+\(u\) arbitrarily. There are at least two packets. Since
+\(4\binom H2\le112\) and \(n\ge224\), \(L\ge n/224\), also for
+two groups in the same packet. With \(R\le n/4\) reserved axes, every
+residual group degree lies in \([s_i-R,s_i]\subseteq[0,n-R]\).
+Their sum is \(u(n-R)\); consecutive runs complete them.
 
-Draw the \(n-2\) row arcs from the current positions of \(w\) to those of \(h\). Of the two arcs from \(j\), one reverses the exchange just made. This is the sole incoming arc at \(d\), which contains one \(h\) and no \(w\). Follow the other arc. Every continuing vertex has indegree and outdegree one, so the path cannot return to a visited vertex or enter \(d\). It ends at a column \(e\) which originally contained \(h\) and lacked \(w\). It uses at most \(n-3\) arcs. Swap forward along the path. The first swap restores the old multiset at \(j\), and each subsequent swap restores its source. Only the donor can be defective at any step.
-
-If a defect remains, the sole changes to the original omitted edges are
-\[
-                      (hg,wv)\longmapsto(wg,hv)
-\]
-for some \(v\in N_G(w)\). Condition~\eqref{eq:safe} excludes both new edges from \(F\), whereas \(hg\in F\).
+At initial weight \(\alpha=a/u\) the deficit of group \(i\) is
+\(am_i-\alpha(n-vm_i)=\alpha(rm_i-n)\).
+Transfer \(\alpha(m_i-m_j)\) from \(j\) to \(i\), equally over their
+common axes. The incoming signed transfers sum to the deficit and
+preserve each axis sum. Each incidence changes by at most
+\(\alpha(u-1)/L\le112\). Apply integral flow.
 \end{proof}
 
-\begin{theorem}\label{thm:sparse}
-For \(n\ge4\), every input \(Y^{n-2}B^2\) has \(\mathrm{L1}\) if
-\[
-                   |E(F)|\le2\qquad\hbox{or}\qquad n>3\Delta(F).
-\]
-If removal of majority duplicates does not already repair the array, let \(q\) count exceptional columns immediately afterwards. A length bound is
-\begin{equation}\label{eq:length}
- \left\lfloor (n-2)/2\right\rfloor+2(n-1)+q(3n-4).
-\end{equation}
+\begin{theorem}\label{thm:density}
+If \(b=v\lambda\), \(v\ge3,\lambda\ge1000\), every sorted triple of
+minimum \(b\) works in every finite matroid. The proportion of sorted
+positive triples admitting a rainbow decomposition for every input tends to one, both at rank
+\(N\) and for ranks at most \(N\).
 \end{theorem}
 \begin{proof}
-Put \(Z=Y\setminus S(z)\), \(s=|Z|\). The clique on \(Z\) contains \(h,g\), so \(N_F(g)\) excludes at most \(\deg_F(g)-(s-1)\) supported choices. The other union in~\eqref{eq:safe} has size at most \(2\deg_F(h)\), because \(G\) is 2-regular. It contains \(h\notin S(z)\), since \(g\in N_F(h)\) and \(hg\in G\). Of the \(n-s\) supported choices at most \(\deg_F(g)+2\deg_F(h)-s\) have thus been excluded. In particular the local inequality \(n>\deg_F(g)+2\deg_F(h)\) suffices.
-
-This covers the maximum-degree hypothesis and the cases of at most one edge. Suppose that \(F\) has two edges and \(n\ge5\). The clique \(Z\) must be \(\{h,g\}\). If \(h\) has degree one, \(N_F(g)\) and \(N_G(g)\) each exclude at most one supported label, leaving at least one. If \(h\) has degree two, let \(t\) be its other neighbour. Now \(N_F(g)=\{h\}\). When \(gt\) is absent from \(G\), take \(w=t\), since \(G\) has no loops. When \(gt\) is present, the only supported neighbour of \(g\) in \(G\) is \(t\), and \(t\) has at most one neighbour besides \(g\). Again at least one choice remains. In rank four the unrestricted three-swap bound of Theorem~\ref{thm:small} applies.
-
-Lemma~\ref{lem:dupe} accounts for the first term of~\eqref{eq:length}. Choose a fresh target after each application of Lemma~\ref{lem:switch}. There are at most \(q\) such applications, each costing \(2(n-1)\) preceding minority swaps and at most \(n-2\) majority swaps. A final minority phase costs at most \(2(n-1)\).
-\end{proof}
-For bounded \(q\) the bound is linear in \(n\). In particular, \(q\le4\) when \(|E(F)|\le2\). The degree condition alone gives a uniform quadratic upper bound.
-
-There is a further sparse sufficient condition, \(n>|E(F)|+1+\Delta(F)\). Indeed, on every edge \(hg\) the sum of its endpoint degrees counts only \(hg\) twice and is at most \(|E(F)|+1\). Thus the local inequality in the proof applies at every stall. In particular a star of degree \(d\) is covered for \(n>2d+1\). For a specified layout one can also replace \(N_G(v)\) in~\eqref{eq:safe} by \(N_G(v)\setminus N_F(v)\). If the new edge \(hv\) is exceptional then the old terminal edge \(wv\) was already exceptional. The old source edge \(hg\) becomes the nonexceptional edge \(wg\), so the same strict decrease follows.
-
-\begin{corollary}\label{thm:onepair}
-If \(F\) has a single edge, \(\lfloor(n-2)/2\rfloor+7n-8\) swaps suffice. If \(F\) is empty the bound is \(\lfloor(n-2)/2\rfloor+2(n-1)\).
-\end{corollary}
-\begin{proof}
-After cleaning, \(q\le2\) for one edge. If necessary, one target phase and one switch reduce \(q\) to at most one. Each completion cycle then contains at most one exceptional column. Theorem~\ref{thm:cycles} finishes in \(4(n-1)\) steps. The empty case follows from its loopless bound.
-\end{proof}
-
-\begin{example}\label{ex:explicit}
-Let \(Y\) be the coordinate basis in \(\GF^n\) and \(\one\) the all-one vector. Choose \(Z\subset Y\) of size \(k\ge2\), \(i\notin Z\) and \(w\in Z\), identifying labels with their coordinates. Set
+By Theorem~\ref{thm:linear} it suffices to treat \(b\le a=y\le c=z<2b\).
+In particular \(a\le n/2\). If \(v\ge4\), choose \(u=\lceil3v/4\rceil\).
+Writing \(v=4h+j\), \(0\le j<4\), gives \(3/4\le u/v\le6/7\).
+Thus \(a/u-\lambda\ge\lambda/6\). Also
 \[
- B=\{\one,\one+\one_Z\}\ \cup\
-       \{\one+e_j:j\notin\{i,w\}\}.
+ \frac n{u+v}-\frac au
+ =\frac{u(b+c)-va}{u(u+v)}
+ \ge\frac{(3u-2v)b}{u(u+v)}\ge\frac b{8v},
 \]
-The differences from \(\one\) form a basis of the hyperplane \(x_i=0\), as is seen at coordinate \(w\). Every fundamental support misses at most one coordinate except that of \(\one+\one_Z\), which misses precisely \(Z\), so \(F=K_Z\) with isolated vertices elsewhere. When \(n>3(k-1)\), a proper coordinate flat of corank at least two contains at most one element of \(B\), and a coordinate line contains none since \(n-k\ge2\). A coordinate hyperplane contains at most two. Thus there is no proper common tight flat of positive rank. With \(k=\lfloor(n-1)/3\rfloor+1\) this gives quadratically many exceptional edges. For even \(n\), the loopless example \(B=\{\one+e_i\}\) follows from \((I+\one\one^\top)^2=I\).
-\end{example}
+using \(c\ge a,\ a\le2b,\ u(u+v)\le2v^2\).
+For \(v=3,\ a\le3b/2\), choose \(u=2\). The lower margin is
+at least \(\lambda/2\), the upper one before rounding at least
+\((2b-a)/10\ge b/20\). If \(v=3,\ a>3b/2\), choose \(u=3\).
+Then \(a/3-\lambda>\lambda/2\) and \((b+c-a)/6\ge\lambda/2\).
+All upper margins still exceed 112 after rounding the width down.
+In all cases \(|s_i-nu/r|<v\), \(2/5\le u/r\le1/2\), and
+\(n\ge3v\lambda\ge9000\). Hence \(s_i\in[n/4,3n/4]\) and
+Lemma~\ref{lem:overlap} applies.
 
-For odd \(n\ge7\), every pair can be exceptional even without a common tight flat. Take \(Y\) as the path on \(0,\ldots,n\) and \(B\) as the distance-two edges and \(0n\). The two parity paths are joined by \(0n\). Their supports are the consecutive pairs and the full path. A proper nonempty set of \(s\) coordinates contains at most \(s-1\) such supports, but deleting two coordinates leaves a consecutive pair intact. In particular, containment by itself supplies little control over contraction. If a corank-two flat contains only \(t<n-2\) minority elements, the remaining \(n-t\) occurrences cannot be a quotient basis of rank two.
+For odd composite \(b\ge10^6\) take \(v\) its least prime factor,
+so \(\lambda\ge\sqrt b\). For \(4\mid b\) take \(v=4\), and for
+\(b=2k\) with odd composite \(k\) take the least prime factor of \(k\),
+so \(\lambda\ge\sqrt{2b}\). Possible exceptional minima are therefore
+bounded, prime, or twice prime. There are \(N^3/36+O(N^2)\) triples
+of total at most \(N\), by counting positive ordered compositions and
+dividing by six away from equalities. Each minimum contributes
+\(O(N^2)\); the elementary prime-counting bound \(\pi(N)=O(N/\log N)\)
+gives an exceptional proportion \(O(1/\log N)\). At rank exactly \(N\)
+the total is of order \(N^2\) and each minimum contributes \(O(N)\).
+\end{proof}
 
-\subsection{Distance to a frozen completion}
-For arbitrary multiplicities of two types, clean one group, freeze it and clean any duplicates of the other group by Lemma~\ref{lem:dupe}, stopping if a zero is reached. By Lemma~\ref{lem:freeze} the frozen positions admit a target. Denote the sets of active labels at column \(j\) in the current and target arrays by \(S_j,T_j\). At repetition-free arrangements put
-\[
-                         d_T=\sum_j |S_j\setminus T_j|.
-\]
-\begin{proposition}\label{prop:weak}
-From any such defect-one arrangement a sequence of swaps gives a repair or reaches a new repetition-free arrangement with \(d_T\) no larger.
+\begin{proposition}\label{prop:evenmin}
+For even \(b\ge16\), the remaining possibilities have \(0\le y-b\le3\)
+and either \(z-b\le3\) or \(1\le b+y-z\le10\).
+If \(p\ge3\) and \(p,2p+1\) are prime, then \((2p,2p,2p+1)\)
+fails the grouped-weight criterion in every orientation.
 \end{proposition}
 \begin{proof}
-Contract the frozen entries at the bad column \(d\). Choose \(w\) on its unique circuit outside \(T_d\) and \(h\in T_d\) outside the current span. Existence follows because \(T_d\) is a basis of this contraction. Exchange \(w,h\) in the row of \(w\). If a duplicate arises at the donor, follow the arc other than the immediate reverse, exactly as in Lemma~\ref{lem:switch}, drawing arcs on the active rows. This part of the argument needs only repetition-free sets before the exchange. At the next such arrangement the source has gained one correct label. The terminal column \(e\) has replaced \(h\) by \(w\), and all intervening multisets have been restored. Equality holds precisely when \(h\in T_e\) and \(w\notin T_e\). If the terminal column stays bad, the reverse sequence is legal.
+Use \(u=v=2,\lambda=b/2\) and four balanced widths. Put
+\(L=\lfloor n/6\rfloor-1\) edges on each pair of the four groups, one
+edge per axis. With \(R=n-6L\in[6,11]\) the residual degrees
+\(s_i-3L\) differ from \(R/2\) by less than two, sum to \(2R\), and
+are between zero and \(R\). Pair the two largest positive degrees:
+the new maximum is at most \(R-1\), so induction realizes them by a
+loopless multigraph. For \(n\ge48\), \(L\ge n/8\)
+(write \(n=6h+j,\ h\ge8,\ 0\le j\le5\)).
+The transfer in Lemma~\ref{lem:overlap} now costs at most
+\(a/(2L)\le2\) when \(a\le n/2\). The lower margin suffices if
+\(a-b\ge4\), the upper if \(n-2a\ge11\), since rounding \(n/4\)
+down costs at most \(3/4\). Take \(a=y\) and then \(a=z\), using
+dominance and \(z<2b\) for the remaining cases.
+
+Write \(b=2p,\ n=6p+1\). If the constant-weight colour has multiplicity
+\(2p+1\), weight one gives width at most one by~\eqref{eq:width}
+(and the lower bound is two), while weight \(2p+1\) exceeds the other
+known multiplicity. For constant-weight colour \(2p\), weight one
+forces widths two. Weight \(2p\) forces \(u=v=1\) and two equal widths
+(the sole weight of an axis is \(a\), hence \(s_j=m_j\)).
+For weight \(p\), \(u=1\) needs three equal widths; \(u=2\) needs four
+widths at least \((3p+1)/2\) by~\eqref{eq:width} and integrality.
+Neither works. For weight two and \(a=2p\) all widths are four.
+For \(a=2p+1\) they are three or four. Write \(u=p-e\).
+There must be \(1+3e\) groups of width four. All their \(2p+1\)
+axes have weight four. Each axis has residual weight \(2e+1\), enough
+for at most \(e\) of these groups, yet
+\((1+3e)(2p+1)>e(6p+1)\). This exhausts the divisors. It rules out a
+construction, leaving ordinary existence undecided.
 \end{proof}
-In three binary rank-four pairs, \(784\) of \(6{,}656\) tested state--target pairs allowed only nonrepairing switches with equality. Strict decrease therefore needs an additional choice or hypothesis.
 
-\subsection{Two other classes of repairs}
-For a partition matroid truncated to rank \(n\), let block \(P\) have capacity \(k_P\). On a full column the defect is \(\sum_P(|C\cap P|-k_P)_+\). In a defect-one array the bad column \(\beta\) overfills just one block \(P\) by one. There is a good column \(\alpha\) underfilling \(P\), by summing over the rows. Draw one arc per row from the block at its \(\beta\)-position to that at its \(\alpha\)-position. The excess of outdegree over indegree is positive at \(P\) and nonnegative at every block filled to capacity in \(\beta\). The reachable set has no outgoing arc, so it contains a block underfilled in \(\beta\). Along a simple path to the first such block, swap the two indicated cells in forward order. The excess moves along \(\beta\), while \(\alpha\) gains each internal label only after it has lost one. This gives a two-column repair in at most \(n\) swaps.
+\section{The determinant of a singleton prefix}\label{sec:sorted}
+Suppose two frames \(A,B\) are known in dimension \(n=2m+1\). In
+coordinates of \(A\), write \(X\) for \(B\), \(D=\det X\), and index
+both frames from zero. A legal word of axes \(A_j\) and second-frame
+labels \(L_j\) uses \(m\) distinct entries in each list and each label
+of each colour exactly \(m\) times. Write
+\[
+ v_j(z)=[e_{A_j},X_{L_j},z],\qquad
+ D_{A,L}=\det(v_j(e_i))_{j,i},\qquad I_n=(D_{A,L}:A,L\text{ legal})
+       \subseteq\mathbb Z[X_{ij}],
+\]
+where brackets denote ordered determinants. Nonvanishing means the
+hyperplane normals are independent. For any last basis, the union of
+the available neighbours of \(h\) columns has size at least \(h\):
+their common intersection has codimension \(h\). Hall's theorem
+completes the prefix (Lemma~\ref{lem:hall}). This works in the entire
+ambient space and persists after field extension.
 
-If \(M\) is a direct sum of matroids of rank at most two, any row types are allowed and \(\lfloor n/2\rfloor\) swaps suffice. Each summand has its rank as its number of positions in every column, by conservation. A rank-one summand cannot be defective. In the sole defective rank-two summand its occupied cells form a 2-regular bipartite incidence graph of physical rows and columns. On the cycle through the bad column, both bad entries lie in the same parallel class \(P\). Each row on this cycle uses at most one \(P\), so another column on it has none. Follow the shorter direction to the nearest such column. A row swap sends a \(P\) forward and returns its non-\(P\) partner, fixing the source. Until the terminal column, the bad pair spans the same rank-one flat. The cycle has at most \(n\) columns. This also explains why a fixed set of occupied positions matters when one contracts a tight flat.
+\begin{samepage}
+\begin{theorem}[Sorted hub]\label{thm:sorted}
+Let \(b_0=\{0,\ldots,m-1\}\), \(H=\{m,\ldots,2m\}\), and \(0\le t<m\).
+Fix \(T\subset H\) of size \(m-t\); for \(s\in b_0\) take any
+\(U_s\subset b_0\setminus\{s\}\) of size \(t\).
+Set \(D_s=U_s\cup T\), \(E_s=[0,2m]\setminus(D_s\cup\{s\})\).
+Use axes \(E_s,b_0,D_s\) in positions \(s,m,m+1+s\), respectively
+(the middle position is shared). Choose a sorted \(m\)-set
+\(a=(a_0<\cdots<a_{m-1})\) of labels for the middle column, called
+the hub. In pair \(s\) split the other labels
+\([0,2m]\setminus\{a_s\}=Q_s\sqcup P_s\) into two \(m\)-sets, in
+that order, and put \(L_s=Q_s,\ L_{m+1+s}=P_s,\ L_m=a\).
+All parts are ordered increasingly. Write \(\operatorname{sgn}\) for the
+sign of sorting the concatenated lists and set
+\(\sigma=(-1)^{m^2+\binom m2+t}\prod_s\operatorname{sgn}(D_s,E_s,s)\).
+Then
+\[
+ \sum_a\operatorname{sgn}(a,\bar a)
+       \sum_{(Q_s,P_s)_s}\prod_s\operatorname{sgn}(Q_s,P_s)\,D_{A,L}
+ =\sigma(2t+1-m)D^m.
+\]
+For \(m>1\), all \(2m+1\) axis sets can be distinct for this fixed \(T\)
+exactly when \(1\le t\le m-2\).
+\end{theorem}
+\end{samepage}
+\begin{proof}
+Each pair uses every axis except \(s\) once and every label except
+\(a_s\) once; the hub restores all deficits.
+Expand the outer determinant on the missing coordinates. For fixed
+missing coordinates \(k,k'\) in a pair, summing the label shuffles is
+Laplace expansion on the row list
+\[
+ ((D_s\cup\{s\})\setminus\{k\})\circ
+ ((E_s\cup\{s\})\setminus\{k'\})
+\]
+of \(X_{*,\bar a_s}\), where \(\bar a_s\) omits only \(a_s\).
+An inadmissible insertion vanishes. Otherwise row \(s\) repeats unless
+\(k=s\) or \(k'=s\). The other missing coordinates \(q_s\), together
+with the hub coordinate \(r\), therefore permute \(H\). For \(q_s\in T\)
+the missing pair is \((q_s,s)\); otherwise it is \((s,q_s)\).
+
+Put \(\epsilon_s=\operatorname{sgn}(D_s,E_s,s)\) and let \(C\) be
+the cofactor matrix. In either valid branch the local factor equals
+\(\epsilon_s(-1)^{m+a_s} C_{q_s,a_s}\).
+Here is a sign check independent of the entries of \(X\). Denote the
+two sorted residual row sets in the displayed list by \(V,W\).
+Expanding the coordinate columns first gives sign
+\(\operatorname{sgn}(E_s,V,k)\operatorname{sgn}(D_s,W,k')\).
+The minor with row list \(V,W\) supplies \(\operatorname{sgn}(V,W)\).
+To evaluate this product one may order \(V,W\) arbitrarily since each
+internal sign occurs twice. In the first branch write \(D_s=(D',q_s)\)
+and use \(V=(D',s), W=E_s\); in the second write \(E_s=(E',q_s)\) and
+use \(V=D_s,W=(E',s)\). Moving \(q_s\) to the end of the concatenated
+residual rows costs \((-1)^{2m-q_s}\) when extending its sorting sign
+to a permutation of all coordinates. In the first branch the second bracket sign is \(\epsilon_s\) and the
+first is \((-1)^m\operatorname{sgn}(V,W,q_s)\). In the second branch
+the first bracket sign is \((-1)^m\epsilon_s\) and the second equals
+\(\operatorname{sgn}(V,W,q_s)\).
+Thus the unsigned minor has coefficient \(\epsilon_s(-1)^{m+q_s}\);
+conversion to \(C_{q_s,a_s}\) gives the asserted sign.
+
+For fixed \(r\), put \(R=H\setminus\{r\}\). The reference order
+\((q_0,\ldots,q_{m-1},r,0,\ldots,m-1)\) has sign
+\((-1)^r\) times the sign of the ordering of \(R\). The hub bracket
+has sign \((-1)^r\) times \(\det X_{R,a}\).
+There are \(|R\setminus T|\) swaps from the reference order.
+The outer shuffle is \((-1)^{\sum a_s-\binom m2}\).
+Summing the orderings of \(R\) gives the cofactor minor, and
+Cauchy--Binet evaluates the remaining sum in one step:
+\[
+ \sum_a\det X_{R,a}\det C_{R,a}
+ =\det((XC^{\mathsf T})_{R,R})=D^m .
+\]
+This holds over the integer polynomial ring, including at singular
+specializations. Finally the sum of \((-1)^{|R\setminus T|}\) over
+\(r\in H\) is \((-1)^t((t+1)-(m-t))\), giving the stated sign.
+
+The traces of \(D_s,E_s,b_0\) on \(H\) are \(T,H\setminus T,\varnothing\).
+Within each family use the cyclic intervals
+\(U_s=\{s+1,\ldots,s+t\}\pmod m\). Both \(U_s\) and \(U_s\cup\{s\}\)
+distinguish their translates when \(1\le t\le m-2\).
+At \(t=0\) all \(D_s\) coincide and at \(t=m-1\) all \(E_s\) coincide.
+\end{proof}
+
+Each of the \(m!\) orders of the hub labels gives the same contribution
+after summing the private branches: permuting the cofactor columns
+and the hub columns contributes the same sign twice, and the branch
+count depends only on \(r\). With the corresponding alternating-group
+signs (moving \(a_s\) to the end contributes \((-1)^{a_s}\)), the ordered sum
+thus has the extra factor \(m!\). Sorting removes this factor over
+\(\mathbb Z\). The divisibility by \(2^{\lceil m/2\rceil}\) for complete
+alternating groups in Proposition~\ref{prop:even} concerns the ordered
+operation. At even \(m\ge2\) take \(t=m/2\) for a unit coefficient,
+and at odd \(m\ge3\) take \(t=(m-3)/2\) for a coefficient of absolute
+value two. In rank seven the only interior choice has coefficient zero.
+For even \(m\) the exponent \(m\) is least possible since all nonzero
+generators have degree \(mn\).
+
+\section{A binary identity in every odd rank at least five}\label{sec:specht}
+The sorted sum can still have an even coefficient. To recover the
+missing information in characteristic two we temporarily allow columns
+of unequal lengths. This makes it possible to prescribe the image of
+a few labels under a permutation. Moving entries back to equal-length
+columns will realize these restrictions by legal placements.
+
+\begin{theorem}\label{thm:ambient}
+For \(n=2m+1\ge5\), \(D^m\) is a constant-coefficient linear
+combination of legal \(D_{A,L}\) over \(\mathbb F_2\).
+Over every field \(A^mB^m\) admits an ambient universal singleton
+prefix. Integrally \(D^{2m}\in I_n\), with \(D^m\in I_n\) for even \(m\).
+\end{theorem}
+\begin{proof}
+Put \(k=m+1\). In the commutative square-zero algebra on \(y_{ij}\)
+over \(\mathbb F_2\), let \(\rho(X)y_{ij}=\sum_h X_{hi}y_{hj}\).
+A word of sets \(L\) represents \(y_L=\prod_j\prod_{i\in L_j}y_{ij}\).
+Write \([S]\) for its coefficient functional and \(\Omega=\det(y_{ij})\).
+Then \(\rho(X)\Omega=D\Omega\). For \(|S_j|=k,\ |L_j|=m\),
+\begin{equation}\label{eq:raw}
+ [S]\Omega\rho(X)y_L
+ =\sum_{\pi:\,\pi(j)\in S_j}\prod_j\det X_{S_j\setminus\{\pi(j)\},L_j}
+ = D_{S^c,L}.
+\end{equation}
+Here \(\pi\) ranges over permutations, the complements are taken
+positionwise, and the characteristic removes the exterior signs.
+
+Choose a partition \(s=(s_0,\ldots,s_{k-1})\) of \(n\) of length \(k\).
+Its tabloids are ordered partitions \(P=(P_j)\) of the labels with these
+part sizes. Choose disjoint sets \(F_j\) of sizes \(s_j-1\).
+Make \(m\) donor positions each containing all but one label,
+one donor for each omitted \(h\in\bigcup F_j\), followed by the \(k\)
+positions \(F_j\); call this word \(u_F\). Every label occurs \(m\) times.
+Multiplication by \(\Omega\) fills each donor with its unique hole
+and puts the other labels in the remaining positions in all bijections.
+Suppressing the full donors gives the tabloid vector
+\(b_F=\sum_{P:\,F_j\subseteq P_j}[P]\).
+In \(\rho(X)\Omega u_F\) extract the full donors and tabloid \(P\).
+The donors contribute \(D^m\). Each remaining input and output label
+is used once, so the extracted coefficient is
+\[
+ D^m\sum_{\pi\in S_n}h_{P,F}(\pi)\prod_i X_{\pi(i),i},\qquad
+ h_{P,F}(\pi)=\one_{\{\pi F_j\subseteq P_j\ \forall j\}} .
+\]
+
+We now recover this single coefficient after balancing all the
+positions. Enlarge \(P_0\) to a set \(C\) of size \(k\) with one
+representative from each of \(k-s_0\) distinct leaves \(P_j\), \(j>0\).
+Here \(s_0\le k\) since the other \(k-1\) parts are positive.
+At leaf \(j\) let \(x_j\) be its representative if selected, and any
+element of \(P_0\) otherwise. Set \(R_j=C^c\cup\{x_j\}\), which contains
+\(P_j\). Partition \(C\setminus P_0\) into sets \(H_j\) of sizes
+\(s_j-1\) for \(j>0\). Then \(H_j\cap(R_j\setminus P_j)=\varnothing\):
+the only possible common element is \(x_j\), which is either in \(P_j\)
+or in \(P_0\).
+
+Index donors by the leaves. In donor \(j\), substitute
+\(y_{i,d_j}\mapsto y_{i,d_j}+a_jy_{i,0}+b_jy_{i,j}\), where \(0,j\)
+denote receiving positions. Take the coefficient of
+\(\prod_{j>0}a_j^{s_j-1}b_j^{k-s_j}\) and call this operator \(T_s\).
+This column shear fixes \(\Omega\) and commutes with row substitution;
+it respects squares zero in characteristic two. Read the word \(S(P)\)
+with centre \(C\), leaves \(R_j\), and donor sets
+\([n]\setminus(H_j\cup(R_j\setminus P_j))\).
+On the full donors and \(P\) these are precisely the moves of \(H_j\)
+to the centre and \(R_j\setminus P_j\) to the leaf. Conversely the
+donor output records every moved label. Only \(x_j\) could go to either
+receiver, and the prescribed numbers of moves determine its destination.
+Undoing the moves recovers \(P\) uniquely. This argument also excludes
+unwanted terms with repeated labels across different tabloid parts:
+the total row weight is preserved and the donors were full.
+
+Every output position has size \(k\) and each label occurs \(k\) times.
+In \(T_su_F\) each donor loses \(k-1\) entries from \(n-1\), each leaf
+ends with \(s_j-1+k-s_j=m\), and the centre with \(s_0-1+k-s_0=m\).
+Every surviving input therefore is legal. Commuting the operators,
+using \(\rho(X)\Omega=D\Omega\) and cancelling \(D\) in the polynomial
+ring gives
+\begin{equation}\label{eq:masked}
+ [S(P)]\Omega\rho(X)T_su_F
+ = D^{m-1}\sum_{\pi} h_{P,F}(\pi)\prod_i X_{\pi(i),i}.
+\end{equation}
+The left side is a sum of~\eqref{eq:raw}. It remains to obtain the
+constant function one from the \(h_{P,F}\).
+
+The span of the \(b_F\) in the binary tabloid permutation module contains
+the Specht module \(S^s\). Indeed, remove the first Young column of a
+tableau; summing its permutations gives \(b_F\), and alternating the
+other Young columns gives the polytabloid. We recall the characteristic-two
+dimension argument (Fong's lemma). Work over \(K=\overline{\mathbb F}_2\).
+Every permutation is conjugate to its inverse, so each simple \(V\)
+and its dual have identical traces on permutations, hence the same trace
+functional on \(K[S_n]\). Traces of inequivalent simples are linearly
+independent: in the split semisimple quotient \(K[S_n]/J\) evaluate
+on a diagonal matrix unit of one Wedderburn factor, zero in the others.
+Thus \(V\simeq V^*\). Schur's lemma and transposition show that an invariant
+nondegenerate bilinear form is symmetric: the transposition scalar has
+square one in \(K\). Every one-dimensional module is trivial, since
+\([S_n,S_n]=A_n\) and \(C_2=S_n/A_n\) has no nontrivial homomorphism to
+\(K^\times\). On a nontrivial simple the invariant linear functional
+\(v\mapsto\sqrt{\langle v,v\rangle}\) vanishes. The form is therefore
+alternating and the dimension even.
+
+An odd-dimensional \(S^s\) consequently has a trivial composition factor
+\(U/U'\). Lift its unit to \(v\in U\) and extend the quotient coordinate
+to a linear functional \(\ell\) on the tabloid module. Then
+\(\ell(\pi v)=1\) for every permutation. Expanding \(v\) in the \(b_F\)
+and \(\ell\) in coordinate readouts shows that one lies in the span of
+the \(h_{P,F}\). Row reduction of the binary linear system descends this
+conclusion from \(K\) to \(\mathbb F_2\). Equation~\eqref{eq:masked}
+now gives \(D^m\).
+
+For completeness we construct a shape of the required parity. Let \(B\)
+be the largest power of two at most \(n\), \(d=n-B\); then \(k\le B\)
+and \(1\le d<k\). Take \(\mu=(1^d)\) if \(B>k\), and \(\mu=(d)\) if
+\(B=k\). Its \(k\) beta numbers \(b_i=\mu_i+k-i\) (zero-padded, here
+\(1\le i\le k\)) contain zero and omit \(B\). In the first case their
+maximum is \(k<B\); in the second they are \(0,\ldots,k-2,2k-2\),
+with \(k\ge3\). Replace zero by \(B\) and sort in decreasing order.
+Subtracting the staircase gives a partition \(s\) of \(n\) with \(k\)
+positive parts. The standard polytabloid basis and the hook formula
+in beta numbers \cite{james} give
+\[
+ \frac{\dim S^s}{\dim S^\mu}
+   =\binom nB\prod_{b_i>0}\frac{|B-b_i|}{b_i}.
+\]
+The binomial coefficient is odd by \((1+x)^n=(1+x^B)(1+x)^d\)
+modulo two. For \(0<b_i<2B,\ b_i\ne B\), the valuations of \(B-b_i\)
+and \(b_i\) at two agree. Since \(\dim S^\mu=1\), \(\dim S^s\) is odd.
+
+Finally Theorem~\ref{thm:sorted} gives a nonzero scalar in characteristic zero and every odd prime characteristic. For odd \(m\ge3\) lift the binary identity to
+\(f=D^m+2g\in I_n\). Since \(2D^m\in I_n\),
+\(D^{2m}=D^mf-(2D^m)g\in I_n\). For even \(m\) the sorted identity
+already gives \(D^m\) integrally.
+\end{proof}
+
+In ranks five and seven the shapes \((2,2,1)\) and \((3,2,1,1)\) give
+dimensions 5 and 35. In rank eleven the shape \((3,2,2,2,1,1)\)
+has dimension 693.
+For rank eleven an explicit pair \(v,\ell\) in the archive has 336
+standard polytabloids and 141 tabloid readouts. Enumerate standard
+tableaux by inserting labels in order, trying rows from top to bottom.
+The ten adjacent-transposition matrices close the vectors
+\((i,i+1)v-v\) to an invariant subspace of dimension 528.
+The stored functional vanishes there and takes value one at \(v\).
+This certifies all \(11!\) coefficients. Expanding \(v\) leaves 5,532
+seeds. For each readout the residual permutation sum in~\eqref{eq:masked}
+is one determinant, with entries zeroed wherever a specified input
+would land outside its part. This gives a second evaluation on dense
+matrices, including singular inputs.
+
+At \(m=1\) take \(X_{ij}=\omega^{ij}\) for \(0\le i,j<3\), with
+\(\omega\) a primitive cube root in \(\mathbb F_4\).
+Its Vandermonde determinant is nonzero. Normalize the axes to \(0,1,2\);
+the label word is a permutation \(l_0,l_1,l_2\). The two derangements
+in the normal determinant give exponents \(\sum_i(i+1)l_i\) and
+\(\sum_i(i-1)l_i\) modulo three. They agree since \(\sum_i l_i=3\).
+The two terms cancel, for all six words. In contrast the ordinary
+rank-three conclusion holds in every matroid \cite{chan}.
+
+\section{Several independently supplied bases}\label{sec:distinct}
+If \(c\) last rows may be different bases, a partition of \(c\) copies
+of one set no longer suffices. Instead we make groups of \(c\) identical
+partial columns. Their common annihilator has dimension \(c\). If these
+annihilators span the dual directly, each incoming frame can be split
+independently among the groups.
+
+\begin{theorem}\label{thm:distinct}
+Let \(r\ge2,\ c\ge1,\ m=rc,\ n=(2r+1)c\). A signed sum of grouped
+prefix brackets over \(\mathbb Z[X]\) is
+\(\eta\binom{2c}{c}^{r}(\det X)^r\), \(\eta\in\{1,-1\}\).
+Where the scalar survives, \(A^mB^m\) admits a prefix accepting
+\(c\) independent choices of last basis, provided the ordinary rank-\(c\)
+rainbow theorem holds for the resulting quotients. This applies for
+\(c=2\) outside characteristics \(2,3\), and for \(c=3\) outside
+\(2,5\). For \(c=2\) it applies also at \(r=1\), with scalar \(-6\).
+\end{theorem}
+\begin{proof}
+Partition coordinates into \(c\)-sets \(K_s,E_s\), \(0\le s<r\), and
+\(Z\). Write \(F_s=K_{s+1}\cup E_s\) cyclically. For each \(s\) use
+two groups with axis sets \(U_s,V_s\) having common part \(K_s\) and
+common omitted set \(F_s\). Split the other \(2m-2c\) coordinates into
+equal halves. The last group uses \(\bigcup E_s\). Each axis occurs
+in \(r\) groups and hence in \(m\) columns. Write
+\(\omega_U^Q(z_1,\ldots,z_c)=[e_U,X_Q,z_1,\ldots,z_c]\).
+In pair \(s\) sum over sorted lists \(Q_s,P_s,\alpha_s\) partitioning
+the labels with lengths \(m,m,c\), using sign
+\(\operatorname{sgn}(Q_s,P_s,\alpha_s)\).
+Take the top exterior product of \(\omega_{U_s}^{Q_s},\omega_{V_s}^{P_s}\)
+in consecutive pair order followed by the last form with labels
+\(\alpha_0\circ\cdots\circ\alpha_{r-1}\).
+Evaluate on the ordered coordinate basis. Repetitions in the last list
+give zero. Every surviving label occurs in \(r\) groups.
+
+First use a separate input matrix \(X_s\) for the \(s\)-th partition,
+including its \(\alpha_s\) in the last bracket. The shuffle alternates
+all \(n\) slots of that frame. Indeed full antisymmetrization is
+\((m!)^2c!\) times the sorted shuffle for that frame since the forms are
+alternating internally. Cancelling this integer in the polynomial ring
+proves the sorted shuffle itself is alternating multilinear. The answer
+is therefore its value at identities times \(\prod_s\det X_s\).
+At the identity a nonzero private pair must have disjoint missing
+\(c\)-sets. Every member of \(F_s\) must occur in one of them,
+otherwise both private label lists would require it. Thus the missing
+sets partition \(F_s\) and \(\alpha_s=K_s\). The hub misses \(Z\).
+Conversely each split of each \(F_s\) works. All terms have equal
+sign: exchange one member of each missing set while transporting list
+orders. This transposition reverses both the input shuffle and the
+outer missing-coordinate shuffle. Each of the two private coordinate
+brackets also reverses, since both exchanged labels occur there.
+Sorting any affected lists changes signs in pairs. The exchanges connect
+all splits. This proves the identity, with \(\eta\) the sign of any
+one surviving term, on setting all \(X_s=X\).
+
+For the rank-six endpoint use the ordered axis pairs \(01,23,45\),
+three groups of two columns. Alternate one frame over the three
+two-element lists, each internally sorted. The resulting top exterior
+product is again a scalar times \(\det X\). At the identity, labels of
+each axis pair can go only to the other two groups. The number sent
+clockwise is the same \(k\) for each axis pair, since each group takes
+two. For \(k=0,2\) the label and missing lists consist of whole pairs
+and all signs are positive. For \(k=1\) one representative has label
+lists \(24,05,13\) and missing lists \(35,14,02\). Their shuffle signs and the three bracket
+signs have product \(-1\). Interchanging the two elements of an axis
+pair preserves this product: it acts on the three coordinate brackets
+and the two shuffles, with one further reversal restoring the order of
+the axis pair. All eight choices therefore have negative sign, and
+the scalar is \(2-8=-6\).
+
+For invertible \(X\) in the asserted characteristics there is a nonzero
+summand. A nonzero decomposable \(c\)-form spans the top exterior
+power of the annihilator of its partial column. Nonvanishing of the
+top product gives a basis of the dual by stacking bases of these
+annihilators. Evaluating this stack on each incoming frame gives a
+nonsingular matrix. Laplace expansion by row groups partitions its
+columns into bases of the respective \(c\)-dimensional quotients.
+Do this independently for every incoming frame. A local rainbow
+decomposition now completes each group; the regular incidence graphs
+supply the known rows in advance. Rank two follows from basis exchange
+and rank three from Chan \cite{chan}. For copies of the same last
+basis one can choose the same split and use cyclic shifts locally.
+\end{proof}
+
+For comparison, with one common list \(H\) of \(c\) final vectors, the
+two-bracket shuffle in rank \(2m+c\) satisfies
+\[
+ \sum_{Q\sqcup P=[2m]}\operatorname{sgn}(Q,P)
+       [U,X_Q,H]\,[V,X_P,H]=[U,V,H]\,[X,H],
+ \qquad |P|=|Q|=m .
+\]
+It is alternating multilinear in the \(2m\) entries of \(X\) modulo
+\(H\); evaluation at \(X=(U,V)\) fixes the scalar, since the two
+block-interchange signs cancel. This calculation for generic independent
+lists gives the polynomial equality everywhere. Different last lists
+need not factor: in rank four take \(U=e_0,V=e_1,X=(e_2,e_3)\) and
+last lists \((e_1,e_2),(e_0,e_3)\). The shuffle is \(-1\) although
+\([U,V,e_1,e_2]=0\).
+
+The integral identities do not require a unimodular rainbow
+decomposition for integral inputs. In rank six take \(A=C=I\) and
+\(B=(PP^{\mathsf T})^2\), \(P_{ij}=\binom ij\), \(0\le i,j<6\).
+This is unimodular. The least of its 225 two-row, two-column minors
+in increasing order is 105, by direct integer evaluation. A nonzero
+column determinant of type \((2,2,2)\) is a signed two-minor of \(B\).
+
+\paragraph{A limit of weighted rank tests.}
+Allowing the second colour different weights in different groups would
+replace ordinary matroid partition by a weighted assignment. In
+\(U_{2,4}\) take \(B=\{0,1\}\) and contract respectively \(\varnothing\)
+and \(\{2\}\). With weights \(1,2\) and demand two per label, every
+subset \(W\subseteq B\) satisfies \(r_1(W)+2r_2(W)\ge2|W|\), with
+equality on \(B\). The first bin must take both labels; the other has
+room for just one, to which it contributes two. A half mixture of its
+two choices has the required fractional margins. Two more exact examples
+use the same weights. In the binary Fano plane labelled by nonzero binary
+three-vectors take \(B=\{1,2,4\}\) and contract \(\{7\}\) in both bins.
+In the V\'amos matroid on \(0,\ldots,7\) with circuit-hyperplanes
+\(0123,0145,0167,2345,2367\), take \(B=\{0,2,4,6\}\) and contract
+\(\varnothing,\{1,3\}\). Evaluating ranks on all subsets gives the same
+inequalities and equality on \(B\); in each example a nonempty first
+bin has weight one, incompatible with even demands and even second-bin
+weights.
+
+\section{Small minima and equal pairs}\label{sec:census}
+For ordinary decomposition all three bases can enter a coefficient
+identity. We use the mixed coefficient of Lemma~\ref{lem:mixed}, in
+which complementary minors of two auxiliary matrices record how many
+entries of the two minority colours land in each column. Different
+integer evaluations of the same type can cover different characteristics.
+
+\begin{theorem}\label{thm:six}
+Over every field three multiplicities admit a rainbow decomposition if
+two of them are at most six. Among triples with minimum at most six,
+the tests here cover every triple over every field except \((5,9,9)\),
+where they cover characteristic zero and primes other than \(2,3,7\).
+\end{theorem}
+\begin{proof}
+Sort \(x\le y\le z\). Theorem~\ref{thm:four} covers \(y\le4\), and
+Corollary~\ref{cor:allheavy} covers dominance. For \(y=5,6\) there
+are \(\sum_{y\in\{5,6\}}\sum_{x=1}^y x=36\) strict triangles. Remove even
+ranks, singleton triples, the equal-width and three-group cases in
+Section~\ref{sec:groups}, and the mixed entries of Section~\ref{sec:mixed}.
+The seven triples left are the first seven rows below. On each row the
+displayed integers have gcd one. Given the characteristic, choose a
+surviving evaluation and apply Lemma~\ref{lem:mixed}. For the final assertion, apply the linear bound outside its finite
+remainder and the independently checked field column of
+Table~\ref{tab:minima} inside it. That column uses only the first
+assertion of this theorem.
+\end{proof}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Sorted triple & Gcd & Signed coefficient evaluations\\ \midrule
+\((5,5,7)\)&1&\(676,\ 12331\)\\
+\((5,5,9)\)&1&\(-11200,\ 882387\)\\
+\((4,6,7)\)&1&\(-21305,\ 40369\)\\
+\((5,6,6)\)&1&\(-885500,\ -1432660437441\)\\
+\((5,6,8)\)&1&\(450279777110,\ -980884962411\)\\
+\((6,6,7)\)&1&\(78135080400,\ 4300484728121344,\ 4799136716253425\)\\
+\((6,6,11)\)&1&\(3250,\ 35637216,\ 2386163115\)\\ \midrule
+\((5,5,5)\)&1&\(9,\ -18200\)\\
+\((5,7,9)\)&1&\(-550800,\ -1400,\ 6795,\ 2128\)\\
+\((7,7,7)\)&1&\(345,\ 614656\)\\
+\((5,10,10)\)&1&\(1\)\\
+\((11,11,11)\)&12&\(225600,\ 4500,\ 1988712\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For \((5,9,9)\) the additional value \(-4728881083439116800\) reduces
+the gcd \(1185408\) of four other evaluations to
+\(169344=2^7 3^3 7^2\). For \((11,11,11)\) characteristics two and
+three remain. The mixed coefficients also admit the Frobenius dilation
+of Proposition~\ref{prop:dilate}: in characteristic \(p\), replace all
+multiplicities by their \(k=p^e\) multiples wherever an evaluation
+survives. For instance the unit and coprime evaluations above, followed
+by two-type block assembly, give \(((5+20h)k,10k,10k)\) and
+\(((7+14h)k,7k,7k)\) for every \(h\ge0\).
+
+\paragraph{Finite census.}
+Table~\ref{tab:minima} gives the exact remainders for the following
+tests. Use even rank, the singleton, dominance and linear-bound results
+proved above, and Theorem~\ref{thm:flow} in all orientations. In the
+field column also allow the mixed coefficients and Theorem~\ref{thm:six}.
+In using the singleton result in arbitrary matroids, the balanced
+triples \((1,2,2)\) and \((1,3,3)\) are left to the group test.
+A listed triple is an exception to this collection of tests.
+
+For reproducibility, enumerate sorted widths in~\eqref{eq:width} summing
+to \(n\), all divisors \(\lambda\mid b\) in each orientation and
+\(1\le u\le a/\lambda\). For \(u=1\) every width must be \(n/r\).
+For two widths \(q<Q\), let \(H\) count the large groups. A row meeting
+\(e\) of these groups sends residual mass to them between
+\[
+ \max(0,t-(u-e)(q-\lambda))\quad\text{and}\quad \min(t,e(Q-\lambda)).
+\]
+The mean of \(e\) is \(H(n-vQ)/n\). Integer-linear interpolation of the
+lower convex and upper concave bounds gives necessary aggregate bounds
+at this mean. Each positive numerical case has explicit supports and
+integral flow. On every claimed exclusion the necessary tests already
+exhaust the possible widths; failure to find a support on a trial
+incidence matrix is never used as an exclusion.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Remainders for sorted triples \((b,y,z)\). Each entry lists
+\((y,z)\). An empty set means the whole infinite row is covered.}
+\label{tab:minima}
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{0.59\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}@{}}
+\toprule
+\(b\)&Arbitrary finite matroids&All fields\\ \midrule
+1&\((2,2),(3,3)\)&\(\varnothing\)\\
+2&\((2,3),(2,7)\)&\(\varnothing\)\\
+3&\((3,3),(4,4),(3,5),(5,5),(3,7)\)&\(\varnothing\)\\
+4&\((4,5)\)&\(\varnothing\)\\
+5&\((5,5),(6,6),(5,7),(7,7),(6,8),(5,9),\) \((7,9),(9,9)\)&\((9,9)\)\\
+6&\((6,7)\)&\(\varnothing\)\\
+7&\((7,7),(8,8),(7,9),(8,10),(7,11),(9,11),\) \((11,11),(10,12),(12,12),(7,13),(11,13),(13,13)\)&Same except \((7,7)\)\\
+8&\(\varnothing\)&\(\varnothing\)\\
+9&\((10,10),(11,11)\)&Same\\
+10&\((10,11)\)&Same\\
+11&21 pairs, specified below&Same\\
+12&\(\varnothing\)&\(\varnothing\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+For \(b=11\) the list grouped by \(z\) is
+\[
+\begin{array}{c|l@{\qquad}c|l}
+z&y&z&y\\ \hline
+11&11&17&11,13,15,17\\
+13&11,13&18&18\\
+15&11,15&19&11,13,17,19\\
+16&14,16&21&11,13,17,19,21
+\end{array}
+\]
+The same finite tests cover all minima \(14,15,16,18,20,24,26,28,30\).
+At minimum 22 only \((22,22,23)\) remains. For comparison, the nearby
+\((14,14,15)\) and \((26,26,27)\) admit orientations with constant-weight
+colour of multiplicity 15 and 27, weights 5 and 9 and widths
+\((8,8,9,9,9)\) and \((15,16,16,16,16)\), respectively.
+Of the 406 positive sorted odd strict triangles of rank at most 45,
+341 admit consecutive-run supports in some orientation, 352 admit
+arbitrary supports, 353 pass the combined matroid tests, and 370 pass
+the combined all-field tests. For each of the 54 group-test exclusions
+the enumeration allows arbitrary widths.
+
+\begin{corollary}\label{cor:conduct}
+For equal minorities \((t,s,s)\) the first positive \(t\) from which
+all larger \(t\) are certified over every field and the corresponding
+rank conductors are as follows.
+\[
+\begin{array}{c|rrrrrrr}
+s&1\text{--}6&7&8&9&10&11&12\\ \hline
+t\text{ from}&1&14&8&6&12&22&8\\
+\text{rank conductor}&2s&28&24&24&32&44&32
+\end{array}
+\]
+Every \(t\ge1\) works even in arbitrary matroids for
+\(s=20,24,25,28,30,32,35,36,40\) and whenever
+\(s=v\lambda,\ v\ge4,\lambda\ge2000\).
+\end{corollary}
+\begin{proof}
+For \(s=1,\ldots,6\) there are no gaps. For \(s=7,\ldots,12\) the
+remaining positive \(t<2s\), respectively, are
+\(\{9,11,13\},\{7\},\{5\},\{9,11\},\{7,9,11,13,15,17,19,21\},\{7\}\).
+These lists follow by the preceding tests. The rank \(2s\) with \(t=0\)
+is a two-type block. Below \(4s\) two blocks of size at least \(2s\)
+cannot fit, so the conductors are exact for the semigroups of certified
+blocks. For each of the nine larger listed \(s\), test \(1\le t<2s\)
+by the matroid criteria and apply dominance thereafter.
+
+In the infinite family, \(t\le s/2\) follows from Theorem~\ref{thm:linear}
+and \(t\ge2s\) from dominance. In between choose both known counts
+equal to \(s\) and \(u=\lceil3v/4\rceil\). The lower margin is at least
+\(\lambda/6\). The upper margin before rounding satisfies
+\[
+ \frac n{u+v}-\frac su
+ =\frac{u(s+t)-vs}{u(u+v)}
+ \ge\frac{(3u/2-v)s}{u(u+v)}\ge\lambda/16 .
+\]
+Thus both rounded margins exceed 112. Here \(s\le n/2\),
+\(n\ge5s/2\ge224\) and \(|s_i-nu/(u+v)|<v\) again gives the group
+degree interval in Lemma~\ref{lem:overlap}.
+\end{proof}
 
 \section{Block contraction for repeated bases}\label{sec:blocks}
 Schubr \cite{schubr} proved a reduction for a repeated basis and a fixed number of exceptional rows by assigning whole blocks of columns to contractions. We use this reduction with unequal multiplicities and track which rows can be placed before one basis is revealed. It is helpful to retain the order of the quantifiers. Say that the last type can be \emph{specified last} if every known row can be placed before that basis is given, and every choice of the last basis then has a completion on its remaining rows.
@@ -307,7 +1140,7 @@ For gcd two the terminal triple \((1,1,1)\) has a decomposition by Chan's rank-t
 \end{proof}
 Schubr's Theorem~3 \cite{schubr} gives an exact decomposition of \((n-2,1,1)\) for every \(n\ge2\). Partition \(n\) into twos and threes, apply Lemma~\ref{lem:block} with \(t=2\), and use rank-two and rank-three existence in the blocks. For three exceptional rows Schubr's Theorem~4 gives every rank \(n\ge3\) except five in arbitrary matroids, and every rank \(n\ge3\) for matroids representable over \(\mathbb F_2\). Blocks of sizes three and four give the general-matroid assertion. For rank four one may use the certified SAT proof \cite{sat}.
 
-\section{Prefixes accepting an arbitrary final basis}\label{sec:prefixes}
+\section{Concrete singleton prefixes and integral representations}\label{sec:prefixes}
 In rank \(n=2m+1\), fix \(m\) copies of each of two bases \(A,B\). A \emph{universal prefix} is a placement of these \(2m\) rows that can be completed by any last basis of the given matroid. For vector configurations we will often permit the last basis to come from the entire ambient space. This stronger quantifier has a convenient linear test.
 
 \begin{lemma}\label{lem:hall}
@@ -515,13 +1348,43 @@ Both sides have polynomial entries, so the equality holds in \(\mathbb F_2[X_{ij
 
 Write \(T=(\det X)^3\) in \(\mathbb Z[X_{ij}]/I_7\). Equation~\eqref{eq:fourideal} gives \(4T=0\), and lifting the binary identity coefficient by coefficient gives \(T=2R\) for some \(R\). Hence \(T^3=4R^2T=0\).
 
-Every nonzero generator has degree \(21\), so the least exponent lies between three and nine.
+These relations alone give exponent nine. Proposition~\ref{prop:lift} below uses the stronger sorted relation.
 
 \begin{samepage}
 In \(S=(\mathbb Z/8)[z]/(z^3-2)\), \(T=z^3=2\) satisfies \(4T=0\) and \(T=2\cdot1\). Since \(1,z,z^2\) form a free basis, \(z^8=4z^2\ne0\). Thus the two relations alone cannot give exponent eight.\par
 \end{samepage}
 In general the same lifting argument and Theorem~\ref{thm:polar} give \((\det X)^{m(m+1)}\) in the placement ideal in dimension \(2m+1\), \(m\ge2\), whenever the placement span contains \((\det X)^m\) modulo two.
 
+\end{proof}
+
+The sorted relation and the marked identity give a more precise
+integral comparison. Take \(f_+\) to be the sum with coefficient
+\(+1\) of the raw determinants just described, with the \(12{,}096\)
+source words, the \(6!\) orders on the first six target axes, and the
+first target \((7,11,13,50,84,104,112)\) of Table~\ref{tab:marked}.
+All individual triples are internally sorted. Put \(D=\det X\).
+\begin{proposition}\label{prop:lift}
+In the two-generator ideal \((2D^3,f_+)\subseteq\mathbb Z[X]\) the least
+exponent of \(D\) is six. For the full placement ideal \(I_7\) the
+least exponent is between three and six.
+\end{proposition}
+\begin{proof}
+Write \(f_+=D^3+2g\) by the binary marked identity.
+Replace the principal block on zero-based indices \(0,4\) in the seven-by-seven identity matrix by an all-ones two-by-two block, obtaining
+\(X_0\). Then \(D(X_0)=0,\ f_+(X_0)=-6\). For an explicit way to
+reproduce the integer evaluation, compute the seven coordinate normals
+for each sorted label triple and target axis triple at \(X_0\).
+For each source word enumerate pairs of permutations assigning distinct
+axis triples and distinct final coordinates, fixing the seventh axis
+triple. Multiply the seven normal entries by the sign of the coordinate
+permutation, skipping zeros. Sum over sources and axis orders. At the
+identity this same sum is one. Both evaluations are replayed in the
+archive. Thus \(\bar g(X_0)=1\) modulo two and \(\bar D\nmid\bar g\).
+If \(D^{3+s}=2aD^3+c f_+\) with \(0\le s<3\), reduction modulo two
+gives \(c=D^s+2b\). Subtract \(D^{3+s}\), divide by two and reduce
+again: \(\bar D^3\mid\bar g\,\bar D^s\), a contradiction by cancellation.
+Smaller exponents are excluded by degree.
+Finally \(D^6=D^3f_+-(2D^3)g\). The full ideal contains both generators.
 \end{proof}
 
 \subsection{Contraction at a common point}
@@ -934,6 +1797,205 @@ For \(A=I,\ B=I+\one\one^\top\) over \(\mathbb Q\), every such split has a depen
 Identify \(P,Q\) with their index sets. Since \(Q\cup R\) is a basis, the \(m\)-square matrix \(B[P,Q]\) is invertible. Its rank is at most \(|P\cap Q|+1\). Thus \(|P\setminus Q|\le1\), and the restriction of the identity matrix to \(P,T\) has rank at most one. Adding the rank-one matrix gives \(\rk B[P,T]\le2\). Contract \(R\setminus\{a\}\) in the last column. The \(m\) remaining \(B\) elements are seen on \(P\cup\{a\}\), where their rank is at most three. This gives dependence for \(m\ge4\). The cyclic assertion uses \(t_j=1\) in the ordered-field example above.
 \end{proof}
 
+\section{A path from a prescribed starting array}\label{sec:path}
+Let \(M\) be a finite matroid of rank \(n\) and \(R_1,\ldots,R_n\) bases of \(M\).
+An array \(A\) orders the elements of \(R_i\) in row \(i\). Write \(C_j\) for its \(j\)-th column and put
+\[
+                    D(A)=\sum_{j=1}^n (n-\rk_M C_j).
+\]
+Occurrences in different rows have distinct labels. Rank forgets the labels, or equivalently is computed in a parallel extension. A row can contain at most one member of a parallel class. A zero of \(D\) is a decomposition into disjoint rainbow bases of the labelled input. A \emph{repair} of a defect-one array is a sequence of transpositions, each interchanging two entries in one row, that reaches a zero and stays in \(D\leq1\). We say that an input has property \(\mathrm{L1}\) if all of its defect-one arrays admit a repair. Different zeros can be isolated even for a free matroid with identical input bases.
+
+Rota's question asks whether every input has a zero \cite{hr,wild}. Exact existence is known for strongly base-orderable matroids \cite{wild} and for disjoint bases in paving matroids \cite{gh}. For general matroids Pokrovskiy \cite{pok}, in a preprint of August 2020 published in 2025, found \(n-o(n)\) disjoint rainbow independent sets, each of size \(n-o(n)\). Montgomery and Sauermann \cite{ms} proved in August 2025 that \((1-o(1))n\) disjoint full transversal bases can be packed and that \((1+o(1))n\) full transversal bases suffice for a cover. Earlier packing and covering bounds appear in \cite{ab,gw,bkps}. Single-defect repair for all inputs of a fixed matroid would imply exact existence for that matroid.
+
+\begin{proposition}\label{prop:deform}
+If all ordered \(n\)-tuples of bases of \(M\) have \(\mathrm{L1}\), then each such tuple has a rainbow basis decomposition.
+\end{proposition}
+\begin{proof}
+Start with \(n\) copies of \(R_1\), arranged in cyclic shifts. To turn its \(i\)-th copy into \(R_i\), make successive basis exchanges that increase the size of its intersection with \(R_i\). Before each exchange take the current zero. Replacing the occurrence of \(x\) by the new element \(y\) changes only the column containing that occurrence. Its other \(n-1\) entries are independent. Apply \(\mathrm{L1}\) to the new input if this produces defect one. At most \(\sum_i |R_1\setminus R_i|\) input exchanges suffice.
+\end{proof}
+The quantifier covers intermediate tuples. For example, when two row types each occur at least twice and their basis-graph distance is at least two, the tuple is isolated in the input graph restricted to two types. Existence for every tuple on its own supplies no paths in a fixed array graph.
+
+The link between existence and repair is the freedom to change a single row basis between successive repairs. Within a fixed input even a known decomposition can be inaccessible if several rows must stay put. Standard flag colourings give independent transversals of all levels \cite{bs}. G.~B\'erczi's circuit-based search \cite{gb} also uses row exchanges and column rank defects, with additional operations on holes. Section~\ref{sec:flag} gives a path of actual transpositions when every row is tight on a common full flag. Its length is at most \(\lfloor n/2\rfloor W\), where \(W\le n-1\) is the width of the interval between the first and last thresholds of positive excess. A graphic family attains the bound at \(W=1\).
+
+With two minority rows and no common flag, the obstruction to freezing the other rows is already visible in a rank-two contraction. Let \(F\) be the graph on the majority basis \(Y\) in which \(hg\) is an edge if \(\cl(Y\setminus\{h,g\})\) contains a minority element. At a stall, replacing a majority element changes two omitted pairs. Section~\ref{sec:two} chooses this exchange so that fewer columns omit an edge of \(F\). The construction works when \(F\) has at most two edges or when \(n>3\Delta(F)\). Section~\ref{sec:obstructions} identifies the first binary and graphic examples in which strict decrease at a prescribed target is impossible.
+
+\section{Repair along a common full flag}\label{sec:flag}
+Let \(F_0=\cl(\varnothing)\subset F_1\subset\cdots\subset F_n=E(M)\) have \(\rk F_k=k\).
+It is \emph{tight on the rows} if \(|R_i\cap F_k|=k\) for all \(i,k\). Each row then has one element in every level \(F_k\setminus F_{k-1}\). One representative of each level gives a basis, by adding them in order of increasing level. For a column define
+\[
+ d_j(k)=|C_j\cap F_k|-k,\qquad d_j(0)=d_j(n)=0 .
+\]
+Suppose \(D=1\) with bad column \(\beta\). Every good column has \(d_j(k)\leq0\), and \(d_\beta(k)\leq1\), since the nullity of a subset of \(C_\beta\) is at most one. At each threshold \(\sum_jd_j(k)=0\). It follows that
+\[
+ d_\beta=\one_K,\qquad d_j=-\one_{K_j}\quad(j\ne\beta),\qquad
+ K=\bigsqcup_{j\ne\beta}K_j .
+\]
+Here \(K\ne\varnothing\), for otherwise every column has one entry at every level. For \(k\in K\), let \(o(k)\) be its unique deficient good column. Set \(s=\min K,\ b=\max K,\ t=b+1\), and put \(W=b-s+1\). At a zero put \(W=0\).
+
+\begin{lemma}\label{lem:extremes}
+Replacing either level-\(s\) entry of the bad column by any level-\(t\) element makes that column a basis.
+\end{lemma}
+\begin{proof}
+The multiplicity of level \(j\) is \(1+d_\beta(j)-d_\beta(j-1)\). The levels below \(s\) each occur once, and level \(s\) twice. Either of these two entries, with the lower ones, forms a basis of \(F_s\). The unique circuit of the whole column is therefore contained in these \(s+1\) entries and uses both level-\(s\) entries. Removing either one leaves an independent set. Of its entries, \(b\) lie in \(F_b\) and span it. Level \(t\) is absent and every higher level occurs once. Add the new entry, then the higher levels in order, to obtain rank \(n\).
+\end{proof}
+
+\begin{theorem}\label{thm:flag}
+Under a common full tight flag, every defect-one array has a repair of length at most \(\lfloor n/2\rfloor W\). In particular the length is at most \(\lfloor n/2\rfloor(n-1)\).
+\end{theorem}
+\begin{proof}
+Draw one directed arc for each row, from its level-\(s\) column to its level-\(t\) column. Since every profile vanishes at \(s-1,t\), the outdegree and indegree at \(j\) are \(1+d_j(s)\) and \(1-d_j(b)\), respectively. The source \(\beta\) has degrees \((2,0)\). Away from \(\beta,o(s),o(b)\) the degrees are \((1,1)\). Follow both source arcs up to the first vertex in \(\{o(s),o(b)\}\). Neither walk can return to the source, merge with the other walk beforehand, or enter a cycle, since each intermediate vertex has a unique incoming arc. The two walks end and share no arcs. The shorter has length at most \(\lfloor n/2\rfloor\), as there are \(n\) arcs.
+
+Execute this path from its source towards its terminal vertex. Its distinct arcs belong to distinct rows. Each transposition fixes its source by Lemma~\ref{lem:extremes}. Its previously untouched donor column loses at most one rank. With \(I=[s,b]\cap\mathbb Z\), the swap subtracts \(\one_I\) from the source profile and adds it to the donor profile. The donor's positive thresholds are exactly \(I\setminus K_j\), where \(K_j\subseteq I\) refers to the beginning of this path. At an internal vertex this set still contains \(s,b\), so the same lemma applies at the next transposition. At the terminal vertex it loses at least one endpoint. An empty positive set means that all the profiles vanish and all columns are bases. Otherwise \(W\) has strictly decreased. Iterate.
+\end{proof}
+
+The same choice gives a quantity decreasing at each step. At fixed \(W\), take as second coordinate the current minimum arc distance to \(\{o(s),o(b)\}\). After the first swap of a shortest path, either \(W\) decreases or the unused suffix still exists, with the same endpoint owners. A single traversal of a full flag can require a number of swaps proportional to \(n\).
+
+\begin{proposition}\label{prop:sharp}
+For every \(n\geq6\) there is a graphic array of width one whose shortest repair has length \(\lfloor n/2\rfloor\).
+\end{proposition}
+\begin{proof}
+Take the triangle with edges \(a=01,\ u=02,\ v=12\), and the bridges \(0j\), \(3\leq j\leq n\). Start the flag with \(a\), then the triangle, then the bridges one at a time. Number rows and columns modulo \(n\), and write \(m=\lfloor n/2\rfloor\). In row \(i\), place bridge \(0j\) in column \(i+j-1\). The remaining positions are \(i,i+1\). Put \(u_0=v\) and \(u_i=u\) otherwise. Fill these two positions by \((u_i,a)\) for \(0\le i<m\), and by \((a,u_i)\) elsewhere. Column \(m\) has two copies of \(a\). Column zero contains \(u,v\), and all other columns are bases. Here \(K=\{1\}\).
+
+Each bridge occurs once in every good column, hence also once in the remaining column by conservation. Its position cannot change across a legal swap. Encode the order \((u_i,a)\) by a one and the other order by a zero. If the resulting bits are \(e_i\), column \(j\) contains \(1+e_{j-1}-e_j\) copies of \(a\). At a zero, the \(n\) copies of \(a\) must occupy different columns, so all bits coincide. The word \(1^m0^{n-m}\) is at Hamming distance at least \(m\) from either constant word. Flipping bits \(m-1,m-2,\ldots,0\) in that order attains the bound. Until the final step column zero still uses \(u,v\) and only the column after the block of ones is bad.
+\end{proof}
+
+\section{Two row types and the effect of freezing rows}\label{sec:two}
+Write \(B^kY^l\) for \(k\) copies of \(B\) and \(l=n-k\) copies of \(Y\). Types may overlap. A useful distinction is whether the positions occupied by a row type are prescribed, or can move during a repair. First consider existence with one type prescribed.
+
+\begin{lemma}[Frozen completion]\label{lem:freeze}
+Suppose the \(Y\)-rows are already placed, with an independent \(l\)-set \(S_j\) in each column. They can be completed with \(k\) rows of type \(B\).
+\end{lemma}
+\begin{proof}
+Use \(N_j=(M/S_j)|B\), taking separate parallel labels for the \(B\) elements if necessary. For \(A\subseteq B\) choose a basis \(J\subseteq Y\) of \(M/A\). Every \(y\in Y\) occurs in exactly \(l\) of the \(S_j\). Hence
+\[
+ \sum_j\rk_{N_j}(A)
+ =n(|A|-l)+\sum_j\rk_{M/A}(S_j)
+ \ \ge\ n(|A|-l)+l(n-|A|)=k|A|.
+\]
+On the common ground set of \(k\) parallel copies of each \(B\) element, any subset projecting to \(A\) has size at most \(k|A|\). The matroid partition theorem \cite{ef} distributes all these copies among the \(N_j\) as independent sets. Each receives \(k\) because their ranks sum to the number of copies. The incidence graph of \(B\) labels and receiving columns is \(k\)-regular bipartite. Decompose its edges into \(k\) perfect matchings to obtain the prescribed rows.
+\end{proof}
+Cyclically shift the \(Y\)-rows to satisfy the hypothesis. This proves existence for two types in all matroids, as also observed in the public note \cite{twotype}. Single-set equitability of Akrami, Liu, Raj and V\'egh \cite{equitable} gives another proof by balancing the occurrences of one type among \(n\) bases and factoring both incidence graphs. The frozen positions give additional information for constructing a repair.
+
+\begin{lemma}[Removal of a repeated label]\label{lem:dupe}
+If \(k\) identical rows have a repeated label \(p\) in the bad column, at most \(\lfloor k/2\rfloor\) swaps in those rows reach a zero or make this group repetition-free in every column.
+\end{lemma}
+\begin{proof}
+The two \(p\)'s form the unique circuit. Choose a label \(h\) of the common row basis outside the closure of the bad column. In the \(k\) rows draw arcs from the position of \(p\) to that of \(h\). The source has degrees \((2,0)\). All other columns contain at most one of each label in this group. Follow both arcs to columns lacking \(p\). The paths are internally disjoint since all internal vertices have both degrees one. On either path swap forward. The source is repaired, each internal donor temporarily holds two \(p\)'s, and the next swap restores its original multiset. The last donor acquires its first group occurrence of \(p\). Only the current donor can have a defect. The shorter path uses at most half of the \(k\) arcs.
+\end{proof}
+
+Fix a zero \(T\), and suppose the rows outside an active set already agree with \(T\). Let \(d(A,T)\) be the sum over the active rows of \(n\) minus the number of cycles of the permutation taking each current symbol to its target position. Whenever deleting an active entry from the bad column leaves rank \(n-1\), and its own target entry is outside the bad hyperplane, install that target entry by a swap in the same row. This repairs the source, puts at most one defect at the donor, and splits a permutation cycle. In particular \(d\) decreases by one and correctly placed entries are never displaced. With \(h\) active rows the initial distance is at most \(h(n-1)\).
+
+\begin{corollary}\label{cor:basic}
+For one exceptional row, \(B^{n-1}Y\) has a repair of length at most \(\lfloor(n-1)/2\rfloor+n-1\). In a rank-\(n\) paving matroid on the occurrences themselves, any \(n\) disjoint row bases have a repair of length at most \(n(n-1)\).
+\end{corollary}
+\begin{proof}
+For the first claim clean the repeated group by Lemma~\ref{lem:dupe}, then freeze it. Lemma~\ref{lem:freeze} gives a target. Each column's \(n-1\) fixed entries are independent, so the one active entry in a bad column can always receive its target. For the second claim take a target from Geelen and Humphries \cite{gh}. Every \(n-1\) occurrences in a column are independent. At least one entry of its target basis lies outside its present hyperplane, so the preceding distance applies. The argument also works with a different paving matroid in each column under the hypotheses of their Theorem~1.1. For rank two with a single matroid, the two parallel entries of a bad column can be separated in one swap.
+\end{proof}
+An arbitrary parallel extension of a paving matroid of rank at least three can have a two-element circuit. Thus the paving statement specifies the matroid on occurrences.
+
+\subsection{Orienting the two remaining rows}
+Now take \(Y^{n-2}B^2\), with \(n\ge4\). Once the \(Y\)-group is repetition-free in each column, let \(P_j=Y\setminus S_j\). The omitted pairs \(P_j\) form a loopless 2-regular multigraph on \(Y\), since each symbol occurs in \(n-2\) columns. In the residual rank-two matroid \(N_j\), a defect-one pair has rank one. If both of its entries are nonloops they are parallel, and either can be removed while retaining rank one. If a loop is present, only its row is available. Call column \(j\) \emph{exceptional} for this arrangement of the \(Y\)-rows if \(N_j\) has any loop on \(B\).
+
+By Lemma~\ref{lem:freeze} choose a completion and initially forget the order of its two \(B\) entries in each column. Its incidence graph on \(B\) labels and columns is simple, bipartite and 2-regular. Alternating the two row assignments around each of its even cycles gives a labelled target \(T\). Reversing one cycle interchanges the target labels of the two rows at precisely the columns of that cycle. Both remain permutations and each unordered target column stays a basis.
+
+\begin{theorem}\label{thm:cycles}
+Suppose the \(Y\)-rows are repetition-free columnwise and admit an unordered completion such that each of its incidence cycles contains at most one exceptional column. With these \(Y\)-rows fixed, every defect-one array has a repair of length at most \(4(n-1)\). If there are no exceptional columns the bound is \(2(n-1)\).
+\end{theorem}
+\begin{proof}
+Install target entries as long as the preceding distance rule permits. If it fails at \(j\), one active row contains a loop and the other a nonloop. At least one of the two target elements is outside the span of the current pair in \(N_j\). Since the rule failed, it is assigned to the nonloop row. Reverse the orientation of the target cycle containing \(j\), and install that element in the loop row. This choice is a change of target only. The installation is one actual transposition.
+
+As long as that cycle keeps its orientation, the newly correct position at \(j\) is fixed. If \(j\) becomes bad again, its other target extends the correct nonloop and can replace the other entry. All other columns in its cycle are nonexceptional. A cycle therefore needs at most one reversal, irrespective of reversals on other cycles. One may use the lexicographic potential consisting of the number of as yet unreversed cycles containing an exceptional column and \(d(A,T)\), charging a reversal together with its installing swap.
+
+For the length bound, reversing a cycle on \(s\) columns changes the target in each row by one \(s\)-cycle. By the triangle inequality the distance can increase by at most \(2(s-1)\). The reversed cycles are disjoint, and their total surcharge is at most \(2(n-1)\). Each physical swap decreases the distance to the current target by one. Add its initial value, at most \(2(n-1)\). If all residual matroids are loopless no reversal is needed.
+\end{proof}
+
+\subsection{Exchanges between majority columns}
+For \(z\in B\), let \(S(z)\) be the minimal subset of \(Y\) spanning \(z\). Its complement induces a clique in the simple graph
+\[
+ F={\cal P}(B,Y)=
+ \bigl\{\{h,g\}\subseteq Y:h\ne g,\ B\cap\cl(Y\setminus\{h,g\})\ne\varnothing\bigr\}.
+\]
+In fact \(F\) is the union of these cliques. Once the majority rows are repetition-free, denote their omission multigraph by \(G\). Let \(q\) count the edges of \(G\) that belong to \(F\), with multiplicity in \(G\). Thus \(q\) counts exceptional columns, and \(q\le\min(n,2|E(F)|)\). We write \(N_G(v)\) for the set of distinct neighbours of \(v\).
+
+Freeze the majority rows and choose a labelled target by Lemma~\ref{lem:freeze}. The distance rule preceding Corollary~\ref{cor:basic} either repairs the array or stalls after at most \(2(n-1)\) swaps. At a stall in column \(d\), contracting its majority entries leaves a loop \(z\) and a nonloop. Indeed, with two parallel nonloops either one can be replaced and the target pair spans the contraction. The unique circuit in the full column is \(z\) together with the entries of \(S(z)\), keeping parallel occurrences distinct. Write \(hg\) for its omitted edge and choose \(h\) outside the bad hyperplane. Such an endpoint exists because \(Y\) spans \(M\).
+
+\begin{lemma}\label{lem:switch}
+At this stall, it suffices to find
+\begin{equation}\label{eq:safe}
+ w\in S(z)\setminus
+ \left(N_F(g)\ \cup\ \bigcup_{v\in N_F(h)} N_G(v)\right).
+\end{equation}
+In at most \(n-2\) swaps the array is repaired or the majority rows are again repetition-free with a strictly smaller \(q\).
+\end{lemma}
+\begin{proof}
+In the row containing \(w\) at \(d\), exchange it for \(h\) from column \(j\). Column \(d\) becomes a basis. Stop if \(j\) remains a basis. If \(j\) previously lacked \(w\), put \(e=j\). Otherwise \(j\) now has two copies of \(w\) and no \(h\). Its old column was a basis, so its new closure omits \(h\).
+
+Draw the \(n-2\) row arcs from the current positions of \(w\) to those of \(h\). Of the two arcs from \(j\), one reverses the exchange just made. This is the sole incoming arc at \(d\), which contains one \(h\) and no \(w\). Follow the other arc. Every continuing vertex has indegree and outdegree one, so the path cannot return to a visited vertex or enter \(d\). It ends at a column \(e\) which originally contained \(h\) and lacked \(w\). It uses at most \(n-3\) arcs. Swap forward along the path. The first swap restores the old multiset at \(j\), and each subsequent swap restores its source. Only the donor can be defective at any step.
+
+If a defect remains, the sole changes to the original omitted edges are
+\[
+                      (hg,wv)\longmapsto(wg,hv)
+\]
+for some \(v\in N_G(w)\). Condition~\eqref{eq:safe} excludes both new edges from \(F\), whereas \(hg\in F\).
+\end{proof}
+
+\begin{theorem}\label{thm:sparse}
+For \(n\ge4\), every input \(Y^{n-2}B^2\) has \(\mathrm{L1}\) if
+\[
+                   |E(F)|\le2\qquad\hbox{or}\qquad n>3\Delta(F).
+\]
+If removal of majority duplicates does not already repair the array, let \(q\) count exceptional columns immediately afterwards. A length bound is
+\begin{equation}\label{eq:length}
+ \left\lfloor (n-2)/2\right\rfloor+2(n-1)+q(3n-4).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Put \(Z=Y\setminus S(z)\), \(s=|Z|\). The clique on \(Z\) contains \(h,g\), so \(N_F(g)\) excludes at most \(\deg_F(g)-(s-1)\) supported choices. The other union in~\eqref{eq:safe} has size at most \(2\deg_F(h)\), because \(G\) is 2-regular. It contains \(h\notin S(z)\), since \(g\in N_F(h)\) and \(hg\in G\). Of the \(n-s\) supported choices at most \(\deg_F(g)+2\deg_F(h)-s\) have thus been excluded. In particular the local inequality \(n>\deg_F(g)+2\deg_F(h)\) suffices.
+
+This covers the maximum-degree hypothesis and the cases of at most one edge. Suppose that \(F\) has two edges and \(n\ge5\). The clique \(Z\) must be \(\{h,g\}\). If \(h\) has degree one, \(N_F(g)\) and \(N_G(g)\) each exclude at most one supported label, leaving at least one. If \(h\) has degree two, let \(t\) be its other neighbour. Now \(N_F(g)=\{h\}\). When \(gt\) is absent from \(G\), take \(w=t\), since \(G\) has no loops. When \(gt\) is present, the only supported neighbour of \(g\) in \(G\) is \(t\), and \(t\) has at most one neighbour besides \(g\). Again at least one choice remains. In rank four the unrestricted three-swap bound of Theorem~\ref{thm:small} applies.
+
+Lemma~\ref{lem:dupe} accounts for the first term of~\eqref{eq:length}. Choose a fresh target after each application of Lemma~\ref{lem:switch}. There are at most \(q\) such applications, each costing \(2(n-1)\) preceding minority swaps and at most \(n-2\) majority swaps. A final minority phase costs at most \(2(n-1)\).
+\end{proof}
+For bounded \(q\) the bound is linear in \(n\). In particular, \(q\le4\) when \(|E(F)|\le2\). The degree condition alone gives a uniform quadratic upper bound.
+
+There is a further sparse sufficient condition, \(n>|E(F)|+1+\Delta(F)\). Indeed, on every edge \(hg\) the sum of its endpoint degrees counts only \(hg\) twice and is at most \(|E(F)|+1\). Thus the local inequality in the proof applies at every stall. In particular a star of degree \(d\) is covered for \(n>2d+1\). For a specified layout one can also replace \(N_G(v)\) in~\eqref{eq:safe} by \(N_G(v)\setminus N_F(v)\). If the new edge \(hv\) is exceptional then the old terminal edge \(wv\) was already exceptional. The old source edge \(hg\) becomes the nonexceptional edge \(wg\), so the same strict decrease follows.
+
+\begin{corollary}\label{thm:onepair}
+If \(F\) has a single edge, \(\lfloor(n-2)/2\rfloor+7n-8\) swaps suffice. If \(F\) is empty the bound is \(\lfloor(n-2)/2\rfloor+2(n-1)\).
+\end{corollary}
+\begin{proof}
+After cleaning, \(q\le2\) for one edge. If necessary, one target phase and one switch reduce \(q\) to at most one. Each completion cycle then contains at most one exceptional column. Theorem~\ref{thm:cycles} finishes in \(4(n-1)\) steps. The empty case follows from its loopless bound.
+\end{proof}
+
+\begin{example}\label{ex:explicit}
+Let \(Y\) be the coordinate basis in \(\GF^n\) and \(\one\) the all-one vector. Choose \(Z\subset Y\) of size \(k\ge2\), \(i\notin Z\) and \(w\in Z\), identifying labels with their coordinates. Set
+\[
+ B=\{\one,\one+\one_Z\}\ \cup\
+       \{\one+e_j:j\notin\{i,w\}\}.
+\]
+The differences from \(\one\) form a basis of the hyperplane \(x_i=0\), as is seen at coordinate \(w\). Every fundamental support misses at most one coordinate except that of \(\one+\one_Z\), which misses precisely \(Z\), so \(F=K_Z\) with isolated vertices elsewhere. When \(n>3(k-1)\), a proper coordinate flat of corank at least two contains at most one element of \(B\), and a coordinate line contains none since \(n-k\ge2\). A coordinate hyperplane contains at most two. Thus there is no proper common tight flat of positive rank. With \(k=\lfloor(n-1)/3\rfloor+1\) this gives quadratically many exceptional edges. For even \(n\), the loopless example \(B=\{\one+e_i\}\) follows from \((I+\one\one^\top)^2=I\).
+\end{example}
+
+For odd \(n\ge7\), every pair can be exceptional even without a common tight flat. Take \(Y\) as the path on \(0,\ldots,n\) and \(B\) as the distance-two edges and \(0n\). The two parity paths are joined by \(0n\). Their supports are the consecutive pairs and the full path. A proper nonempty set of \(s\) coordinates contains at most \(s-1\) such supports, but deleting two coordinates leaves a consecutive pair intact. In particular, containment by itself supplies little control over contraction. If a corank-two flat contains only \(t<n-2\) minority elements, the remaining \(n-t\) occurrences cannot be a quotient basis of rank two.
+
+\subsection{Distance to a frozen completion}
+For arbitrary multiplicities of two types, clean one group, freeze it and clean any duplicates of the other group by Lemma~\ref{lem:dupe}, stopping if a zero is reached. By Lemma~\ref{lem:freeze} the frozen positions admit a target. Denote the sets of active labels at column \(j\) in the current and target arrays by \(S_j,T_j\). At repetition-free arrangements put
+\[
+                         d_T=\sum_j |S_j\setminus T_j|.
+\]
+\begin{proposition}\label{prop:weak}
+From any such defect-one arrangement a sequence of swaps gives a repair or reaches a new repetition-free arrangement with \(d_T\) no larger.
+\end{proposition}
+\begin{proof}
+Contract the frozen entries at the bad column \(d\). Choose \(w\) on its unique circuit outside \(T_d\) and \(h\in T_d\) outside the current span. Existence follows because \(T_d\) is a basis of this contraction. Exchange \(w,h\) in the row of \(w\). If a duplicate arises at the donor, follow the arc other than the immediate reverse, exactly as in Lemma~\ref{lem:switch}, drawing arcs on the active rows. This part of the argument needs only repetition-free sets before the exchange. At the next such arrangement the source has gained one correct label. The terminal column \(e\) has replaced \(h\) by \(w\), and all intervening multisets have been restored. Equality holds precisely when \(h\in T_e\) and \(w\notin T_e\). If the terminal column stays bad, the reverse sequence is legal.
+\end{proof}
+In three binary rank-four pairs, \(784\) of \(6{,}656\) tested state--target pairs allowed only nonrepairing switches with equality. Strict decrease therefore needs an additional choice or hypothesis.
+
+\subsection{Two other classes of repairs}
+For a partition matroid truncated to rank \(n\), let block \(P\) have capacity \(k_P\). On a full column the defect is \(\sum_P(|C\cap P|-k_P)_+\). In a defect-one array the bad column \(\beta\) overfills just one block \(P\) by one. There is a good column \(\alpha\) underfilling \(P\), by summing over the rows. Draw one arc per row from the block at its \(\beta\)-position to that at its \(\alpha\)-position. The excess of outdegree over indegree is positive at \(P\) and nonnegative at every block filled to capacity in \(\beta\). The reachable set has no outgoing arc, so it contains a block underfilled in \(\beta\). Along a simple path to the first such block, swap the two indicated cells in forward order. The excess moves along \(\beta\), while \(\alpha\) gains each internal label only after it has lost one. This gives a two-column repair in at most \(n\) swaps.
+
+If \(M\) is a direct sum of matroids of rank at most two, any row types are allowed and \(\lfloor n/2\rfloor\) swaps suffice. Each summand has its rank as its number of positions in every column, by conservation. A rank-one summand cannot be defective. In the sole defective rank-two summand its occupied cells form a 2-regular bipartite incidence graph of physical rows and columns. On the cycle through the bad column, both bad entries lie in the same parallel class \(P\). Each row on this cycle uses at most one \(P\), so another column on it has none. Follow the shorter direction to the nearest such column. A row swap sends a \(P\) forward and returns its non-\(P\) partner, fixing the source. Until the terminal column, the bad pair spans the same rank-one flat. The cycle has at most \(n\) columns. This also explains why a fixed set of occupied positions matters when one contracts a tight flat.
+
 \section{Finite repair distances}\label{sec:finite}
 The distances below are distances in the graph of actual transpositions of one row. A finite proof must cover arbitrary ambient matroids, including extra elements outside the rows. Restriction preserves the ranks of all columns seen during a repair, so the support that must be classified is small.
 
@@ -1081,7 +2143,13 @@ Sorting stalls at column 4. One opening exchanges columns \(4,0\) in row 2. The 
 \end{proof}
 
 \section{Scope and verification}\label{sec:verification}
-Theorems~\ref{thm:allfive}, \ref{thm:seven} and~\ref{thm:polar} give universal ambient prefixes in ranks five and seven over every field, and in all odd ranks \(2m+1\ge5\) away from characteristic two. In rank nine the singleton may influence the all-field placement for \((1,4,4)\). Universal ambient prefixes in characteristic two remain open here from rank nine onward. Proposition~\ref{prop:disjoint} and Theorem~\ref{thm:shared} cover all pairs of bases in rank-five sparse paving matroids. The case of arbitrary disjoint bases in general nonrepresentable rank-five matroids remains open here. Chow's three-basis reduction \cite{chow} prescribes independent sets in three columns. Harvey, Kir\'aly and Lau \cite{hkl} exhibit an obstruction to that prescribed extension.
+The unrestricted basis conjecture and the full odd-rank three-type
+problem remain open. In particular, the group criterion fails on every
+odd prime equilateral; ordinary existence for that family in arbitrary
+matroids remains open. In the placement ideal it is unknown here whether
+\(D^m\in I_{2m+1}\) for odd \(m\ge3\).
+Theorem~\ref{thm:ambient} settles the balanced ambient singleton
+question over every field from dimension five onward. Proposition~\ref{prop:disjoint} and Theorem~\ref{thm:shared} cover all pairs of bases in rank-five sparse paving matroids. The case of arbitrary disjoint bases in general nonrepresentable rank-five matroids remains open here. Chow's three-basis reduction \cite{chow} prescribes independent sets in three columns. Harvey, Kir\'aly and Lau \cite{hkl} exhibit an obstruction to that prescribed extension.
 
 For regular matroids, including graphic and cographic matroids, a rational representation gives a ground-set prefix for every \(m\ge2\), including graphic rank nine. Its columns are matroid bases after completion, so it works on that ground set in every realization. Theorems~\ref{thm:regularfive}, \ref{thm:graphic} and~\ref{thm:cographic} give the integral conclusions.
 
@@ -1089,7 +2157,19 @@ For repair, saturation gives a counting obstruction to the criterion of Theorem~
 
 In rank five direct Leibniz expansion compares all 6,210 labelled monomials, including zero coefficients. Additional identities over the prime fields of orders two, three and five use respectively 30, five and six layouts. Their right sides are \(25T,400T,576T\) in the corresponding rings. These identities hold after any scalar extension. Together with~\eqref{eq:240} they give an independent proof of Theorem~\ref{thm:allfive}'s field assertion. Exterior multiplication on integer matrices also evaluates the normalized alternating sum in ranks five, seven and nine. Table~\ref{tab:mixed} was checked independently by reversing the factor order and using full determinants with masked rows. At most 3,026 coefficients were retained at a single step in that check.
 
-The rank-seven proof uses exact binary elimination and a second, labelled-coordinate expansion. Direct matrix evaluations provide additional checks in the fields of orders 4, 8, 16 and 32. The character calculation uses an indeterminate transvection parameter. For Table~\ref{tab:wide}, signed minor expansions over the integers and the field of order 16 are checked against a separate modular calculation. For Tables~\ref{tab:additional} and~\ref{tab:extra}, one integer calculation enumerates local perfect matchings and multiplies their signed weights. A second expands complementary minors and extracts the prescribed exponents in reverse. The rank-seven scalar and the rank-nine singleton coefficient also have direct signed missing-axis counts. The rank-five tree is checked both against the 35 classified patterns and by generating possible common intersections directly at each labelling. The induction, the outside-point swap and the passage from these identities to arbitrary inputs are proved above.
+The independent marked-column proof in rank seven uses exact binary elimination and a second, labelled-coordinate expansion. Direct matrix evaluations provide additional checks in the fields of orders 4, 8, 16 and 32. The character calculation uses an indeterminate transvection parameter. For Table~\ref{tab:wide}, signed minor expansions over the integers and the field of order 16 are checked against a separate modular calculation. For Tables~\ref{tab:additional} and~\ref{tab:extra}, one integer calculation enumerates local perfect matchings and multiplies their signed weights. A second expands complementary minors and extracts the prescribed exponents in reverse. The rank-seven scalar and the rank-nine singleton coefficient also have direct signed missing-axis counts. The rank-five tree is checked both against the 35 classified patterns and by generating possible common intersections directly at each labelling. The induction, the outside-point swap and the passage from these identities to arbitrary inputs are proved above.
+
+The integral-flow replay checks every subset cut on 692 incidence matrices,
+all small boundary profiles and 120 composite constructions. It reconstructs
+85 physical arrays across five families of matroid oracles, including direct
+sums with the V\'amos matroid. These comprise 70 completions of fixed
+prefixes, ten ordinary three-type arrays and five four-type arrays.
+The signed sums are checked both before and after complementary-minor
+expansion on small inputs. The rank-five binary certificate has 432 raw
+terms. The rank-eleven certificate checks the invariant difference space
+exactly and evaluates 780,012 masked determinants per dense test matrix.
+The universal assertions across ranks and the density estimate follow from
+the proofs in Sections~\ref{sec:groups}--\ref{sec:specht}.
 
 Reverse breadth-first search gives the finite repair distances. Completeness in unrestricted ranks three and four uses the Mayhew--Royle catalogue. Table~\ref{tab:orbits} has an orbit-mass check and a double-coset count. The flag, block and alternating constructions have direct proofs.
 
@@ -1110,10 +2190,10 @@ verification scripting, and manuscript drafting.
 \bibitem{gb} G.~B\'erczi, Evolving local corrections for global constructions in combinatorics, \arx{2603.06692} (2026), Section~5.
 \bibitem{bs} K.~B\'erczi and T.~Schwarcz,
 \DOI{10.1016/j.disc.2022.112830}{Rainbow and monochromatic circuits and cocircuits in binary matroids}, \emph{Discrete Math.} \textbf{345} (2022), 112830.
-\bibitem{online} G.~P.~Bollen and J.~Draisma, \DOI{10.1007/s10801-014-0562-1}{An online version of Rota's basis conjecture}, \emph{J. Algebraic Combin.} \textbf{41} (2015), 1001--1012, \arx{1312.5953}.
+\bibitem{online} G.~P.~Bollen and J.~Draisma, \DOI{10.1007/s10801-014-0562-1}{An online version of Rota's basis conjecture}, \emph{J. Algebraic Combin.} \textbf{41} (2015), no.~4, 1001--1012, \arx{1312.5953}.
 \bibitem{bkps} M.~Buci\'c, M.~Kwan, A.~Pokrovskiy and B.~Sudakov,
 \DOI{10.1093/imrn/rnaa004}{Halfway to Rota's basis conjecture}, \emph{Int. Math. Res. Not.} \textbf{2020} (2020), no.~21, 8007--8026.
-\bibitem{chan} W.~Chan, \DOI{10.1016/0012-365X(94)00071-3}{An exchange property of matroid}, \emph{Discrete Math.} \textbf{146} (1995), 299--302.
+\bibitem{chan} W.~Chan, \DOI{10.1016/0012-365X(94)00071-3}{An exchange property of matroid}, \emph{Discrete Math.} \textbf{146} (1995), nos.~1--3, 299--302.
 \bibitem{chow} T.~Y.~Chow, \DOI{10.1137/080723727}{Reduction of Rota's basis conjecture to a problem on three bases}, \emph{SIAM J. Discrete Math.} \textbf{23} (2009), 369--371.
 \bibitem{ef} J.~Edmonds and D.~R.~Fulkerson, \href{https://nvlpubs.nist.gov/nistpubs/jres/69B/jresv69Bn3p147_A1b.pdf}{Transversals and matroid partition}, \emph{J. Res. Nat. Bur. Standards Sect. B} \textbf{69B} (1965), no.~3, 147--153.
 \bibitem{gh} J.~Geelen and P.~J.~Humphries, \DOI{10.1137/060655596}{Rota's basis conjecture for paving matroids}, \emph{SIAM J. Discrete Math.} \textbf{20} (2006), no.~4, 1042--1045.
@@ -1123,6 +2203,7 @@ verification scripting, and manuscript drafting.
 \bibitem{hkl} N.~J.~A.~Harvey, T.~Kir\'aly and L.~C.~Lau, \DOI{10.1137/100815232}{On disjoint common bases in two matroids}, \emph{SIAM J. Discrete Math.} \textbf{25} (2011), 1792--1803.
 \bibitem{hr} R.~Huang and G.-C.~Rota, \DOI{10.1016/0012-365X(94)90114-7}{On the relations of various conjectures on Latin squares and straightening coefficients}, \emph{Discrete Math.} \textbf{128} (1994), 225--236.
 \bibitem{sat} M.~Kirchweger, M.~Scheucher and S.~Szeider, \DOI{10.4230/LIPIcs.SAT.2022.4}{A SAT attack on Rota's basis conjecture}, in \emph{SAT 2022}, LIPIcs \textbf{236} (2022), 4:1--4:18.
+\bibitem{james} G.~D.~James, \DOI{10.1007/BFb0067708}{\emph{The Representation Theory of the Symmetric Groups}}, Lecture Notes in Mathematics \textbf{682}, Springer-Verlag, Berlin--Heidelberg, 1978.
 \bibitem{macdonald} I.~G.~Macdonald, \emph{Symmetric Functions and Hall Polynomials}, second edition, Oxford University Press, 1995, \DOI{10.1093/oso/9780198534891.003.0004}{Chapter~IV}.
 \bibitem{catalogue} D.~Mayhew and G.~F.~Royle, \DOI{10.1016/j.jctb.2007.07.005}{Matroids with nine elements}, \emph{J. Combin. Theory Ser. B} \textbf{98} (2008), no.~2, 415--431.
 \bibitem{ms} R.~Montgomery and L.~Sauermann, Asymptotically-tight packing and covering with transversal bases in Rota's basis conjecture, \arx{2508.05601}, 7 August 2025.

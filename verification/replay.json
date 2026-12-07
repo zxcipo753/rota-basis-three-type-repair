@@ -1,0 +1,779 @@
+{
+  "artifact": "verify.pyz",
+  "sha256": "3950cf264be468824d752e323ac2f1d926318450b61b578c441bb95dd47cbd05",
+  "measurements": "Stages ran serially on Python 3.12. Tree RSS was sampled in bytes. The overall peak also includes the operating system maximum for completed children. Commands are token lists, with paths relative to the archive root and $WORK marking the temporary directory. The token python denotes the same interpreter as the outer command.",
+  "runs": [
+    {
+      "command": "python3.12 -B verify.pyz --short --record REPORT.json",
+      "passed": 14,
+      "failed": 0,
+      "elapsed_seconds": 35.68,
+      "wall_seconds": 35.74,
+      "peak_bytes": 280412160,
+      "stages": [
+        {
+          "stage": "rank11_certificate",
+          "command": [
+            "python",
+            "-B",
+            "./verification/odd/rank11_certificate.py"
+          ],
+          "cwd": "./verification/odd",
+          "seconds": 0.44,
+          "sampled_tree_bytes": 45400064
+        },
+        {
+          "stage": "verify_transfer",
+          "command": [
+            "python",
+            "-B",
+            "./verification/odd/verify_transfer.py"
+          ],
+          "cwd": "./verification/odd",
+          "seconds": 1.58,
+          "sampled_tree_bytes": 43646976
+        },
+        {
+          "stage": "probes",
+          "command": [
+            "python",
+            "-B",
+            "./verification/odd/probes.py"
+          ],
+          "cwd": "./verification/odd",
+          "seconds": 0.57,
+          "sampled_tree_bytes": 42205184
+        },
+        {
+          "stage": "verify_certificate 5 --raw",
+          "command": [
+            "python",
+            "-B",
+            "./verification/odd/verify_certificate.py",
+            "5",
+            "--raw"
+          ],
+          "cwd": "./verification/odd",
+          "seconds": 0.15,
+          "sampled_tree_bytes": 31080448
+        },
+        {
+          "stage": "rank7_lift",
+          "command": [
+            "python",
+            "-B",
+            "./verification/odd/rank7_lift.py"
+          ],
+          "cwd": "./verification/odd",
+          "seconds": 0.43,
+          "sampled_tree_bytes": 45367296
+        },
+        {
+          "stage": "singleton_sign",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/singleton_sign.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 1.0,
+          "sampled_tree_bytes": 43532288
+        },
+        {
+          "stage": "sign_pairs",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/sign_pairs.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 0.15,
+          "sampled_tree_bytes": 31277056
+        },
+        {
+          "stage": "grouped_forms",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/grouped_forms.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 10.01,
+          "sampled_tree_bytes": 43450368
+        },
+        {
+          "stage": "distinct",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/distinct.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 0.28,
+          "sampled_tree_bytes": 43728896
+        },
+        {
+          "stage": "replay",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/replay.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 7.43,
+          "sampled_tree_bytes": 57868288
+        },
+        {
+          "stage": "bounds",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/bounds.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 0.14,
+          "sampled_tree_bytes": 30572544
+        },
+        {
+          "stage": "matroid_bundles",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/matroid_bundles.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 0.43,
+          "sampled_tree_bytes": 42680320
+        },
+        {
+          "stage": "verify",
+          "command": [
+            "python",
+            "-B",
+            "./verification/flows/verify.py"
+          ],
+          "cwd": "./verification/flows",
+          "seconds": 12.06,
+          "sampled_tree_bytes": 134660096
+        },
+        {
+          "stage": "manuscript and reproducible PDF",
+          "command": [
+            "tectonic",
+            "-X",
+            "compile",
+            "--only-cached",
+            "--keep-logs",
+            "main.tex"
+          ],
+          "cwd": "$WORK",
+          "seconds": 1.0,
+          "sampled_tree_bytes": 280412160
+        }
+      ]
+    },
+    {
+      "command": "python3.12 -B verify.pyz --full --record REPORT.json",
+      "passed": 43,
+      "failed": 0,
+      "elapsed_seconds": 237.27,
+      "wall_seconds": 237.33,
+      "peak_bytes": 341131264,
+      "stages": [
+        {
+          "stage": "rank11_certificate",
+          "command": [
+            "python",
+            "-B",
+            "./verification/odd/rank11_certificate.py"
+          ],
+          "cwd": "./verification/odd",
+          "seconds": 0.43,
+          "sampled_tree_bytes": 45531136
+        },
+        {
+          "stage": "verify_transfer",
+          "command": [
+            "python",
+            "-B",
+            "./verification/odd/verify_transfer.py"
+          ],
+          "cwd": "./verification/odd",
+          "seconds": 1.56,
+          "sampled_tree_bytes": 43450368
+        },
+        {
+          "stage": "probes",
+          "command": [
+            "python",
+            "-B",
+            "./verification/odd/probes.py"
+          ],
+          "cwd": "./verification/odd",
+          "seconds": 0.57,
+          "sampled_tree_bytes": 41877504
+        },
+        {
+          "stage": "verify_certificate 5 --raw",
+          "command": [
+            "python",
+            "-B",
+            "./verification/odd/verify_certificate.py",
+            "5",
+            "--raw"
+          ],
+          "cwd": "./verification/odd",
+          "seconds": 0.15,
+          "sampled_tree_bytes": 30343168
+        },
+        {
+          "stage": "rank7_lift",
+          "command": [
+            "python",
+            "-B",
+            "./verification/odd/rank7_lift.py"
+          ],
+          "cwd": "./verification/odd",
+          "seconds": 0.44,
+          "sampled_tree_bytes": 45154304
+        },
+        {
+          "stage": "singleton_sign",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/singleton_sign.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 1.0,
+          "sampled_tree_bytes": 43433984
+        },
+        {
+          "stage": "sign_pairs",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/sign_pairs.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 0.15,
+          "sampled_tree_bytes": 31752192
+        },
+        {
+          "stage": "grouped_forms",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/grouped_forms.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 10.1,
+          "sampled_tree_bytes": 42876928
+        },
+        {
+          "stage": "distinct",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/distinct.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 0.29,
+          "sampled_tree_bytes": 43368448
+        },
+        {
+          "stage": "replay",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/replay.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 7.4,
+          "sampled_tree_bytes": 58228736
+        },
+        {
+          "stage": "bounds",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/bounds.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 0.14,
+          "sampled_tree_bytes": 30212096
+        },
+        {
+          "stage": "matroid_bundles",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/matroid_bundles.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 0.42,
+          "sampled_tree_bytes": 42270720
+        },
+        {
+          "stage": "verify",
+          "command": [
+            "python",
+            "-B",
+            "./verification/flows/verify.py"
+          ],
+          "cwd": "./verification/flows",
+          "seconds": 12.07,
+          "sampled_tree_bytes": 136019968
+        },
+        {
+          "stage": "pair_reduction",
+          "command": [
+            "python",
+            "-B",
+            "./verification/odd/pair_reduction.py"
+          ],
+          "cwd": "./verification/odd",
+          "seconds": 3.13,
+          "sampled_tree_bytes": 43466752
+        },
+        {
+          "stage": "verify_certificate 7 --raw",
+          "command": [
+            "python",
+            "-B",
+            "./verification/odd/verify_certificate.py",
+            "7",
+            "--raw"
+          ],
+          "cwd": "./verification/odd",
+          "seconds": 59.7,
+          "sampled_tree_bytes": 51888128
+        },
+        {
+          "stage": "rank11_dense",
+          "command": [
+            "python",
+            "-B",
+            "./verification/odd/rank11_dense.py"
+          ],
+          "cwd": "./verification/odd",
+          "seconds": 13.69,
+          "sampled_tree_bytes": 58834944
+        },
+        {
+          "stage": "weighted",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/weighted.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 5.23,
+          "sampled_tree_bytes": 45400064
+        },
+        {
+          "stage": "even_last",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/even_last.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 0.57,
+          "sampled_tree_bytes": 43696128
+        },
+        {
+          "stage": "extra_checks",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/extra_checks.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 0.29,
+          "sampled_tree_bytes": 43335680
+        },
+        {
+          "stage": "pair_check",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/pair_check.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 0.28,
+          "sampled_tree_bytes": 42401792
+        },
+        {
+          "stage": "field_replay",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/field_replay.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 4.98,
+          "sampled_tree_bytes": 55984128
+        },
+        {
+          "stage": "singleton_bits 3 4 0 2",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/singleton_bits.py",
+            "3",
+            "4",
+            "0",
+            "2"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 0.14,
+          "sampled_tree_bytes": 31555584
+        },
+        {
+          "stage": "singleton_ordinary",
+          "command": [
+            "python",
+            "-B",
+            "./verification/groups/singleton_ordinary.py"
+          ],
+          "cwd": "./verification/groups",
+          "seconds": 1.43,
+          "sampled_tree_bytes": 43663360
+        },
+        {
+          "stage": "compile binary coefficient check",
+          "command": [
+            "c++",
+            "-std=c++17",
+            "-O3",
+            "./verification/groups/singleton_dense.cpp",
+            "-o",
+            "$WORK/binary_planes"
+          ],
+          "cwd": "$WORK",
+          "seconds": 0.86,
+          "sampled_tree_bytes": 156336128
+        },
+        {
+          "stage": "fixed singleton coefficients GF(4)",
+          "command": [
+            "$WORK/binary_planes",
+            "4",
+            "0",
+            "3"
+          ],
+          "cwd": "$WORK",
+          "seconds": 2.66,
+          "sampled_tree_bytes": 291438592
+        },
+        {
+          "stage": "fixed singleton coefficients GF(16)",
+          "command": [
+            "$WORK/binary_planes",
+            "16",
+            "0",
+            "3"
+          ],
+          "cwd": "$WORK",
+          "seconds": 10.5,
+          "sampled_tree_bytes": 337952768
+        },
+        {
+          "stage": "compressed exterior image",
+          "command": [
+            "python",
+            "-B",
+            "./verification/marked/orbit_rank.py"
+          ],
+          "cwd": "$WORK",
+          "seconds": 1.28,
+          "sampled_tree_bytes": 79659008
+        },
+        {
+          "stage": "labelled image and polynomial transvection",
+          "command": [
+            "python",
+            "-B",
+            "./verification/marked/prefix.py"
+          ],
+          "cwd": "$WORK",
+          "seconds": 1.85,
+          "sampled_tree_bytes": 70221824
+        },
+        {
+          "stage": "rank-nine individual examples",
+          "command": [
+            "python",
+            "-B",
+            "./verification/marked/higher_prefix.py"
+          ],
+          "cwd": "$WORK",
+          "seconds": 0.15,
+          "sampled_tree_bytes": 30441472
+        },
+        {
+          "stage": "Frobenius block specializations",
+          "command": [
+            "python",
+            "-B",
+            "./verification/marked/dilation.py"
+          ],
+          "cwd": "$WORK",
+          "seconds": 0.15,
+          "sampled_tree_bytes": 30474240
+        },
+        {
+          "stage": "integer and extension-field coefficients",
+          "command": [
+            "python",
+            "-B",
+            "./verification/marked/check_coefficients.py"
+          ],
+          "cwd": "$WORK",
+          "seconds": 22.37,
+          "sampled_tree_bytes": 232308736
+        },
+        {
+          "stage": "signed placement sums in ranks seven and nine",
+          "command": [
+            "python",
+            "-B",
+            "./verification/placements/alternants.py"
+          ],
+          "cwd": "$WORK",
+          "seconds": 0.14,
+          "sampled_tree_bytes": 30261248
+        },
+        {
+          "stage": "signed mixed coefficients by perfect matchings",
+          "command": [
+            "python",
+            "-B",
+            "./verification/placements/check_witnesses.py",
+            "matchings",
+            "./paper/main.tex"
+          ],
+          "cwd": "$WORK",
+          "seconds": 0.29,
+          "sampled_tree_bytes": 44826624
+        },
+        {
+          "stage": "complementary minors and characteristic-two reduction",
+          "command": [
+            "python",
+            "-B",
+            "./verification/placements/check_witnesses.py",
+            "minors",
+            "./paper/main.tex"
+          ],
+          "cwd": "$WORK",
+          "seconds": 1.85,
+          "sampled_tree_bytes": 72990720
+        },
+        {
+          "stage": "rank-five Hall tree and outside elements",
+          "command": [
+            "python",
+            "-B",
+            "./verification/placements/sparse_paving.py"
+          ],
+          "cwd": "$WORK",
+          "seconds": 0.14,
+          "sampled_tree_bytes": 31424512
+        },
+        {
+          "stage": "dominance, dilation residues and initial rank conductors",
+          "command": [
+            "python",
+            "-B",
+            "./verification/placements/block_ranges.py",
+            "./verification/marked/coefficients.json"
+          ],
+          "cwd": "$WORK",
+          "seconds": 0.15,
+          "sampled_tree_bytes": 30490624
+        },
+        {
+          "stage": "rank-nine integral permanent and sharper rank conductors",
+          "command": [
+            "python",
+            "-B",
+            "./verification/placements/further_bounds.py",
+            "./paper/main.tex"
+          ],
+          "cwd": "$WORK",
+          "seconds": 1.86,
+          "sampled_tree_bytes": 66879488
+        },
+        {
+          "stage": "compile matrix checks",
+          "command": [
+            "c++",
+            "-std=c++17",
+            "-O3",
+            "./verification/marked/matrix_test.cpp",
+            "-o",
+            "$WORK/matrix_test"
+          ],
+          "cwd": "$WORK",
+          "seconds": 0.43,
+          "sampled_tree_bytes": 149225472
+        },
+        {
+          "stage": "compile coefficient cross-check",
+          "command": [
+            "c++",
+            "-std=c++17",
+            "-O3",
+            "./verification/marked/band.cpp",
+            "-o",
+            "$WORK/band"
+          ],
+          "cwd": "$WORK",
+          "seconds": 0.71,
+          "sampled_tree_bytes": 178962432
+        },
+        {
+          "stage": "compound matrices and raw placement sums",
+          "command": [
+            "$WORK/matrix_test"
+          ],
+          "cwd": "$WORK",
+          "stdin": "$WORK/input.txt",
+          "seconds": 1.28,
+          "sampled_tree_bytes": 38453248
+        },
+        {
+          "stage": "independent modular coefficient replay",
+          "command": [
+            "python",
+            "-B",
+            "./verification/marked/check_coefficients.py",
+            "--binary",
+            "$WORK/band"
+          ],
+          "cwd": "$WORK",
+          "seconds": 2.42,
+          "sampled_tree_bytes": 105725952
+        },
+        {
+          "stage": "accepted fast suites",
+          "command": [
+            "python",
+            "-B",
+            "$WORK/baseline.pyz",
+            "--short",
+            "--record",
+            "$WORK/baseline.json"
+          ],
+          "cwd": "$WORK",
+          "seconds": 62.89,
+          "sampled_tree_bytes": 341131264
+        },
+        {
+          "stage": "manuscript and reproducible PDF",
+          "command": [
+            "tectonic",
+            "-X",
+            "compile",
+            "--only-cached",
+            "--keep-logs",
+            "main.tex"
+          ],
+          "cwd": "$WORK",
+          "seconds": 0.86,
+          "sampled_tree_bytes": 286785536
+        }
+      ]
+    }
+  ],
+  "historical_suite": {
+    "stages": 12,
+    "legacy": [
+      26,
+      16
+    ],
+    "peak_bytes": 296730624
+  },
+  "manuscript": {
+    "labels": 100,
+    "bibliographic_entries": 28,
+    "ascii": true,
+    "disclosure_sentences": 2,
+    "pages": 51,
+    "warnings": 0,
+    "overfull": 0,
+    "underfull": 0,
+    "source_sha256": "03b0e84be7cd3004c11fd09708391806bbcead7a54dc17d9b266aa79bcb3b3e0",
+    "pdf_sha256": "dd4a87277cf172130579c1a245b3295684a00477b9d0b591eb1002c7f162c5ad"
+  },
+  "additional_checks": {
+    "measurement": "Wall seconds and maximum resident set size in bytes from /usr/bin/time -l for each command.",
+    "checks": [
+      {
+        "check": "Tectonic build build-one",
+        "command": "SOURCE_DATE_EPOCH=1796601600 FORCE_SOURCE_DATE=1 tectonic -X compile --only-cached --keep-logs --outdir $WORK/build-one paper/main.tex",
+        "wall_seconds": 0.76,
+        "maximum_resident_set_bytes": 251805696,
+        "passed": true
+      },
+      {
+        "check": "Compare manuscript build-one",
+        "command": "cmp $WORK/build-one/main.pdf paper/main.pdf",
+        "wall_seconds": 0.0,
+        "maximum_resident_set_bytes": 2064384,
+        "passed": true
+      },
+      {
+        "check": "Tectonic build build-two",
+        "command": "SOURCE_DATE_EPOCH=1796601600 FORCE_SOURCE_DATE=1 tectonic -X compile --only-cached --keep-logs --outdir $WORK/build-two paper/main.tex",
+        "wall_seconds": 0.74,
+        "maximum_resident_set_bytes": 251707392,
+        "passed": true
+      },
+      {
+        "check": "Compare manuscript build-two",
+        "command": "cmp $WORK/build-two/main.pdf paper/main.pdf",
+        "wall_seconds": 0.0,
+        "maximum_resident_set_bytes": 2064384,
+        "passed": true
+      },
+      {
+        "check": "Rebuild the verification archive",
+        "command": "python3.12 -B verification/build_archive.py",
+        "wall_seconds": 0.07,
+        "maximum_resident_set_bytes": 18956288,
+        "passed": true
+      },
+      {
+        "check": "Compare rebuilt archives",
+        "command": "cmp $WORK/packed.pyz verify.pyz",
+        "wall_seconds": 0.0,
+        "maximum_resident_set_bytes": 3768320,
+        "passed": true
+      },
+      {
+        "check": "CFF 1.2.0 schema",
+        "command": "cffconvert --validate -i CITATION.cff",
+        "wall_seconds": 0.25,
+        "maximum_resident_set_bytes": 41828352,
+        "passed": true
+      },
+      {
+        "check": "Render all manuscript pages",
+        "command": "pdftoppm -r 90 -png paper/main.pdf $WORK/audit-render/page",
+        "wall_seconds": 6.57,
+        "maximum_resident_set_bytes": 20070400,
+        "passed": true
+      },
+      {
+        "check": "Metadata, recursive source hygiene, and retention of earlier tables and labels",
+        "command": "python -B $WORK/hygiene.py",
+        "wall_seconds": 1.38,
+        "maximum_resident_set_bytes": 67141632,
+        "passed": true
+      }
+    ]
+  }
+}

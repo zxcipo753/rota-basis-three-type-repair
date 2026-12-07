@@ -1,6 +1,6 @@
 {
   "title": "Single-defect repair and three row types in Rota basis arrays",
-  "version": "4.1.0",
+  "version": "5.0.0",
   "publication_date": "2026-12-07",
   "upload_type": "publication",
   "publication_type": "preprint",
@@ -19,7 +19,7 @@
       "affiliations": []
     }
   ],
-  "description": "In dimension seven over every field, three copies of each of two bases admit a prefix accepting every final basis of the ambient space. An integral identity places the ninth power of the determinant in the placement ideal. In rank nine the placement ideal contains four times the fourth power of the determinant. In rank five every pair of bases of a sparse paving matroid admits a universal ground-set prefix. Three positive multiplicities have exact decompositions over every field whenever two are at most four or when a >= b+c, b >= c and c <= 4. Frobenius dilation gives (ka,4k,4k) and ((5+7t)k,3k,4k) for k a power of the field characteristic, a >= 1 and t >= 0. Arrays of defect one with a common full tight flag admit a repair through arrays of defect at most one.",
+  "description": "In a finite matroid of even rank, any three basis multiplicities admit a rainbow decomposition with any designated repeated basis supplied last. In odd rank a grouped matroid partition and integral flow criterion covers composite equilateral triples and gives density one among multiplicity triples. In every dimension 2m+1 at least five over every field, m copies of each of two bases admit a prefix for any final basis of the ambient space. Integral and binary determinant identities give bounds on the placement ideal. Further results concern independently supplied final bases, Frobenius dilations, and bounded repairs through arrays of total rank defect at most one.",
   "keywords": [
     "Rota's basis conjecture",
     "rainbow basis",
@@ -27,5 +27,5 @@
     "matroid representation",
     "reconfiguration"
   ],
-  "notes": "The integral rank-seven exponent drops from twelve to nine, and four is the smallest nonzero absolute coefficient for three complete alternating groups. The rank-five sparse paving prefix theorem now covers every pair of bases. The dominance range with smallest multiplicity at most four has no exceptions. For equal minority multiplicities 5 through 9 the respective sufficient bounds on a are 12, 14, 30, 48 and 56. The equal and unequal Frobenius families hold in every prime characteristic. In odd rank 2m+1 all normalized coefficients from m complete alternating groups are divisible by 2 to the power ceil(m/2). Their gcd is four in ranks seven and nine."
+  "notes": "For sorted multiplicities b <= y <= z, z >= 2b suffices in every finite matroid when b >= 4. Every triple with minimum b = v times lambda works for v >= 3 and lambda >= 1000. Over fields all dominant triples and all triples with two multiplicities at most six admit rainbow decompositions. A sorted-column identity puts the m-th determinant power in the integral placement ideal for even m, and a binary Specht-module identity puts the 2m-th power there for odd m >= 3. A grouped exterior identity gives prefixes accepting two distinct final bases outside characteristics two and three, and three distinct final bases outside characteristics two and five, in the stated rank families."
 }

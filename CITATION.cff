@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Cite this manuscript using the metadata below."
 type: software
 title: "Single-defect repair and three row types in Rota basis arrays"
-version: "4.1.0"
+version: "5.0.0"
 date-released: 2026-12-07
 authors:
   - family-names: Peng
@@ -15,7 +15,7 @@ authors:
 preferred-citation:
   type: unpublished
   title: "Single-defect repair and three row types in Rota basis arrays"
-  version: "4.1.0"
+  version: "5.0.0"
   year: 2026
   authors:
     - family-names: Peng
