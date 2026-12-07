@@ -1,8 +1,8 @@
-# Single-defect repair and three row types in Rota basis arrays
+# Three row types and single-defect repair in Rota basis arrays
 
 Qian Peng (corresponding author, [email](mailto:qianpeng@student.unimelb.edu.au), [ORCID](https://orcid.org/0009-0009-2486-2485)) and Peiwei Wu ([ORCID](https://orcid.org/0009-0008-3096-1669)).
 
-**Version 5.0.0**, 7 December 2026, 51 pages. [Manuscript](paper/main.pdf) | [TeX source](paper/main.tex) | [Previously published v4.0.0](https://doi.org/10.5281/zenodo.24895349)
+**Version 5.0.0**, 7 December 2026, 53 pages. [Manuscript](paper/main.pdf) | [TeX source](paper/main.tex) | [Previously published v4.0.0](https://doi.org/10.5281/zenodo.24895349)
 
 ## Results
 
@@ -27,9 +27,9 @@ The full mode additionally evaluates the 1,332,000-term rank-seven sum, the dens
 
 The [group and integer checks](verification/groups/), [flow and census checks](verification/flows/), [binary identities](verification/odd/) and [rank-seven marked certificate](verification/marked/prefix.json) can be inspected separately. Run `python3.12 -B verification/build_archive.py` to reproduce the archive from the checkout.
 
-The short replay passed all 14 stages in 35.68 seconds with a peak of 280,412,160 bytes. The full replay passed all 43 stages in 237.27 seconds with a peak of 341,131,264 bytes. The [replay record](verification/replay.json) gives the command, elapsed time and peak memory for each stage.
+The short replay passed all 14 stages in 35.67 seconds with a peak of 277,987,328 bytes. The full replay passed all 43 stages in 239.48 seconds with a peak of 353,779,712 bytes. The [replay record](verification/replay.json) gives the command, elapsed time and peak memory for each stage.
 
 | File | SHA-256 |
 | --- | --- |
-| Manuscript PDF | `dd4a87277cf172130579c1a245b3295684a00477b9d0b591eb1002c7f162c5ad` |
-| Portable verifier | `3950cf264be468824d752e323ac2f1d926318450b61b578c441bb95dd47cbd05` |
+| Manuscript PDF | `ccfe0f64af398fded87aec27e62df8b3b7cfb6670cd373ea6e2e6a2e6d7eb5be` |
+| Portable verifier | `17d5bb176331066f04c1d880f2c30f7fa37873a7dea8b7312f2093042dfa7d11` |

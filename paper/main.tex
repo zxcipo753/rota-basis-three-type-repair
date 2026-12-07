@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,booktabs,array}
 \usepackage{microtype,float}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Single-defect repair and three row types in Rota basis arrays},pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Matroid theory and rainbow decompositions},pdfkeywords={matroid theory, rainbow bases, basis exchange, reconfiguration, Rota basis conjecture}}
+\hypersetup{pdftitle={Three row types and single-defect repair in Rota basis arrays},pdfauthor={Qian Peng and Peiwei Wu},pdfsubject={Matroid theory and rainbow decompositions},pdfkeywords={Rota's basis conjecture, rainbow basis, matroid partition, universal prefix, determinant identity}}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -18,7 +18,7 @@
 \newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
 \raggedbottom
 \setlength{\emergencystretch}{1.5em}
-\title{Single-defect repair and three row types in Rota basis arrays}
+\title{Three row types and single-defect repair in Rota basis arrays}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.
 ORCID \href{https://orcid.org/0009-0009-2486-2485}{0009-0009-2486-2485}}
 \qquad Peiwei Wu\thanks{ORCID \href{https://orcid.org/0009-0008-3096-1669}{0009-0008-3096-1669}}}
@@ -30,7 +30,7 @@ We study Rota's basis conjecture when the rows of a rank-\(n\) array
 are copies of three bases. In every finite matroid of even rank, two
 types can be arranged before any designated third basis is supplied,
 and every choice of that basis completes the array. In odd rank a
-matroid partition construction gives an exact flow criterion. It covers
+matroid partition construction gives an exact flow criterion for the grouped construction. It covers
 every composite equilateral triple and proves ordinary decomposition
 for a set of multiplicity triples of asymptotic density one. Over every
 field, in dimension \(2m+1\ge5\), we arrange \(m\) copies of each of two
@@ -89,8 +89,9 @@ Every field & Ordinary decomposition &
 All dominant triples; any two multiplicities at most six
 (Corollary~\ref{cor:allheavy} and Theorem~\ref{thm:six}).\\[3pt]
 Specified characteristics & Independently supplied final bases &
-\(c\) bases in rank \((2r+1)c\), subject to a local rank-\(c\)
-completion and \(\binom{2c}{c}\ne0\) in the field
+\(c\) bases in rank \((2r+1)c\) for \(r\ge2\), given local rank-\(c\)
+completion and \(\binom{2c}{c}\ne0\) in the field. Also
+\((r,c)=(1,2)\) in rank six, with scalar \(-6\ne0\) in the field
 (Theorem~\ref{thm:distinct}).\\[3pt]
 Integer polynomial ring & Ideal of singleton placements &
 \(D^m\in I_{2m+1}\) for even \(m\ge2\);
@@ -107,13 +108,23 @@ makes nearly equal multiplicities accessible. The density result counts
 triples for which \emph{every} input has an exact solution. The
 asymptotic packing theorems for unrestricted inputs
 \cite{pok,ms} count transversal bases or independent sets within an
-individual array. Chow's reduction \cite{chow} prescribes independent
-sets in three columns, another extension problem.
+individual array. For a ground set partitionable into bases, Akrami,
+Liu, Raj and V\'egh \cite{equitable} balance the intersection sizes of
+those bases with two prescribed disjoint sets simultaneously, to
+discrepancies at most one and two, respectively. Chow's reduction
+\cite{chow} asks for an \(n\times3\) grid on a disjoint union of three
+bases. Given disjoint independent sets \(I_1,\ldots,I_n\) of size at most
+three, row \(i\) must contain \(I_i\) and each column must be a basis. Harvey, Kir\'aly
+and Lau \cite{hkl} gave a counterexample to this extension conjecture.
 
 In the vector setting the normal determinant of a partial array tests
 all last bases at once. Bollen and Draisma \cite{online} study sequential
 revelation of individual rows. Here the two known frames may be inspected
-together. Onn's determinantal identity \cite{onn} and its odd-dimensional
+together. For two frames over \(\mathbb F_2\) in rank five, the
+\(A^2B^2\) ambient prefix follows from Schubr
+\cite[Lemma~12 and Proposition~13]{schubr}. Theorem~\ref{thm:ambient}
+gives such a prefix in every odd rank at least five over every field.
+Onn's determinantal identity \cite{onn} and its odd-dimensional
 variants \cite{ak} motivate alternating sums of placements. Sorting one
 common column gives a much smaller integer coefficient. In characteristic
 two a tabloid coordinate allows us to recover the determinant even when
@@ -183,7 +194,9 @@ are bases, with \(|B_j|=vm_j\); the copies of each label lie in distinct groups.
 
 In group \(j\) deal the prescribed copies of each axis in a consecutive
 run cyclically across its \(m_j\) columns. Deal a separate run of
-\(\lambda\) for each label of \(B_j\). No run exceeds the width.
+\(\lambda\) for each label of \(B_j\), always starting the next run in
+the column after the last entry dealt. The two colours contribute
+\(am_j\) and \(bm_j\) entries, and no run exceeds the width.
 Each partial column \(S_i\) is thus a subset of a basis with exactly
 \(a+b\) elements. For \(W\) in a proposed last basis \(C\), take
 \(P\subseteq A\) a basis of \(M/W\). In each \(D_j\) extend \(P\cap A_j\)
@@ -217,16 +230,17 @@ In every even rank, three basis types in a finite matroid have a rainbow
 decomposition. Any designated type may be supplied last, with all its copies.
 \end{theorem}
 \begin{proof}
-For \(a,b\le n/2=k\), interchange the two known colours to have \(a\ge b\).
-The two equal groups above give Theorem~\ref{thm:flow} with \(u=v=1\),
+If either known multiplicity is zero, cyclically shift the rows of the
+other known type and apply frozen completion (Lemma~\ref{lem:freeze})
+for any last basis. Otherwise order the known colours so that \(a\ge b\).
+If \(a\le n/2=k\), the two equal groups above give Theorem~\ref{thm:flow} with \(u=v=1\),
 \(\lambda=b\) and weight \(a\) on every axis. If \(a>k\), put \(d=b+c\).
 Use blocks \(d,a\) for even \(d\), and \(d+1,a-1\) for odd \(d\).
 Both widths are even, at least \(d\) and strictly smaller than \(n\)
 (\(a>d\) and \(a,d\) have the same parity).
 In a block of width \(s\) the known counts are \(s-d,b\).
-For \(s=d\) the cyclic placement of the one known type has the frozen
-completion of Lemma~\ref{lem:freeze}. Otherwise apply induction on even
-rank. Block assembly with the same last type (Lemma~\ref{lem:block})
+Use the zero-multiplicity case for \(s=d\) and induction on even rank
+otherwise. Block assembly with the same last type (Lemma~\ref{lem:block})
 lifts the local prefixes.
 \end{proof}
 More generally, if \(u\mid a,\ v\mid b,\ u+v\mid n\) and
@@ -382,7 +396,10 @@ Its remaining excess \(e_x\) above weight one is \(t\) less the excess
 already assigned. Thus \(0\le e_x\le d_x\le r-h\), since \(t\ge2\),
 \(u-1-t=b+D-h-1\ge0\) and \(b\ge h\). Each small group needs \(k\)
 incidences of weight two and \(n-2b-k\) of weight one, as its mass is
-\(2y\). The totals agree by subtracting the large-group margins.
+\(2y\). Subtracting the large-group margins gives
+\[
+ \sum_x e_x=(r-h)k,\qquad \sum_x(d_x-e_x)=(r-h)(n-2b-k).
+\]
 Give each axis \(e_x\) marked stubs and \(d_x-e_x\) unmarked stubs.
 Pool the two kinds separately and split each pool into right vertices
 of degree \(r-h\), retaining the axes as left endpoints.
@@ -605,19 +622,58 @@ distinguish their translates when \(1\le t\le m-2\).
 At \(t=0\) all \(D_s\) coincide and at \(t=m-1\) all \(E_s\) coincide.
 \end{proof}
 
-Each of the \(m!\) orders of the hub labels gives the same contribution
-after summing the private branches: permuting the cofactor columns
-and the hub columns contributes the same sign twice, and the branch
-count depends only on \(r\). With the corresponding alternating-group
-signs (moving \(a_s\) to the end contributes \((-1)^{a_s}\)), the ordered sum
-thus has the extra factor \(m!\). Sorting removes this factor over
-\(\mathbb Z\). The divisibility by \(2^{\lceil m/2\rceil}\) for complete
+If the sets \(T_s\subset H\) of size \(m-t\) vary with the pair, the
+same expansion modulo two gives \((m+1)D^m\). The branch signs disappear
+and each \(r\in H\) contributes \(D^m\). Over \(\mathbb Z\), take \(m=2\),
+\(t=0\), \(T_0=\{2,3\}\) and \(T_1=\{3,4\}\). On the permutation
+matrices for \((2\;4)\), \((3\;4)\) and the identity the sorted sum is
+\(-1,1,3\), respectively, although \(D^2=1\) on all three.
+
+For common \(T\), write \(S_{\rm sorted}\) for the sum of
+Theorem~\ref{thm:sorted}. Keep its column order and let \(S_{\rm ord}\)
+sum over ordered hub labels with the ordinary private-group signs
+\(\operatorname{sgn}(Q_s,P_s,a_s)\). Appending \(a_s\) contributes
+\((-1)^{a_s}\), whereas the sorted outer sign is
+\((-1)^{\sum_s a_s-\binom m2}\). Reordering the hub labels gives the
+same sign in the cofactor minor and the hub minor, so all \(m!\) orders
+contribute equally. Thus
+\[
+ S_{\rm ord}=(-1)^{\binom m2}m!\,S_{\rm sorted}.
+\]
+For \(m=2,t=0,X=I_5,T=\{2,3\}\), the two sums are
+\(S_{\rm sorted}=-1\) and \(S_{\rm ord}=2\). The divisibility by \(2^{\lceil m/2\rceil}\) for complete
 alternating groups in Proposition~\ref{prop:even} concerns the ordered
 operation. At even \(m\ge2\) take \(t=m/2\) for a unit coefficient,
 and at odd \(m\ge3\) take \(t=(m-3)/2\) for a coefficient of absolute
 value two. In rank seven the only interior choice has coefficient zero.
 For even \(m\) the exponent \(m\) is least possible since all nonzero
 generators have degree \(mn\).
+
+There is a binary obstruction even if one combines different complete
+private-pair sums. Fix the hub label set \(A\), its pairing with the
+hub axes \(B\), and the private axis splits, and sum over all private
+label splits. On a permutation matrix \(X e_i=e_{\pi(i)}\) this gives
+\(f_{A,B}(\pi)=\one_{\{\pi A\cap B=\varnothing\}}\) modulo two.
+Indeed the private cofactor for omitted label \(a_s\) forces
+\(q_s=\pi(a_s)\) in the pair expansion above. If these coordinates
+avoid \(B\), the remaining hub coordinate and all branches are forced.
+Otherwise the hub bracket vanishes.
+
+Let \(W=\ker\ell\subset\mathbb F_2^n\), with \(\ell(x)=\sum_i x_i\).
+Writing \(e_S=\bigwedge_{i\in S}e_i\), the indicator is the coefficient
+of \(e_{\pi A}\) in \(\iota_\ell e_{B^c}\in\bigwedge^m W\), since
+contraction sums the \(m\)-subsets of \(B^c\). On the permutation module
+\(N_{ij}=1+(ij)\) has image spanned by \(e_i+e_j\). Thus on the exterior
+power \(1+(ij)\) acts by inserting \(N_{ij}\) in one slot at a time.
+Two insertions wedge to zero. Since \(n\) is odd,
+\(\sum_{i<j}N_{ij}=I+\one\one^{\mathsf T}\) restricts to \(I\) on \(W\).
+Hence the central element \(Z=\sum_{i<j}(1+(ij))\) acts on
+\(\bigwedge^m W\) by \(mI\). For background on these hook representations
+see Peel \cite{peel}. Under left translation it therefore acts on each
+\(f_{A,B}\) by \(m\), and kills constants. For odd \(m\) their span
+cannot contain the constant one, the value of \(D^m\) on permutation
+matrices. Thus no binary linear combination of these complete one-hub
+private-pair sums gives \(D^m\).
 
 \section{A binary identity in every odd rank at least five}\label{sec:specht}
 The sorted sum can still have an even coefficient. To recover the
@@ -679,19 +735,27 @@ Index donors by the leaves. In donor \(j\), substitute
 \(y_{i,d_j}\mapsto y_{i,d_j}+a_jy_{i,0}+b_jy_{i,j}\), where \(0,j\)
 denote receiving positions. Take the coefficient of
 \(\prod_{j>0}a_j^{s_j-1}b_j^{k-s_j}\) and call this operator \(T_s\).
-This column shear fixes \(\Omega\) and commutes with row substitution;
-it respects squares zero in characteristic two. Read the word \(S(P)\)
+The full unipotent column shear fixes the determinant \(\Omega\),
+commutes with row substitution and preserves square-zero relations in
+characteristic two. Taking its indicated coefficient gives
+\[
+ T_s(\Omega u)=\Omega T_s(u).
+\]
+Read the word \(S(P)\)
 with centre \(C\), leaves \(R_j\), and donor sets
 \([n]\setminus(H_j\cup(R_j\setminus P_j))\).
 On the full donors and \(P\) these are precisely the moves of \(H_j\)
-to the centre and \(R_j\setminus P_j\) to the leaf. Conversely the
-donor output records every moved label. Only \(x_j\) could go to either
-receiver, and the prescribed numbers of moves determine its destination.
-Undoing the moves recovers \(P\) uniquely. This argument also excludes
-unwanted terms with repeated labels across different tabloid parts:
-the total row weight is preserved and the donors were full.
+to the centre and \(R_j\setminus P_j\) to the leaf. The target has
+size \(k\) in every position and total multiplicity \(k\) in each label.
+Transfer preserves those multiplicities. Even after row substitution
+every surviving monomial before transfer has \(m=k-1\) full donors.
+They account for \(m\) copies of every label, leaving exactly one of
+each across the receiving positions. These positions therefore form a
+tabloid. Each donor output records every moved label. Since
+\(C\cap R_j=\{x_j\}\), only \(x_j\) could go to either receiver, and
+the prescribed move counts fix its destination. Undoing the moves
+therefore recovers \(P\) uniquely.
 
-Every output position has size \(k\) and each label occurs \(k\) times.
 In \(T_su_F\) each donor loses \(k-1\) entries from \(n-1\), each leaf
 ends with \(s_j-1+k-s_j=m\), and the centre with \(s_0-1+k-s_0=m\).
 Every surviving input therefore is legal. Commuting the operators,
@@ -739,8 +803,8 @@ and \(1\le d<k\). Take \(\mu=(1^d)\) if \(B>k\), and \(\mu=(d)\) if
 maximum is \(k<B\); in the second they are \(0,\ldots,k-2,2k-2\),
 with \(k\ge3\). Replace zero by \(B\) and sort in decreasing order.
 Subtracting the staircase gives a partition \(s\) of \(n\) with \(k\)
-positive parts. The standard polytabloid basis and the hook formula
-in beta numbers \cite{james} give
+positive parts. The characteristic-free standard polytabloid basis
+\cite[Theorem~8.4]{james} and the hook formula in beta numbers give
 \[
  \frac{\dim S^s}{\dim S^\mu}
    =\binom nB\prod_{b_i>0}\frac{|B-b_i|}{b_i}.
@@ -755,10 +819,16 @@ Finally Theorem~\ref{thm:sorted} gives a nonzero scalar in characteristic zero a
 already gives \(D^m\) integrally.
 \end{proof}
 
+The two relations \(2D^m=0\) and \(D^m\in 2R\) in the quotient ring
+alone allow exponent \(2m\) to be sharp. In
+\(R=(\mathbb Z/4)[z]/(z^m-2)\), the monic relation gives
+\(z^{2m-1}=2z^{m-1}\ne0\) and \(z^{2m}=0\).
+
 In ranks five and seven the shapes \((2,2,1)\) and \((3,2,1,1)\) give
 dimensions 5 and 35. In rank eleven the shape \((3,2,2,2,1,1)\)
 has dimension 693.
-For rank eleven an explicit pair \(v,\ell\) in the archive has 336
+The archive member \path{verification/odd/rank11_certificate.json}
+specifies a pair \(v,\ell\) with 336
 standard polytabloids and 141 tabloid readouts. Enumerate standard
 tableaux by inserting labels in order, trying rows from top to bottom.
 The ten adjacent-transposition matrices close the vectors
@@ -792,7 +862,8 @@ prefix brackets over \(\mathbb Z[X]\) is
 \(\eta\binom{2c}{c}^{r}(\det X)^r\), \(\eta\in\{1,-1\}\).
 Where the scalar survives, \(A^mB^m\) admits a prefix accepting
 \(c\) independent choices of last basis, provided the ordinary rank-\(c\)
-rainbow theorem holds for the resulting quotients. This applies for
+rainbow theorem holds for the resulting quotients. The row permutations
+of the final bases may be chosen jointly after all the bases arrive. This applies for
 \(c=2\) outside characteristics \(2,3\), and for \(c=3\) outside
 \(2,5\). For \(c=2\) it applies also at \(r=1\), with scalar \(-6\).
 \end{theorem}
@@ -810,11 +881,12 @@ the labels with lengths \(m,m,c\), using sign
 Take the top exterior product of \(\omega_{U_s}^{Q_s},\omega_{V_s}^{P_s}\)
 in consecutive pair order followed by the last form with labels
 \(\alpha_0\circ\cdots\circ\alpha_{r-1}\).
-Evaluate on the ordered coordinate basis. Repetitions in the last list
-give zero. Every surviving label occurs in \(r\) groups.
+Evaluate on the ordered coordinate basis.
 
 First use a separate input matrix \(X_s\) for the \(s\)-th partition,
-including its \(\alpha_s\) in the last bracket. The shuffle alternates
+including its \(\alpha_s\) in the last bracket. Retain every shuffle
+during polarization, even when two hub indices coincide, since their
+vectors come from distinct frames. The shuffle alternates
 all \(n\) slots of that frame. Indeed full antisymmetrization is
 \((m!)^2c!\) times the sorted shuffle for that frame since the forms are
 alternating internally. Cancelling this integer in the polynomial ring
@@ -831,7 +903,9 @@ outer missing-coordinate shuffle. Each of the two private coordinate
 brackets also reverses, since both exchanged labels occur there.
 Sorting any affected lists changes signs in pairs. The exchanges connect
 all splits. This proves the identity, with \(\eta\) the sign of any
-one surviving term, on setting all \(X_s=X\).
+one surviving term. Now specialize all \(X_s=X\). Repeated hub indices
+then give repeated vectors and vanish. In each surviving term every
+label occurs in \(r\) groups.
 
 For the rank-six endpoint use the ordered axis pairs \(01,23,45\),
 three groups of two columns. Alternate one frame over the three
@@ -921,16 +995,18 @@ Corollary~\ref{cor:allheavy} covers dominance. For \(y=5,6\) there
 are \(\sum_{y\in\{5,6\}}\sum_{x=1}^y x=36\) strict triangles. Remove even
 ranks, singleton triples, the equal-width and three-group cases in
 Section~\ref{sec:groups}, and the mixed entries of Section~\ref{sec:mixed}.
-The seven triples left are the first seven rows below. On each row the
+The seven triples left are the first seven rows of Table~\ref{tab:principal}. On each row the
 displayed integers have gcd one. Given the characteristic, choose a
 surviving evaluation and apply Lemma~\ref{lem:mixed}. For the final assertion, apply the linear bound outside its finite
 remainder and the independently checked field column of
-Table~\ref{tab:minima} inside it. That column uses only the first
-assertion of this theorem.
+Table~\ref{tab:minima} inside it. Its use of this theorem is confined
+to the first assertion. For \((5,7,7)\), Table~\ref{tab:rank19} gives
+the two coprime evaluations in full.
 \end{proof}
 
-\begin{center}
-\small
+\begin{table}[htbp]\centering\small
+\caption{Signed evaluations of the mixed coefficient and their gcd for
+selected multiplicity triples.}\label{tab:principal}
 \begin{tabular}{@{}lrl@{}}
 \toprule
 Sorted triple & Gcd & Signed coefficient evaluations\\ \midrule
@@ -942,13 +1018,14 @@ Sorted triple & Gcd & Signed coefficient evaluations\\ \midrule
 \((6,6,7)\)&1&\(78135080400,\ 4300484728121344,\ 4799136716253425\)\\
 \((6,6,11)\)&1&\(3250,\ 35637216,\ 2386163115\)\\ \midrule
 \((5,5,5)\)&1&\(9,\ -18200\)\\
+\((5,7,7)\)&1&\(-335677643,\ 1642666650\)\\
 \((5,7,9)\)&1&\(-550800,\ -1400,\ 6795,\ 2128\)\\
 \((7,7,7)\)&1&\(345,\ 614656\)\\
 \((5,10,10)\)&1&\(1\)\\
 \((11,11,11)\)&12&\(225600,\ 4500,\ 1988712\)\\
 \bottomrule
 \end{tabular}
-\end{center}
+\end{table}
 For \((5,9,9)\) the additional value \(-4728881083439116800\) reduces
 the gcd \(1185408\) of four other evaluations to
 \(169344=2^7 3^3 7^2\). For \((11,11,11)\) characteristics two and
@@ -963,14 +1040,16 @@ by two-type block assembly, give \(((5+20h)k,10k,10k)\) and
 Table~\ref{tab:minima} gives the exact remainders for the following
 tests. Use even rank, the singleton, dominance and linear-bound results
 proved above, and Theorem~\ref{thm:flow} in all orientations. In the
-field column also allow the mixed coefficients and Theorem~\ref{thm:six}.
+field column also allow the mixed coefficients (including
+Table~\ref{tab:rank19} for \((5,7,7)\)) and Theorem~\ref{thm:six}.
 In using the singleton result in arbitrary matroids, the balanced
 triples \((1,2,2)\) and \((1,3,3)\) are left to the group test.
 A listed triple is an exception to this collection of tests.
 
 For reproducibility, enumerate sorted widths in~\eqref{eq:width} summing
 to \(n\), all divisors \(\lambda\mid b\) in each orientation and
-\(1\le u\le a/\lambda\). For \(u=1\) every width must be \(n/r\).
+\(1\le u\le a/\lambda\). For \(u=1\) each axis sends its full weight \(a\) to one group, so
+\(as_j=am_j\) and \(s_j=n-vm_j\) give \(m_j=n/(v+1)=n/r\).
 For two widths \(q<Q\), let \(H\) count the large groups. A row meeting
 \(e\) of these groups sends residual mass to them between
 \[
@@ -1030,12 +1109,12 @@ the enumeration allows arbitrary widths.
 \begin{corollary}\label{cor:conduct}
 For equal minorities \((t,s,s)\) the first positive \(t\) from which
 all larger \(t\) are certified over every field and the corresponding
-rank conductors are as follows.
+rank conductors for the certified block semigroup are as follows.
 \[
 \begin{array}{c|rrrrrrr}
 s&1\text{--}6&7&8&9&10&11&12\\ \hline
 t\text{ from}&1&14&8&6&12&22&8\\
-\text{rank conductor}&2s&28&24&24&32&44&32
+\text{rank conductor (including }t=0\text{)}&2s&28&24&24&32&44&32
 \end{array}
 \]
 Every \(t\ge1\) works even in arbitrary matroids for
@@ -1217,6 +1296,9 @@ Each slot coefficient times \((\det X)^4\) is, up to sign, an integral sum of le
 \subsection{One cyclic template in characteristic two}
 In rank five put \(E_j=(j,j+1\bmod 5)\). Let \(D_1,D_2\) use \(E_j\) as axis pairs and \(E_{\pi(j)}\) as second-basis pairs, with \(\pi=(0,1,3,4,2)\) and \((0,2,4,1,3)\), respectively, in one-line notation. Set \(T=(\det X)^2\). The group action replaces \(X_{ij}\) by \(X_{\rho(i),\kappa(j)}\). Each translate is again a placement determinant after relabeling the axes and the second frame. A common change of coordinates by \(U\) multiplies the determinant of the normal rows by \((\det U)^{n-1}\), which equals one for a permutation in odd rank.
 
+The following independent rank-five construction gives \(D^4\in I_5\).
+Theorem~\ref{thm:sorted} already gives \(D^2\in I_5\).
+
 \begin{theorem}\label{thm:allfive}
 In dimension five over every field, every pair \(A,B\) admits an ambient universal prefix for \(A^2B^2\). In the integer polynomial ring the ideal of the placement determinants contains \((\det X)^4\).
 \end{theorem}
@@ -1279,6 +1361,10 @@ Make a graph on the columns with one labelled edge for each coordinate, joining 
 \end{proof}
 
 The cycle reversal in Proposition~\ref{prop:strip} explains what is lost by alternating even one complete frame of slots in characteristic two. Instead, record the three labels in each column. The sixth exterior power remembers an unordered collection of six distinct column triples, while a separate tensor factor records the seventh triple even when it coincides with one of the six. After appending distinct axes, a target coordinate specifies six unordered four-sets and one marked four-set. Their complements specify the axes of ordinary prefix columns. Summing over the orders of the six four-sets reads this coordinate as a sum of placement determinants, with no division by \(6!\).
+
+This independent rank-seven construction gives \(D^9\in I_7\) and
+specifies the binary lift used in Proposition~\ref{prop:lift}.
+Theorem~\ref{thm:ambient} already gives \(D^6\in I_7\).
 
 \begin{theorem}\label{thm:seven}
 In dimension seven over every field, any two bases \(A,B\) admit a universal ambient prefix for \(A^3B^3\). In characteristic two a sum of placement determinants equals \((\det X)^3\) as a polynomial. In \(\mathbb Z[X_{ij}]\) the ideal generated by the rank-seven placement determinants contains \((\det X)^9\).
@@ -1362,7 +1448,10 @@ integral comparison. Take \(f_+\) to be the sum with coefficient
 \(+1\) of the raw determinants just described, with the \(12{,}096\)
 source words, the \(6!\) orders on the first six target axes, and the
 first target \((7,11,13,50,84,104,112)\) of Table~\ref{tab:marked}.
-All individual triples are internally sorted. Put \(D=\det X\).
+Use the marked preimage in \path{verification/marked/prefix.json}
+for these source words, with the first six factors in increasing mask
+order and the marked factor last. All individual triples are internally
+sorted. Put \(D=\det X\).
 \begin{proposition}\label{prop:lift}
 In the two-generator ideal \((2D^3,f_+)\subseteq\mathbb Z[X]\) the least
 exponent of \(D\) is six. For the full placement ideal \(I_7\) the
@@ -1660,6 +1749,29 @@ $(7,5,7)$ & $443598867726336$ & $443598867726336$\\
 $(8,4,8)$ & $384160000, 1051168$ & $32$\\
 $(9,4,9)$ & $-202926325000, 2207812500, -232921828125$ & $3125$\\
 $(9,6,9)$ & $-558388221253632$ & $558388221253632$\\
+\bottomrule\end{tabular}
+\end{table}
+
+\begin{table}[htbp]\centering\small
+\caption{Two witnesses for \((5,7,7)\), both in coordinate order
+\((a,b,c)=(7,5,7)\) in Lemma~\ref{lem:mixed}. Bit \(j\) of row mask
+\(i\) indicates \(j\in J_i\), taken in increasing order. Bit \(j\) of
+column mask \(g\) is \(U_{jg}\). Indices start at zero.}\label{tab:rank19}
+\begin{tabular}{@{}lr@{}}\toprule
+Record & Masks in index order\\\midrule
+Neighbourhoods & \(440683,355031,171439,370526,218813,437626,481973\)\\
+ & \(259305,355286,186285,372570,155319,505194,359125\)\\
+ & \(193963,387926,235437,453978,350965\)\\
+Auxiliary columns & \(148032,51465,74020,300180,36882,135170,148160\)\\
+ & \(2633,65793,327716,42116,163984\)\\
+Evaluation & \(-335677643\)\\
+\midrule
+Neighbourhoods & \(497003,355031,177583,371550,480829,441706,481973\)\\
+ & \(243177,355286,186285,372318,155319,175610,359377\)\\
+ & \(193963,387926,251565,453978,350965\)\\
+Auxiliary columns & \(148288,18697,74020,296068,36882,135170,148160\)\\
+ & \(2121,65793,327716,9348,32912\)\\
+Evaluation & \(1642666650\)\\
 \bottomrule\end{tabular}
 \end{table}
 
@@ -2149,7 +2261,7 @@ odd prime equilateral; ordinary existence for that family in arbitrary
 matroids remains open. In the placement ideal it is unknown here whether
 \(D^m\in I_{2m+1}\) for odd \(m\ge3\).
 Theorem~\ref{thm:ambient} settles the balanced ambient singleton
-question over every field from dimension five onward. Proposition~\ref{prop:disjoint} and Theorem~\ref{thm:shared} cover all pairs of bases in rank-five sparse paving matroids. The case of arbitrary disjoint bases in general nonrepresentable rank-five matroids remains open here. Chow's three-basis reduction \cite{chow} prescribes independent sets in three columns. Harvey, Kir\'aly and Lau \cite{hkl} exhibit an obstruction to that prescribed extension.
+question over every field from dimension five onward. Proposition~\ref{prop:disjoint} and Theorem~\ref{thm:shared} cover all pairs of bases in rank-five sparse paving matroids. The case of arbitrary disjoint bases in general nonrepresentable rank-five matroids remains open here. In Chow's three-basis reduction \cite{chow}, the prescribed set \(I_i\) must lie in row \(i\) of an \(n\times3\) grid whose columns are bases. Harvey, Kir\'aly and Lau \cite{hkl} give a counterexample to this row-prescribed extension.
 
 For regular matroids, including graphic and cographic matroids, a rational representation gives a ground-set prefix for every \(m\ge2\), including graphic rank nine. Its columns are matroid bases after completion, so it works on that ground set in every realization. Theorems~\ref{thm:regularfive}, \ref{thm:graphic} and~\ref{thm:cographic} give the integral conclusions.
 
@@ -2208,6 +2320,7 @@ verification scripting, and manuscript drafting.
 \bibitem{catalogue} D.~Mayhew and G.~F.~Royle, \DOI{10.1016/j.jctb.2007.07.005}{Matroids with nine elements}, \emph{J. Combin. Theory Ser. B} \textbf{98} (2008), no.~2, 415--431.
 \bibitem{ms} R.~Montgomery and L.~Sauermann, Asymptotically-tight packing and covering with transversal bases in Rota's basis conjecture, \arx{2508.05601}, 7 August 2025.
 \bibitem{onn} S.~Onn, \DOI{10.1080/00029890.1997.11990616}{A colorful determinantal identity, a conjecture of Rota, and Latin squares}, \emph{Amer. Math. Monthly} \textbf{104} (1997), no.~2, 156--159.
+\bibitem{peel} M.~H.~Peel, \DOI{10.1017/S0017089500001245}{Hook representations of the symmetric groups}, \emph{Glasgow Math. J.} \textbf{12} (1971), no.~2, 136--149.
 \bibitem{pok} A.~Pokrovskiy, \DOI{10.1090/proc/16581}{Rota's basis conjecture holds asymptotically}, \emph{Proc. Amer. Math. Soc.} \textbf{153} (2025), no.~10, 4101--4118, \arx{2008.06045}.
 \bibitem{prufer} H.~Pr\"ufer, Neuer Beweis eines Satzes \"uber Permutationen, \emph{Arch. Math. Phys.} (3) \textbf{27} (1918), 142--144.
 \bibitem{data} G.~Royle and D.~Mayhew, \DOI{10.5281/zenodo.6825419}{Matroids with 9 elements}, dataset, version 1, 18 October 2022.

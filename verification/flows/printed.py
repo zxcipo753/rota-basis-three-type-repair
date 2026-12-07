@@ -26,7 +26,7 @@ class PrintedTables:
         self.starts = list(
             map(int, re.search(r"t\\text{ from}((?:&\d+)+)", block)[1][1:].split("&"))
         )
-        self.ranks = re.search(r"\\text{rank conductor}&([^\n]+)", block)[1].split("&")
+        self.ranks = re.search(r"\\text{rank conductor \(including }t=0\\text{\)}&([^\n]+)", block)[1].split("&")
         self.check_coefficients(tex)
 
     def minimum(self, b, missing, field_missing):
@@ -61,7 +61,7 @@ class PrintedTables:
         for file in ("groups/mixed_witnesses.json", "flows/additional_integers.json"):
             records += json.loads((ROOT / "verification" / file).read_text())
         rows = re.findall(r"\\\(\(([\d,]+)\)\\\)&(\d+)&\\\(([^)]*)\\\)", block)
-        assert len(rows) == 12
+        assert len(rows) == 13
         for key, divisor, values in rows:
             typ = tuple(map(int, key.split(",")))
             stored = [r["value"] for r in records if tuple(sorted(r["typ"])) == typ]
