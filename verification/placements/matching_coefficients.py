@@ -116,6 +116,8 @@ def multiply(factors, target):
             for old, v in states.items():
                 key = old + step
                 if (upper - key) & (lower + key) & guard == guard:
+                    if len(result) >= 10000 and key not in result:
+                        raise MemoryError('Coefficient frontier exceeds the certificate replay limit')
                     result[key] = result.get(key, 0) + v * coefficient
         states = {k: v for k, v in result.items() if v}
     return states.get(encode(target), 0)
